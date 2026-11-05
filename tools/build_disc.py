@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Build the translated test disc into ./build (original image untouched).
+  - EVENT.BIN : VWF patch (tools/vwf_patch.py)
+  - COMBAT.BIN: VWF for demon talk + battle descriptions + battle menus (tools/combat_vwf_patch.py)
+  - NORMCOM.BIN: VWF for field descriptions + menus (column wrapper code lives in FONT16 tiles 0x670+)
+  - CFG_SET.BIN: CONFIG screen VWF + English (tools/patch_cfg.py)
+  - FONT16.FON: proportional Latin glyphs at tiles 0x600+ and width table (table/latin_font.*)
+  - *.EVE     : rebuilt from csv/script.csv (english column, auto-wrapped, ASCII packed 2 chars/word)
+usage: build_disc.py [--no-cfg] [--test-placeholders]
+--test-placeholders: untranslated demon talk + item/spell descriptions show tagged English test text."""
+import os, subprocess, sys, glob, shutil
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
+sys.path.insert(0, HERE)
+import vwf_patch, combat_vwf_patch
+SRC_DIR = os.path.join(ROOT, 'Shin Megami Tensei - Devil Summoner (Japan) (Rev B)', 'Shin Megami Tensei - Devil Summoner (Japan) (Rev B)')
+SRC = 'Shin Megami Tensei - Devil Summoner (Japan) (Rev B)'
+OUT = os.path.join(ROOT, 'build'); FILES = os.path.join(OUT, 'files'); NAME = 'Devil Summoner EN test'
+PY = sys.executable
+def run(*a): subprocess.run([PY, *a], check=True, cwd=ROOT)
+def main():
+    shutil.rmtree(FILES, ignore_errors=True); os.makedirs(FILES)
+    ex = lambda p: open(os.path.join(ROOT, 'extracted', p), 'rb').read()
+    import font_build
+    font = font_build.build_font()
+    widths = list(open(os.path.join(ROOT, 'table/latin_font.widths'), 'rb').read())
+    ev, font = vwf_patch.build(ex('EVENT.BIN'), bytes(font), widths)
+    open(os.path.join(FILES, 'EVENT.BIN'), 'wb').write(ev)
+    open(os.path.join(FILES, 'FONT16.FON'), 'wb').write(font)
+    open(os.path.join(FILES, 'COMBAT.BIN'), 'wb').write(combat_vwf_patch.build(ex('COMBAT.BIN')))
+    open(os.path.join(FILES, 'NORMCOM.BIN'), 'wb').write(combat_vwf_patch.build_normcom(ex('NORMCOM.BIN')))
+    test = '--test-placeholders' in sys.argv; patches_mdt = []
+    run('tools/insert_eve.py', 'csv/script.csv', 'extracted', FILES, *(['--placeholder', 'COMBDATA/'] if test else []))
+    run('tools/insert_db.py', 'csv/database.csv', 'extracted', FILES, *(['--placeholder'] if test else []))
+    run('tools/insert_names.py', 'csv/database.csv', 'extracted', FILES, *(['--placeholder'] if test else []))
+    run('tools/insert_mdt.py', 'csv/database.csv', 'extracted', FILES, *(['--placeholder'] if test else []))
+    for f_ in ('BTL_SRF.MDT', 'BUTU_SRF.MDT'):
+        if os.path.exists(os.path.join(FILES, f_)): patches_mdt.append(f_)
+    patches = {'EVENT.BIN': 'EVENT.BIN', 'FONT16.FON': 'FONT16.FON', 'COMBAT.BIN': 'COMBAT.BIN', 'NORMCOM.BIN': 'NORMCOM.BIN'}
+    # only EVE files that actually contain English
+    import csv
+    eng = {r['file'] for r in csv.DictReader(open(os.path.join(ROOT, 'csv/script.csv'), encoding='utf-8-sig')) if r['english']}
+    for f in sorted(eng): patches[f] = f
+    for f in patches_mdt: patches[f] = f
+    if test:
+        import glob as _g
+        for p_ in _g.glob(os.path.join(FILES, 'COMBDATA', '*.EVE')): patches['COMBDATA/' + os.path.basename(p_)] = 'COMBDATA/' + os.path.basename(p_)
+    db_en = any(r['english'] for r in csv.DictReader(open(os.path.join(ROOT, 'csv/database.csv'), encoding='utf-8-sig')) if r['file'] in ('ITEMNAME.DAT', 'MAGNAME.DAT', 'NORMHELP.DAT', 'BTL_HELP.DAT', 'DVLNAME.DAT', 'CHARNAME.DAT'))
+    if test or db_en:
+        for f_ in ('ITEMNAME.DAT', 'MAGNAME.DAT', 'NORMHELP.DAT', 'BTL_HELP.DAT', 'DVLNAME.DAT', 'CHARNAME.DAT'):
+            if os.path.exists(os.path.join(FILES, f_)): patches[f_] = f_
+    if '--no-cfg' not in sys.argv:
+        run('tools/patch_cfg.py', 'extracted/CFG_SET.BIN', os.path.join(FILES, 'CFG_SET.BIN')); patches['CFG_SET.BIN'] = 'CFG_SET.BIN'
+    args = [f'{k}={os.path.join(FILES, v)}' for k, v in patches.items()]
+    t1 = os.path.join(OUT, f'{NAME} (Track 1).bin')
+    run('tools/patch_disc.py', os.path.join(SRC_DIR, f'{SRC} (Track 1).bin'), t1, 'files.tsv', *args)
+    t2 = os.path.join(OUT, f'{NAME} (Track 2).bin')
+    if os.path.exists(t2): os.remove(t2)
+    os.link(os.path.join(SRC_DIR, f'{SRC} (Track 2).bin'), t2)
+    cue = open(os.path.join(SRC_DIR, f'{SRC}.cue')).read().replace(f'{SRC} (Track', f'{NAME} (Track')
+    open(os.path.join(OUT, f'{NAME}.cue'), 'w').write(cue)
+    print('built', os.path.join(OUT, f'{NAME}.cue'))
+if __name__ == '__main__': main()

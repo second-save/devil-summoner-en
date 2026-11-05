@@ -1,0 +1,17 @@
+# Game data and anything derived from it: never committed
+Shin Megami Tensei - Devil Summoner*/
+*.bin
+*.cue
+*.iso
+!table/latin_font.bin
+extracted/
+build/
+work/
+files.tsv
+*.jpg
+*.png
+# Python
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

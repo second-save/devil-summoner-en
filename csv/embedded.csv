@@ -1,0 +1,671 @@
+﻿id,file,kind,index,offset,size_limit,speaker,japanese,english,notes
+embedded-00000,CFG_SET.BIN,embedded,0,41992,2,,好前,,in-place only until pointers are mapped
+embedded-00001,COMBAT.BIN,embedded,0,79136,3,,ダゾヂ,,in-place only until pointers are mapped
+embedded-00002,COMBAT.BIN,embedded,1,305334,7,,キ キ    ,,in-place only until pointers are mapped
+embedded-00003,COMBAT.BIN,embedded,2,326176,7,,肉肉V    ,,in-place only until pointers are mapped
+embedded-00004,COMBAT.BIN,embedded,3,338164,2,,現金,,in-place only until pointers are mapped
+embedded-00005,COMBAT.BIN,embedded,4,338204,6,,マグネタイト,,in-place only until pointers are mapped
+embedded-00006,COMBAT.BIN,embedded,5,338244,4,,アイテム,,in-place only until pointers are mapped
+embedded-00007,COMBAT.BIN,embedded,6,338404,6,,（さまな名）,,in-place only until pointers are mapped
+embedded-00008,COMBAT.BIN,embedded,7,338444,6,,（れいれい）,,in-place only until pointers are mapped
+embedded-00009,COMBAT.BIN,embedded,8,338484,6,,（ひぃろぉ）,,in-place only until pointers are mapped
+embedded-00010,COMBAT.BIN,embedded,9,338524,8,,（会話中悪魔名）,,in-place only until pointers are mapped
+embedded-00011,COMBAT.BIN,embedded,10,345024,2,,魔神,,in-place only until pointers are mapped
+embedded-00012,COMBAT.BIN,embedded,11,345032,2,,女神,,in-place only until pointers are mapped
+embedded-00013,COMBAT.BIN,embedded,12,345040,3,,大天使,,in-place only until pointers are mapped
+embedded-00014,COMBAT.BIN,embedded,13,345048,2,,霊鳥,,in-place only until pointers are mapped
+embedded-00015,COMBAT.BIN,embedded,14,345056,2,,神樹,,in-place only until pointers are mapped
+embedded-00016,COMBAT.BIN,embedded,15,345064,2,,秘神,,in-place only until pointers are mapped
+embedded-00017,COMBAT.BIN,embedded,16,345072,2,,幻魔,,in-place only until pointers are mapped
+embedded-00018,COMBAT.BIN,embedded,17,345080,2,,神獣,,in-place only until pointers are mapped
+embedded-00019,COMBAT.BIN,embedded,18,345088,2,,聖獣,,in-place only until pointers are mapped
+embedded-00020,COMBAT.BIN,embedded,19,345096,2,,精霊,,in-place only until pointers are mapped
+embedded-00021,COMBAT.BIN,embedded,20,345104,2,,御魂,,in-place only until pointers are mapped
+embedded-00022,COMBAT.BIN,embedded,21,345112,2,,英雄,,in-place only until pointers are mapped
+embedded-00023,COMBAT.BIN,embedded,22,345120,3,,破壊神,,in-place only until pointers are mapped
+embedded-00024,COMBAT.BIN,embedded,23,345128,3,,地母神,,in-place only until pointers are mapped
+embedded-00025,COMBAT.BIN,embedded,24,345136,2,,鬼神,,in-place only until pointers are mapped
+embedded-00026,COMBAT.BIN,embedded,25,345144,2,,龍神,,in-place only until pointers are mapped
+embedded-00027,COMBAT.BIN,embedded,26,345152,2,,天使,,in-place only until pointers are mapped
+embedded-00028,COMBAT.BIN,embedded,27,345160,2,,妖鳥,,in-place only until pointers are mapped
+embedded-00029,COMBAT.BIN,embedded,28,345168,2,,妖魔,,in-place only until pointers are mapped
+embedded-00030,COMBAT.BIN,embedded,29,345176,2,,妖精,,in-place only until pointers are mapped
+embedded-00031,COMBAT.BIN,embedded,30,345184,2,,龍王,,in-place only until pointers are mapped
+embedded-00032,COMBAT.BIN,embedded,31,345192,2,,魔獣,,in-place only until pointers are mapped
+embedded-00033,COMBAT.BIN,embedded,32,345200,2,,珍獣,,in-place only until pointers are mapped
+embedded-00034,COMBAT.BIN,embedded,33,345208,2,,地霊,,in-place only until pointers are mapped
+embedded-00035,COMBAT.BIN,embedded,34,345216,2,,夜魔,,in-place only until pointers are mapped
+embedded-00036,COMBAT.BIN,embedded,35,345224,3,,堕天使,,in-place only until pointers are mapped
+embedded-00037,COMBAT.BIN,embedded,36,345232,2,,妖鬼,,in-place only until pointers are mapped
+embedded-00038,COMBAT.BIN,embedded,37,345240,2,,鬼女,,in-place only until pointers are mapped
+embedded-00039,COMBAT.BIN,embedded,38,345248,2,,邪神,,in-place only until pointers are mapped
+embedded-00040,COMBAT.BIN,embedded,39,345256,2,,凶鳥,,in-place only until pointers are mapped
+embedded-00041,COMBAT.BIN,embedded,40,345264,2,,妖樹,,in-place only until pointers are mapped
+embedded-00042,COMBAT.BIN,embedded,41,345272,2,,死神,,in-place only until pointers are mapped
+embedded-00043,COMBAT.BIN,embedded,42,345280,2,,妖獣,,in-place only until pointers are mapped
+embedded-00044,COMBAT.BIN,embedded,43,345288,2,,邪鬼,,in-place only until pointers are mapped
+embedded-00045,COMBAT.BIN,embedded,44,345296,2,,屍鬼,,in-place only until pointers are mapped
+embedded-00046,COMBAT.BIN,embedded,45,345304,2,,妖虫,,in-place only until pointers are mapped
+embedded-00047,COMBAT.BIN,embedded,46,345312,2,,魔王,,in-place only until pointers are mapped
+embedded-00048,COMBAT.BIN,embedded,47,345320,2,,邪龍,,in-place only until pointers are mapped
+embedded-00049,COMBAT.BIN,embedded,48,345328,2,,幽鬼,,in-place only until pointers are mapped
+embedded-00050,COMBAT.BIN,embedded,49,345336,2,,悪霊,,in-place only until pointers are mapped
+embedded-00051,COMBAT.BIN,embedded,50,345344,2,,外道,,in-place only until pointers are mapped
+embedded-00052,COMBAT.BIN,embedded,51,345352,2,,造魔,,in-place only until pointers are mapped
+embedded-00053,COMBAT.BIN,embedded,52,345372,6,,葛葉キョウジ,,in-place only until pointers are mapped
+embedded-00054,COMBAT.BIN,embedded,53,345388,2,,レイ,,in-place only until pointers are mapped
+embedded-00055,COMBAT.BIN,embedded,54,345422,6,,何も渡さない,,in-place only until pointers are mapped
+embedded-00056,COMBAT.BIN,embedded,55,345436,15,,オオ… オヌシハ 素晴ラシイ…,,in-place only until pointers are mapped
+embedded-00057,COMBAT.BIN,embedded,56,345480,8,,クーン クーン□,,in-place only until pointers are mapped
+embedded-00058,COMBAT.BIN,embedded,57,345524,19,,そなた… まさに 日本一の 漢よのう…,,in-place only until pointers are mapped
+embedded-00059,COMBAT.BIN,embedded,58,345568,17,,あぁ この胸の高なりはいったい……,,in-place only until pointers are mapped
+embedded-00060,COMBAT.BIN,embedded,59,345612,17,,ああ 貴方って なんてステキなの…,,in-place only until pointers are mapped
+embedded-00061,COMBAT.BIN,embedded,60,345656,19,,おまえって ほんと最高 いい奴だよな−,,in-place only until pointers are mapped
+embedded-00062,COMBAT.BIN,embedded,61,345700,12,,アタシだけを 見つめて◆,,in-place only until pointers are mapped
+embedded-00063,COMBAT.BIN,embedded,62,345744,18,,おじさんのいうこと なんでもきくよ！,,in-place only until pointers are mapped
+embedded-00064,COMBAT.BIN,embedded,63,345788,12,,おじちゃん 捨てないで〜,,in-place only until pointers are mapped
+embedded-00065,COMBAT.BIN,embedded,64,345832,18,,アタシは あなたのもの…好きにして◆,,in-place only until pointers are mapped
+embedded-00066,COMBAT.BIN,embedded,65,345876,20,,ヒィイイイイイ ヒィッ ヒィッ ヒヒ！！,,in-place only until pointers are mapped
+embedded-00067,COMBAT.BIN,embedded,66,345920,19,,もう おまえさんしか見えないんじゃァ◆,,in-place only until pointers are mapped
+embedded-00068,COMBAT.BIN,embedded,67,345964,18,,きみのひとみの中に俺が見える まじで,,in-place only until pointers are mapped
+embedded-00069,COMBAT.BIN,embedded,68,346008,20,,いや あんた もう最高やな よっ 大将！,,in-place only until pointers are mapped
+embedded-00070,COMBAT.BIN,embedded,69,346052,16,,好ギガァ！ 大大大大好ギガァ！！,,in-place only until pointers are mapped
+embedded-00071,COMBAT.BIN,embedded,70,346096,17,,敵魅了中仮MES会話種族F会話不能,,in-place only until pointers are mapped
+embedded-00072,COMBAT.BIN,embedded,71,346140,19,,コウシテ イルノモ ナカナカ ヨイナ…,,in-place only until pointers are mapped
+embedded-00073,COMBAT.BIN,embedded,72,346184,15,,ヌウ・・・オレサマ ウキウキ□,,in-place only until pointers are mapped
+embedded-00074,COMBAT.BIN,embedded,73,346228,19,,いやはや 我は 満足じゃ はっはっはっ,,in-place only until pointers are mapped
+embedded-00075,COMBAT.BIN,embedded,74,346272,14,,美しい ここは夢の様に美しい,,in-place only until pointers are mapped
+embedded-00076,COMBAT.BIN,embedded,75,346316,17,,わたくし 幸せよ もう最高ですわ！,,in-place only until pointers are mapped
+embedded-00077,COMBAT.BIN,embedded,76,346360,19,,いや− マジ気分最高だな− へっへ−！,,in-place only until pointers are mapped
+embedded-00078,COMBAT.BIN,embedded,77,346404,19,,キャハハハ……なんかー まわってるしー,,in-place only until pointers are mapped
+embedded-00079,COMBAT.BIN,embedded,78,346448,18,,なあんか いいきもち なんでかなあ？,,in-place only until pointers are mapped
+embedded-00080,COMBAT.BIN,embedded,79,346492,20,,あははは なんかぁ 笑いがとまらなぁい□,,in-place only until pointers are mapped
+embedded-00081,COMBAT.BIN,embedded,80,346536,17,,アタシ幸せよ もう どうでもいい…,,in-place only until pointers are mapped
+embedded-00082,COMBAT.BIN,embedded,81,346580,17,,ハハハハハ ヒヒヒヒヒ ホホホッホ,,in-place only until pointers are mapped
+embedded-00083,COMBAT.BIN,embedded,82,346624,19,,ヒャッヒャ〜！ ウヒャヒャッヒャ〜！！,,in-place only until pointers are mapped
+embedded-00084,COMBAT.BIN,embedded,83,346668,19,,ぼかぁ〜きみといる時が 一番幸せなんだ,,in-place only until pointers are mapped
+embedded-00085,COMBAT.BIN,embedded,84,346712,18,,いやあ もうかって ウハウハやな〜！,,in-place only until pointers are mapped
+embedded-00086,COMBAT.BIN,embedded,85,346756,18,,おでバァ 宇宙イヂィ 美美美美ジイィ,,in-place only until pointers are mapped
+embedded-00087,COMBAT.BIN,embedded,86,346800,17,,敵幸福中仮MES会話種族F会話不能,,in-place only until pointers are mapped
+embedded-00088,COMBAT.BIN,embedded,87,346844,20,,クッ アヤシゲナ 術ニオチタカ… 不覚…,,in-place only until pointers are mapped
+embedded-00089,COMBAT.BIN,embedded,88,346888,19,,ヌウ・・・喰イモノ ニオイ・・・ドコダ,,in-place only until pointers are mapped
+embedded-00090,COMBAT.BIN,embedded,89,346932,18,,くっ 幻なの…か ぬおう… うりゃっ,,in-place only until pointers are mapped
+embedded-00091,COMBAT.BIN,embedded,90,346976,16,,おのれ まやかしとはひきょうな！,,in-place only until pointers are mapped
+embedded-00092,COMBAT.BIN,embedded,91,347020,20,,フフッ ああ貴方がたくさんいるわ… フフ,,in-place only until pointers are mapped
+embedded-00093,COMBAT.BIN,embedded,92,347064,19,,あん？ ここどこだ−？ 何だ おまえ？,,in-place only until pointers are mapped
+embedded-00094,COMBAT.BIN,embedded,93,347108,15,,アンタ 左肩んとこの子供ダレ？,,in-place only until pointers are mapped
+embedded-00095,COMBAT.BIN,embedded,94,347152,18,,おじさん ここどこ あれ？ あれれ？,,in-place only until pointers are mapped
+embedded-00096,COMBAT.BIN,embedded,95,347196,18,,あははは おじちゃん へんなかお〜□,,in-place only until pointers are mapped
+embedded-00097,COMBAT.BIN,embedded,96,347240,20,,あなただれなの？ あれ？ アタシはだれ？,,in-place only until pointers are mapped
+embedded-00098,COMBAT.BIN,embedded,97,347284,18,,私 変ですよ 普通に話してますよね？,,in-place only until pointers are mapped
+embedded-00099,COMBAT.BIN,embedded,98,347328,15,,わしのメガネ どこやったァ！？,,in-place only until pointers are mapped
+embedded-00100,COMBAT.BIN,embedded,99,347372,19,,はははは 皆 死んでしまえばいいんだ！,,in-place only until pointers are mapped
+embedded-00101,COMBAT.BIN,embedded,100,347416,20,,はよ 金出さんかい！！ まだか ボケが〜,,in-place only until pointers are mapped
+embedded-00102,COMBAT.BIN,embedded,101,347460,18,,ゴンゲ□レゲレレレヂベ♂ンバェェ！！,,in-place only until pointers are mapped
+embedded-00103,COMBAT.BIN,embedded,102,347504,17,,敵混乱中仮MES会話種族F会話不能,,in-place only until pointers are mapped
+embedded-00104,COMBAT.BIN,embedded,103,347548,20,,コレ以上ノ 対話ハ 無駄ダ… モウヨセ…,,in-place only until pointers are mapped
+embedded-00105,COMBAT.BIN,embedded,104,347592,8,,グオォォォォ！！,,in-place only until pointers are mapped
+embedded-00106,COMBAT.BIN,embedded,105,347636,17,,語りおうても 時間だけを失うのみ…,,in-place only until pointers are mapped
+embedded-00107,COMBAT.BIN,embedded,106,347680,15,,そろそろ終わりに致しましょうか,,in-place only until pointers are mapped
+embedded-00108,COMBAT.BIN,embedded,107,347724,20,,あら 貴方 誰だったかしら？ ホホホホホ,,in-place only until pointers are mapped
+embedded-00109,COMBAT.BIN,embedded,108,347768,20,,もう おまえと話すことなんか ね−よ！！,,in-place only until pointers are mapped
+embedded-00110,COMBAT.BIN,embedded,109,347812,19,,グッチャグチャに 引き裂いてやるから！,,in-place only until pointers are mapped
+embedded-00111,COMBAT.BIN,embedded,110,347856,18,,ボク おじさんのこと キライだっ！！,,in-place only until pointers are mapped
+embedded-00112,COMBAT.BIN,embedded,111,347900,11,,おじちゃん 死刑ぇ〜□,,in-place only until pointers are mapped
+embedded-00113,COMBAT.BIN,embedded,112,347944,19,,あなたって ヒドイ人… ほんと最低ね…,,in-place only until pointers are mapped
+embedded-00114,COMBAT.BIN,embedded,113,347988,18,,ああん？ なんだ？ ん？ あ？ え？,,in-place only until pointers are mapped
+embedded-00115,COMBAT.BIN,embedded,114,348032,18,,カンニンブクロのオッポが切れたぞォ！,,in-place only until pointers are mapped
+embedded-00116,COMBAT.BIN,embedded,115,348076,8,,きみ まじで殺す,,in-place only until pointers are mapped
+embedded-00117,COMBAT.BIN,embedded,116,348120,18,,まだ 用あんのか？ あかん あかん！,,in-place only until pointers are mapped
+embedded-00118,COMBAT.BIN,embedded,117,348164,18,,おばえぇぇぇぇ 許許許許ザネエェ！！,,in-place only until pointers are mapped
+embedded-00119,COMBAT.BIN,embedded,118,348208,16,,敵怒中仮MES会話種族F会話不能,,in-place only until pointers are mapped
+embedded-00120,COMBAT.BIN,embedded,119,348252,17,,フッ… ナンダト イウノダ フッ…,,in-place only until pointers are mapped
+embedded-00121,COMBAT.BIN,embedded,120,348296,16,,オレサマ オマエ マルカジリ！！,,in-place only until pointers are mapped
+embedded-00122,COMBAT.BIN,embedded,121,348340,19,,やめよ 我が怒り すぐには おさまらぬ,,in-place only until pointers are mapped
+embedded-00123,COMBAT.BIN,embedded,122,348384,11,,さあ 剣をお取りなさい,,in-place only until pointers are mapped
+embedded-00124,COMBAT.BIN,embedded,123,348428,15,,すこし 考えさせて いただくわ,,in-place only until pointers are mapped
+embedded-00125,COMBAT.BIN,embedded,124,348472,20,,待てよ！ ちょっとは ほっといてくれよ！,,in-place only until pointers are mapped
+embedded-00126,COMBAT.BIN,embedded,125,348516,10,,刺してやる ホンキよ,,in-place only until pointers are mapped
+embedded-00127,COMBAT.BIN,embedded,126,348560,20,,おじさん！ ボク おこってるんだからね！,,in-place only until pointers are mapped
+embedded-00128,COMBAT.BIN,embedded,127,348604,13,,おじちゃんの ばかぁ〜！！,,in-place only until pointers are mapped
+embedded-00129,COMBAT.BIN,embedded,128,348648,18,,待って 今は あなたと話したくない…,,in-place only until pointers are mapped
+embedded-00130,COMBAT.BIN,embedded,129,348692,20,,なんだあ？？ なんだ？？ なんだよう！！,,in-place only until pointers are mapped
+embedded-00131,COMBAT.BIN,embedded,130,348736,17,,ちと おきゅうをすえてやろうかのゥ,,in-place only until pointers are mapped
+embedded-00132,COMBAT.BIN,embedded,131,348780,11,,ばかとは 話したくない,,in-place only until pointers are mapped
+embedded-00133,COMBAT.BIN,embedded,132,348824,19,,なんや 考え 改めるまで 話さへんで〜,,in-place only until pointers are mapped
+embedded-00134,COMBAT.BIN,embedded,133,348868,19,,おでヲォ バガバガバガバガニズルナァ！,,in-place only until pointers are mapped
+embedded-00135,COMBAT.BIN,embedded,134,348912,17,,敵禁止中仮MES会話種族F会話不能,,in-place only until pointers are mapped
+embedded-00136,COMBAT.BIN,embedded,135,348956,20,,オイ ヤメテオケ ヤツトノ対話ハ 無駄ダ,,in-place only until pointers are mapped
+embedded-00137,COMBAT.BIN,embedded,136,349000,14,,ヌウ・・・オレサマ ハラペコ,,in-place only until pointers are mapped
+embedded-00138,COMBAT.BIN,embedded,137,349044,19,,やめておくがよい 意味を持たぬことはな,,in-place only until pointers are mapped
+embedded-00139,COMBAT.BIN,embedded,138,349088,20,,この様な外道を のさばらせてはおけません,,in-place only until pointers are mapped
+embedded-00140,COMBAT.BIN,embedded,139,349132,17,,こんな方と お話し しても 無駄よ,,in-place only until pointers are mapped
+embedded-00141,COMBAT.BIN,embedded,140,349176,20,,つまんね−ヤツだから 構うことね−よ！！,,in-place only until pointers are mapped
+embedded-00142,COMBAT.BIN,embedded,141,349220,12,,刺してやろうよ こんなの,,in-place only until pointers are mapped
+embedded-00143,COMBAT.BIN,embedded,142,349264,20,,このおじさん あいてにしちゃ ダメだよ！,,in-place only until pointers are mapped
+embedded-00144,COMBAT.BIN,embedded,143,349308,14,,早く 血ぃ出そぉ 出そぉ〜□,,in-place only until pointers are mapped
+embedded-00145,COMBAT.BIN,embedded,144,349352,20,,だめよ！！ あんなヒドイ人 相手にしちゃ,,in-place only until pointers are mapped
+embedded-00146,COMBAT.BIN,embedded,145,349396,20,,やめろおおおお やめろ やめろ やめろお,,in-place only until pointers are mapped
+embedded-00147,COMBAT.BIN,embedded,146,349440,19,,これも定めじゃけェ カンニンしてくれェ,,in-place only until pointers are mapped
+embedded-00148,COMBAT.BIN,embedded,147,349484,11,,あんな奴 死んでいいよ,,in-place only until pointers are mapped
+embedded-00149,COMBAT.BIN,embedded,148,349528,20,,あいつ あかん！ ほっとけ！ ほっとけ！,,in-place only until pointers are mapped
+embedded-00150,COMBAT.BIN,embedded,149,349572,14,,おばえモォ 手手手手手伝エェ,,in-place only until pointers are mapped
+embedded-00151,COMBAT.BIN,embedded,150,349616,18,,敵他禁止中仮MES会話種族F会話不能,,in-place only until pointers are mapped
+embedded-00152,COMBAT.BIN,embedded,151,349660,18,,イイ 月夜ダ… ウオオオオオ…！！！,,in-place only until pointers are mapped
+embedded-00153,COMBAT.BIN,embedded,152,349704,17,,アオォォォ！ アオアオォォォォ！！,,in-place only until pointers are mapped
+embedded-00154,COMBAT.BIN,embedded,153,349748,11,,今拉の 月は 美しい…,,in-place only until pointers are mapped
+embedded-00155,COMBAT.BIN,embedded,154,349792,14,,何かが起こりそうな 夜ですね,,in-place only until pointers are mapped
+embedded-00156,COMBAT.BIN,embedded,155,349836,20,,ああ 美しい月… わたくしドキドキするわ,,in-place only until pointers are mapped
+embedded-00157,COMBAT.BIN,embedded,156,349880,20,,こんな明るい夜は どっか遊び 行きて−な,,in-place only until pointers are mapped
+embedded-00158,COMBAT.BIN,embedded,157,349924,15,,月に1度は ゴキゲンナナメよ！,,in-place only until pointers are mapped
+embedded-00159,COMBAT.BIN,embedded,158,349968,19,,よふかしだ よふかしだ ワーイ ワーイ,,in-place only until pointers are mapped
+embedded-00160,COMBAT.BIN,embedded,159,350012,16,,おいしそぉ〜な月だねぇ うふふふ,,in-place only until pointers are mapped
+embedded-00161,COMBAT.BIN,embedded,160,350056,20,,ねえ… アタシ いつもよりキレイでしょ…,,in-place only until pointers are mapped
+embedded-00162,COMBAT.BIN,embedded,161,350100,20,,ウオオオオオオ オオオオォォオォオォ！！,,in-place only until pointers are mapped
+embedded-00163,COMBAT.BIN,embedded,162,350144,16,,オォオォ 満月かい 風流じゃのゥ,,in-place only until pointers are mapped
+embedded-00164,COMBAT.BIN,embedded,163,350188,15,,月にかわって……なんでもねぇよ,,in-place only until pointers are mapped
+embedded-00165,COMBAT.BIN,embedded,164,350232,20,,ええ 月夜や！！ 一杯やりたいなあ〜！！,,in-place only until pointers are mapped
+embedded-00166,COMBAT.BIN,embedded,165,350276,17,,グゲェ 丸イ月月月 美美美美ジイィ,,in-place only until pointers are mapped
+embedded-00167,COMBAT.BIN,embedded,166,350320,16,,満月中仮MES会話種族F会話不能,,in-place only until pointers are mapped
+embedded-00168,COMBAT.BIN,embedded,167,350896,19,,バグ（これとは話せないはず）WK NO,,in-place only until pointers are mapped
+embedded-00169,COMBAT.BIN,embedded,168,350938,19,,バグ（これとは話せないはず）BAD S,,in-place only until pointers are mapped
+embedded-00170,COMBAT.BIN,embedded,169,350980,19,,バグ（これとは話せないはず）DCODE,,in-place only until pointers are mapped
+embedded-00171,COMBAT.BIN,embedded,170,351022,19,,バグ（これとは話せないはず）EXIST,,in-place only until pointers are mapped
+embedded-00172,DA_3D.BIN,embedded,0,279168,133,,0“”““働深“““「深慢“慢「働”深“深働”””深仕血他深深深深“””““血働“働深慢“働“”深深“仕深働働深血深”仕仕慢“”血“深血血慢血“”仕仕「他仕他”深仕他深仕血深深他深慢”慢働仕慢”他血「深「深深““深血他仕仕深仕“深“働仕仕深血仕他血働他深仕他深肉魔神,,in-place only until pointers are mapped
+embedded-00173,DA_3D.BIN,embedded,1,279436,2,,女神,,in-place only until pointers are mapped
+embedded-00174,DA_3D.BIN,embedded,2,279442,5,,大天使霊鳥,,in-place only until pointers are mapped
+embedded-00175,DA_3D.BIN,embedded,3,279454,2,,神樹,,in-place only until pointers are mapped
+embedded-00176,DA_3D.BIN,embedded,4,279460,2,,秘神,,in-place only until pointers are mapped
+embedded-00177,DA_3D.BIN,embedded,5,279466,2,,幻魔,,in-place only until pointers are mapped
+embedded-00178,DA_3D.BIN,embedded,6,279472,2,,神獣,,in-place only until pointers are mapped
+embedded-00179,DA_3D.BIN,embedded,7,279478,2,,聖獣,,in-place only until pointers are mapped
+embedded-00180,DA_3D.BIN,embedded,8,279484,2,,精霊,,in-place only until pointers are mapped
+embedded-00181,DA_3D.BIN,embedded,9,279490,2,,御魂,,in-place only until pointers are mapped
+embedded-00182,DA_3D.BIN,embedded,10,279496,2,,英雄,,in-place only until pointers are mapped
+embedded-00183,DA_3D.BIN,embedded,11,279502,8,,破壊神地母神鬼神,,in-place only until pointers are mapped
+embedded-00184,DA_3D.BIN,embedded,12,279520,2,,龍神,,in-place only until pointers are mapped
+embedded-00185,DA_3D.BIN,embedded,13,279526,2,,天使,,in-place only until pointers are mapped
+embedded-00186,DA_3D.BIN,embedded,14,279532,2,,妖鳥,,in-place only until pointers are mapped
+embedded-00187,DA_3D.BIN,embedded,15,279538,2,,妖魔,,in-place only until pointers are mapped
+embedded-00188,DA_3D.BIN,embedded,16,279544,2,,妖精,,in-place only until pointers are mapped
+embedded-00189,DA_3D.BIN,embedded,17,279550,2,,龍王,,in-place only until pointers are mapped
+embedded-00190,DA_3D.BIN,embedded,18,279556,2,,魔獣,,in-place only until pointers are mapped
+embedded-00191,DA_3D.BIN,embedded,19,279562,2,,珍獣,,in-place only until pointers are mapped
+embedded-00192,DA_3D.BIN,embedded,20,279568,2,,地霊,,in-place only until pointers are mapped
+embedded-00193,DA_3D.BIN,embedded,21,279574,2,,夜魔,,in-place only until pointers are mapped
+embedded-00194,DA_3D.BIN,embedded,22,279580,5,,堕天使妖鬼,,in-place only until pointers are mapped
+embedded-00195,DA_3D.BIN,embedded,23,279592,2,,鬼女,,in-place only until pointers are mapped
+embedded-00196,DA_3D.BIN,embedded,24,279598,2,,邪神,,in-place only until pointers are mapped
+embedded-00197,DA_3D.BIN,embedded,25,279604,2,,凶鳥,,in-place only until pointers are mapped
+embedded-00198,DA_3D.BIN,embedded,26,279610,2,,妖樹,,in-place only until pointers are mapped
+embedded-00199,DA_3D.BIN,embedded,27,279616,2,,死神,,in-place only until pointers are mapped
+embedded-00200,DA_3D.BIN,embedded,28,279622,2,,妖獣,,in-place only until pointers are mapped
+embedded-00201,DA_3D.BIN,embedded,29,279628,2,,邪鬼,,in-place only until pointers are mapped
+embedded-00202,DA_3D.BIN,embedded,30,279634,2,,屍鬼,,in-place only until pointers are mapped
+embedded-00203,DA_3D.BIN,embedded,31,279640,2,,妖虫,,in-place only until pointers are mapped
+embedded-00204,DA_3D.BIN,embedded,32,279646,2,,魔王,,in-place only until pointers are mapped
+embedded-00205,DA_3D.BIN,embedded,33,279652,2,,邪龍,,in-place only until pointers are mapped
+embedded-00206,DA_3D.BIN,embedded,34,279658,2,,幽鬼,,in-place only until pointers are mapped
+embedded-00207,DA_3D.BIN,embedded,35,279664,2,,悪霊,,in-place only until pointers are mapped
+embedded-00208,DA_3D.BIN,embedded,36,279670,2,,外道,,in-place only until pointers are mapped
+embedded-00209,DA_3D.BIN,embedded,37,279676,2,,造魔,,in-place only until pointers are mapped
+embedded-00210,DA_3D.BIN,embedded,38,279688,16,,物理攻撃に弱  魔法を反射   ,,in-place only until pointers are mapped
+embedded-00211,DA_3D.BIN,embedded,39,279722,16,,火炎に弱            ,,in-place only until pointers are mapped
+embedded-00212,DA_3D.BIN,embedded,40,279756,16,,物理に強    破魔無効    ,,in-place only until pointers are mapped
+embedded-00213,DA_3D.BIN,embedded,41,279790,16,,魔法に強    破魔無効    ,,in-place only until pointers are mapped
+embedded-00214,DA_3D.BIN,embedded,42,279824,16,,全攻撃に強   破魔無効    ,,in-place only until pointers are mapped
+embedded-00215,DA_3D.BIN,embedded,43,279858,16,,火炎反射 氷結に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00216,DA_3D.BIN,embedded,44,279892,16,,火炎無効 氷結に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00217,DA_3D.BIN,embedded,45,279926,16,,氷結反射 火炎に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00218,DA_3D.BIN,embedded,46,279960,16,,衝・念に強 火炎に弱 破魔無効 ,,in-place only until pointers are mapped
+embedded-00219,DA_3D.BIN,embedded,47,279994,16,,氷結無効    破魔無効    ,,in-place only until pointers are mapped
+embedded-00220,DA_3D.BIN,embedded,48,280028,16,,電撃反射 剣技に強 破魔無効  ,,in-place only until pointers are mapped
+embedded-00221,DA_3D.BIN,embedded,49,280062,16,,電撃無効    破魔無効    ,,in-place only until pointers are mapped
+embedded-00222,DA_3D.BIN,embedded,50,280096,12,,衝撃反射 技に強破魔無効,,in-place only until pointers are mapped
+embedded-00223,DA_3D.BIN,embedded,51,280130,16,,呪殺反射    破魔無効    ,,in-place only until pointers are mapped
+embedded-00224,DA_3D.BIN,embedded,52,280164,16,,念動吸収    破魔・呪殺無効 ,,in-place only until pointers are mapped
+embedded-00225,DA_3D.BIN,embedded,53,280198,16,,突撃・技・剣技反射 破魔無効  ,,in-place only until pointers are mapped
+embedded-00226,DA_3D.BIN,embedded,54,280232,16,,呪殺に強    破魔無効    ,,in-place only until pointers are mapped
+embedded-00227,DA_3D.BIN,embedded,55,280266,16,,破魔反射    物理に強    ,,in-place only until pointers are mapped
+embedded-00228,DA_3D.BIN,embedded,56,280300,16,,突撃に弱 精神・魔力・破魔無効 ,,in-place only until pointers are mapped
+embedded-00229,DA_3D.BIN,embedded,57,280334,16,,衝撃に強 特技に強 破魔無効  ,,in-place only until pointers are mapped
+embedded-00230,DA_3D.BIN,embedded,58,280368,16,,電撃に強    破魔無効    ,,in-place only until pointers are mapped
+embedded-00231,DA_3D.BIN,embedded,59,280402,16,,念動・精神・魔力反射 破魔無効 ,,in-place only until pointers are mapped
+embedded-00232,DA_3D.BIN,embedded,60,280436,16,,破魔・呪殺反射 技・剣技に弱  ,,in-place only until pointers are mapped
+embedded-00233,DA_3D.BIN,embedded,61,280470,16,,魔法に強 悪魔の攻撃・突撃に弱 ,,in-place only until pointers are mapped
+embedded-00234,DA_3D.BIN,embedded,62,280504,16,,火炎吸収    氷結・ガンに弱 ,,in-place only until pointers are mapped
+embedded-00235,DA_3D.BIN,embedded,63,280538,16,,電撃吸収    呪殺・ガンに弱 ,,in-place only until pointers are mapped
+embedded-00236,DA_3D.BIN,embedded,64,280572,16,,衝撃に強    ガンに弱    ,,in-place only until pointers are mapped
+embedded-00237,DA_3D.BIN,embedded,65,280606,16,,破魔・呪殺反射 火炎に弱    ,,in-place only until pointers are mapped
+embedded-00238,DA_3D.BIN,embedded,66,280640,16,,火炎に弱    呪殺無効    ,,in-place only until pointers are mapped
+embedded-00239,DA_3D.BIN,embedded,67,280674,16,,火炎に弱            ,,in-place only until pointers are mapped
+embedded-00240,DA_3D.BIN,embedded,68,280708,16,,火炎・氷結に強 破魔無効    ,,in-place only until pointers are mapped
+embedded-00241,DA_3D.BIN,embedded,69,280742,16,,衝撃に強 呪殺に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00242,DA_3D.BIN,embedded,70,280776,16,,火炎・氷結に弱 破魔・呪殺無効 ,,in-place only until pointers are mapped
+embedded-00243,DA_3D.BIN,embedded,71,280810,16,,魔法は吸収か無効物理に弱    ,,in-place only until pointers are mapped
+embedded-00244,DA_3D.BIN,embedded,72,280844,16,,電撃・衝撃・念動に強      ,,in-place only until pointers are mapped
+embedded-00245,DA_3D.BIN,embedded,73,280878,16,,呪殺に弱    他の魔法には強 ,,in-place only until pointers are mapped
+embedded-00246,DA_3D.BIN,embedded,74,280912,16,,火炎・氷結に強 電撃に弱    ,,in-place only until pointers are mapped
+embedded-00247,DA_3D.BIN,embedded,75,280946,16,,火炎吸収    氷結に弱    ,,in-place only until pointers are mapped
+embedded-00248,DA_3D.BIN,embedded,76,280980,16,,氷結反射    火炎・突撃に弱 ,,in-place only until pointers are mapped
+embedded-00249,DA_3D.BIN,embedded,77,281014,16,,衝撃反射    呪殺に弱    ,,in-place only until pointers are mapped
+embedded-00250,DA_3D.BIN,embedded,78,281048,16,,電撃吸収 念動に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00251,DA_3D.BIN,embedded,79,281082,16,,破魔・呪殺反射 物理に弱    ,,in-place only until pointers are mapped
+embedded-00252,DA_3D.BIN,embedded,80,281116,16,,火炎・氷結・電撃に強      ,,in-place only until pointers are mapped
+embedded-00253,DA_3D.BIN,embedded,81,281150,16,,魔法反射    物理に弱    ,,in-place only until pointers are mapped
+embedded-00254,DA_3D.BIN,embedded,82,281184,16,,魔法に強    物理に弱    ,,in-place only until pointers are mapped
+embedded-00255,DA_3D.BIN,embedded,83,281218,16,,剣に強 氷結・衝撃・ガンに弱  ,,in-place only until pointers are mapped
+embedded-00256,DA_3D.BIN,embedded,84,281252,16,,呪殺反射    電撃に弱    ,,in-place only until pointers are mapped
+embedded-00257,DA_3D.BIN,embedded,85,281286,16,,火炎無効    氷結に弱    ,,in-place only until pointers are mapped
+embedded-00258,DA_3D.BIN,embedded,86,281320,16,,衝撃に強    物理に強    ,,in-place only until pointers are mapped
+embedded-00259,DA_3D.BIN,embedded,87,281354,16,,氷結吸収    火炎に弱    ,,in-place only until pointers are mapped
+embedded-00260,DA_3D.BIN,embedded,88,281388,16,,電撃吸収    呪殺無効    ,,in-place only until pointers are mapped
+embedded-00261,DA_3D.BIN,embedded,89,281422,16,,電撃に強            ,,in-place only until pointers are mapped
+embedded-00262,DA_3D.BIN,embedded,90,281456,16,,火炎吸収            ,,in-place only until pointers are mapped
+embedded-00263,DA_3D.BIN,embedded,91,281490,16,,物理に強    電撃に弱    ,,in-place only until pointers are mapped
+embedded-00264,DA_3D.BIN,embedded,92,281524,16,,呪殺吸収    氷結・電撃無効 ,,in-place only until pointers are mapped
+embedded-00265,DA_3D.BIN,embedded,93,281558,16,,破魔・呪殺吸収 剣技に弱    ,,in-place only until pointers are mapped
+embedded-00266,DA_3D.BIN,embedded,94,281592,16,,衝撃・念動に強         ,,in-place only until pointers are mapped
+embedded-00267,DA_3D.BIN,embedded,95,281626,16,,呪殺・神経無効 火炎・破魔に弱 ,,in-place only until pointers are mapped
+embedded-00268,DA_3D.BIN,embedded,96,281660,16,,呪殺・ガン無効 破魔に弱    ,,in-place only until pointers are mapped
+embedded-00269,DA_3D.BIN,embedded,97,281694,16,,火炎反射 念動無効 氷結に弱  ,,in-place only until pointers are mapped
+embedded-00270,DA_3D.BIN,embedded,98,281728,16,,火炎・氷結に弱         ,,in-place only until pointers are mapped
+embedded-00271,DA_3D.BIN,embedded,99,281762,16,,物理反射 呪殺に弱 魔法に弱  ,,in-place only until pointers are mapped
+embedded-00272,DA_3D.BIN,embedded,100,281796,16,,火・氷・電吸収 破魔呪殺無効  ,,in-place only until pointers are mapped
+embedded-00273,DA_3D.BIN,embedded,101,281830,16,,破魔呪殺反射  物理に強    ,,in-place only until pointers are mapped
+embedded-00274,DA_3D.BIN,embedded,102,281864,16,,呪殺無効            ,,in-place only until pointers are mapped
+embedded-00275,DA_3D.BIN,embedded,103,281898,13,,破魔・呪殺・精神・神経無効,,in-place only until pointers are mapped
+embedded-00276,DA_3D.BIN,embedded,104,281932,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00277,DA_3D.BIN,embedded,105,281966,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00278,DA_3D.BIN,embedded,106,282000,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00279,DA_3D.BIN,embedded,107,282034,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00280,DA_3D.BIN,embedded,108,282068,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00281,DA_3D.BIN,embedded,109,282102,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00282,DA_3D.BIN,embedded,110,282136,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00283,DA_3D.BIN,embedded,111,282170,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00284,DA_3D.BIN,embedded,112,282204,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00285,DA_3D.BIN,embedded,113,282238,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00286,DA_3D.BIN,embedded,114,282272,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00287,DA_3D.BIN,embedded,115,282306,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00288,DA_3D.BIN,embedded,116,282340,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00289,DA_3D.BIN,embedded,117,282374,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00290,DA_3D.BIN,embedded,118,282408,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00291,DA_3D.BIN,embedded,119,282442,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00292,DA_3D.BIN,embedded,120,282476,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00293,DA_3D.BIN,embedded,121,282510,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00294,DA_3D.BIN,embedded,122,282544,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00295,DA_3D.BIN,embedded,123,282578,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00296,DA_3D.BIN,embedded,124,282612,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00297,DA_3D.BIN,embedded,125,282646,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00298,DA_3D.BIN,embedded,126,282680,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00299,DA_3D.BIN,embedded,127,282714,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00300,DA_3D.BIN,embedded,128,282748,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00301,DA_3D.BIN,embedded,129,282782,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00302,DA_3D.BIN,embedded,130,282816,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00303,DA_3D.BIN,embedded,131,282850,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00304,DA_3D.BIN,embedded,132,282884,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00305,DA_3D.BIN,embedded,133,282918,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00306,DUMP.BIN,embedded,0,29638,4,,サゾ  ,,in-place only until pointers are mapped
+embedded-00307,EVENT.BIN,embedded,0,91394,6,,．→ロ珍  ,,in-place only until pointers are mapped
+embedded-00308,EVENT.BIN,embedded,1,144036,4,,地ラトッ,,in-place only until pointers are mapped
+embedded-00309,EVENT.BIN,embedded,2,187506,4,,魂珍破夜,,in-place only until pointers are mapped
+embedded-00310,EVENT.BIN,embedded,3,192690,6,,雄死地珍破夜,,in-place only until pointers are mapped
+embedded-00311,EVENT.BIN,embedded,4,271936,2,,魔神,,in-place only until pointers are mapped
+embedded-00312,EVENT.BIN,embedded,5,271944,2,,女神,,in-place only until pointers are mapped
+embedded-00313,EVENT.BIN,embedded,6,271952,3,,大天使,,in-place only until pointers are mapped
+embedded-00314,EVENT.BIN,embedded,7,271960,2,,霊鳥,,in-place only until pointers are mapped
+embedded-00315,EVENT.BIN,embedded,8,271968,2,,神樹,,in-place only until pointers are mapped
+embedded-00316,EVENT.BIN,embedded,9,271976,2,,秘神,,in-place only until pointers are mapped
+embedded-00317,EVENT.BIN,embedded,10,271984,2,,幻魔,,in-place only until pointers are mapped
+embedded-00318,EVENT.BIN,embedded,11,271992,2,,神獣,,in-place only until pointers are mapped
+embedded-00319,EVENT.BIN,embedded,12,272000,2,,聖獣,,in-place only until pointers are mapped
+embedded-00320,EVENT.BIN,embedded,13,272008,2,,精霊,,in-place only until pointers are mapped
+embedded-00321,EVENT.BIN,embedded,14,272016,2,,御魂,,in-place only until pointers are mapped
+embedded-00322,EVENT.BIN,embedded,15,272024,2,,英雄,,in-place only until pointers are mapped
+embedded-00323,EVENT.BIN,embedded,16,272032,3,,破壊神,,in-place only until pointers are mapped
+embedded-00324,EVENT.BIN,embedded,17,272040,3,,地母神,,in-place only until pointers are mapped
+embedded-00325,EVENT.BIN,embedded,18,272048,2,,鬼神,,in-place only until pointers are mapped
+embedded-00326,EVENT.BIN,embedded,19,272056,2,,龍神,,in-place only until pointers are mapped
+embedded-00327,EVENT.BIN,embedded,20,272064,2,,天使,,in-place only until pointers are mapped
+embedded-00328,EVENT.BIN,embedded,21,272072,2,,妖鳥,,in-place only until pointers are mapped
+embedded-00329,EVENT.BIN,embedded,22,272080,2,,妖魔,,in-place only until pointers are mapped
+embedded-00330,EVENT.BIN,embedded,23,272088,2,,妖精,,in-place only until pointers are mapped
+embedded-00331,EVENT.BIN,embedded,24,272096,2,,龍王,,in-place only until pointers are mapped
+embedded-00332,EVENT.BIN,embedded,25,272104,2,,魔獣,,in-place only until pointers are mapped
+embedded-00333,EVENT.BIN,embedded,26,272112,2,,珍獣,,in-place only until pointers are mapped
+embedded-00334,EVENT.BIN,embedded,27,272120,2,,地霊,,in-place only until pointers are mapped
+embedded-00335,EVENT.BIN,embedded,28,272128,2,,夜魔,,in-place only until pointers are mapped
+embedded-00336,EVENT.BIN,embedded,29,272136,3,,堕天使,,in-place only until pointers are mapped
+embedded-00337,EVENT.BIN,embedded,30,272144,2,,妖鬼,,in-place only until pointers are mapped
+embedded-00338,EVENT.BIN,embedded,31,272152,2,,鬼女,,in-place only until pointers are mapped
+embedded-00339,EVENT.BIN,embedded,32,272160,2,,邪神,,in-place only until pointers are mapped
+embedded-00340,EVENT.BIN,embedded,33,272168,2,,凶鳥,,in-place only until pointers are mapped
+embedded-00341,EVENT.BIN,embedded,34,272176,2,,妖樹,,in-place only until pointers are mapped
+embedded-00342,EVENT.BIN,embedded,35,272184,2,,死神,,in-place only until pointers are mapped
+embedded-00343,EVENT.BIN,embedded,36,272192,2,,妖獣,,in-place only until pointers are mapped
+embedded-00344,EVENT.BIN,embedded,37,272200,2,,邪鬼,,in-place only until pointers are mapped
+embedded-00345,EVENT.BIN,embedded,38,272208,2,,屍鬼,,in-place only until pointers are mapped
+embedded-00346,EVENT.BIN,embedded,39,272216,2,,妖虫,,in-place only until pointers are mapped
+embedded-00347,EVENT.BIN,embedded,40,272224,2,,魔王,,in-place only until pointers are mapped
+embedded-00348,EVENT.BIN,embedded,41,272232,2,,邪龍,,in-place only until pointers are mapped
+embedded-00349,EVENT.BIN,embedded,42,272240,2,,幽鬼,,in-place only until pointers are mapped
+embedded-00350,EVENT.BIN,embedded,43,272248,2,,悪霊,,in-place only until pointers are mapped
+embedded-00351,EVENT.BIN,embedded,44,272256,2,,外道,,in-place only until pointers are mapped
+embedded-00352,EVENT.BIN,embedded,45,272264,2,,造魔,,in-place only until pointers are mapped
+embedded-00353,EVENT.BIN,embedded,46,294068,26,,おかきくけこさしすせそたちそつてそとなにぬねそのはそ,,in-place only until pointers are mapped
+embedded-00354,EVENT.BIN,embedded,47,345224,140,,0“”““働深“““「深慢“慢「働”深“深働”””深仕血他深深深深“””““血働“働深慢“働“”深深“仕深働働深血深”仕仕慢“”血“深血血慢血“”仕仕「他仕他”深仕他深仕血深深他深慢”慢働仕慢”他血「深「深深““深血他仕仕深仕“深“働仕仕深血仕他血働他深仕他深肉合体させてよいか？,,in-place only until pointers are mapped
+embedded-00355,EVENT.BIN,embedded,48,345526,31,,残念だが、おまえのレベルでは合体できない同じ仲魔がいるようだな,,in-place only until pointers are mapped
+embedded-00356,EVENT.BIN,embedded,49,345606,8,,では合体させるぞ,,in-place only until pointers are mapped
+embedded-00357,EVENT.BIN,embedded,50,346152,2,,魔神,,in-place only until pointers are mapped
+embedded-00358,EVENT.BIN,embedded,51,346158,2,,女神,,in-place only until pointers are mapped
+embedded-00359,EVENT.BIN,embedded,52,346164,5,,大天使霊鳥,,in-place only until pointers are mapped
+embedded-00360,EVENT.BIN,embedded,53,346176,2,,神樹,,in-place only until pointers are mapped
+embedded-00361,EVENT.BIN,embedded,54,346182,2,,秘神,,in-place only until pointers are mapped
+embedded-00362,EVENT.BIN,embedded,55,346188,2,,幻魔,,in-place only until pointers are mapped
+embedded-00363,EVENT.BIN,embedded,56,346194,2,,神獣,,in-place only until pointers are mapped
+embedded-00364,EVENT.BIN,embedded,57,346200,2,,聖獣,,in-place only until pointers are mapped
+embedded-00365,EVENT.BIN,embedded,58,346206,2,,精霊,,in-place only until pointers are mapped
+embedded-00366,EVENT.BIN,embedded,59,346212,2,,御魂,,in-place only until pointers are mapped
+embedded-00367,EVENT.BIN,embedded,60,346218,2,,英雄,,in-place only until pointers are mapped
+embedded-00368,EVENT.BIN,embedded,61,346224,8,,破壊神地母神鬼神,,in-place only until pointers are mapped
+embedded-00369,EVENT.BIN,embedded,62,346242,2,,龍神,,in-place only until pointers are mapped
+embedded-00370,EVENT.BIN,embedded,63,346248,2,,天使,,in-place only until pointers are mapped
+embedded-00371,EVENT.BIN,embedded,64,346254,2,,妖鳥,,in-place only until pointers are mapped
+embedded-00372,EVENT.BIN,embedded,65,346260,2,,妖魔,,in-place only until pointers are mapped
+embedded-00373,EVENT.BIN,embedded,66,346266,2,,妖精,,in-place only until pointers are mapped
+embedded-00374,EVENT.BIN,embedded,67,346272,2,,龍王,,in-place only until pointers are mapped
+embedded-00375,EVENT.BIN,embedded,68,346278,2,,魔獣,,in-place only until pointers are mapped
+embedded-00376,EVENT.BIN,embedded,69,346284,2,,珍獣,,in-place only until pointers are mapped
+embedded-00377,EVENT.BIN,embedded,70,346290,2,,地霊,,in-place only until pointers are mapped
+embedded-00378,EVENT.BIN,embedded,71,346296,2,,夜魔,,in-place only until pointers are mapped
+embedded-00379,EVENT.BIN,embedded,72,346302,5,,堕天使妖鬼,,in-place only until pointers are mapped
+embedded-00380,EVENT.BIN,embedded,73,346314,2,,鬼女,,in-place only until pointers are mapped
+embedded-00381,EVENT.BIN,embedded,74,346320,2,,邪神,,in-place only until pointers are mapped
+embedded-00382,EVENT.BIN,embedded,75,346326,2,,凶鳥,,in-place only until pointers are mapped
+embedded-00383,EVENT.BIN,embedded,76,346332,2,,妖樹,,in-place only until pointers are mapped
+embedded-00384,EVENT.BIN,embedded,77,346338,2,,死神,,in-place only until pointers are mapped
+embedded-00385,EVENT.BIN,embedded,78,346344,2,,妖獣,,in-place only until pointers are mapped
+embedded-00386,EVENT.BIN,embedded,79,346350,2,,邪鬼,,in-place only until pointers are mapped
+embedded-00387,EVENT.BIN,embedded,80,346356,2,,屍鬼,,in-place only until pointers are mapped
+embedded-00388,EVENT.BIN,embedded,81,346362,2,,妖虫,,in-place only until pointers are mapped
+embedded-00389,EVENT.BIN,embedded,82,346368,2,,魔王,,in-place only until pointers are mapped
+embedded-00390,EVENT.BIN,embedded,83,346374,2,,邪龍,,in-place only until pointers are mapped
+embedded-00391,EVENT.BIN,embedded,84,346380,2,,幽鬼,,in-place only until pointers are mapped
+embedded-00392,EVENT.BIN,embedded,85,346386,2,,悪霊,,in-place only until pointers are mapped
+embedded-00393,EVENT.BIN,embedded,86,346392,2,,外道,,in-place only until pointers are mapped
+embedded-00394,EVENT.BIN,embedded,87,346398,2,,造魔,,in-place only until pointers are mapped
+embedded-00395,EVENT.BIN,embedded,88,346410,16,,物理攻撃に弱  魔法を反射   ,,in-place only until pointers are mapped
+embedded-00396,EVENT.BIN,embedded,89,346444,16,,火炎に弱            ,,in-place only until pointers are mapped
+embedded-00397,EVENT.BIN,embedded,90,346478,16,,物理に強    破魔無効    ,,in-place only until pointers are mapped
+embedded-00398,EVENT.BIN,embedded,91,346512,16,,魔法に強    破魔無効    ,,in-place only until pointers are mapped
+embedded-00399,EVENT.BIN,embedded,92,346546,16,,全攻撃に強   破魔無効    ,,in-place only until pointers are mapped
+embedded-00400,EVENT.BIN,embedded,93,346580,16,,火炎反射 氷結に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00401,EVENT.BIN,embedded,94,346614,16,,火炎無効 氷結に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00402,EVENT.BIN,embedded,95,346648,16,,氷結反射 火炎に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00403,EVENT.BIN,embedded,96,346682,16,,衝・念に強 火炎に弱 破魔無効 ,,in-place only until pointers are mapped
+embedded-00404,EVENT.BIN,embedded,97,346716,16,,氷結無効    破魔無効    ,,in-place only until pointers are mapped
+embedded-00405,EVENT.BIN,embedded,98,346750,16,,電撃反射 剣技に強 破魔無効  ,,in-place only until pointers are mapped
+embedded-00406,EVENT.BIN,embedded,99,346784,16,,電撃無効    破魔無効    ,,in-place only until pointers are mapped
+embedded-00407,EVENT.BIN,embedded,100,346818,12,,衝撃反射 技に強破魔無効,,in-place only until pointers are mapped
+embedded-00408,EVENT.BIN,embedded,101,346852,16,,呪殺反射    破魔無効    ,,in-place only until pointers are mapped
+embedded-00409,EVENT.BIN,embedded,102,346886,16,,念動吸収    破魔・呪殺無効 ,,in-place only until pointers are mapped
+embedded-00410,EVENT.BIN,embedded,103,346920,16,,突撃・技・剣技反射 破魔無効  ,,in-place only until pointers are mapped
+embedded-00411,EVENT.BIN,embedded,104,346954,16,,呪殺に強    破魔無効    ,,in-place only until pointers are mapped
+embedded-00412,EVENT.BIN,embedded,105,346988,16,,破魔反射    物理に強    ,,in-place only until pointers are mapped
+embedded-00413,EVENT.BIN,embedded,106,347022,16,,突撃に弱 精神・魔力・破魔無効 ,,in-place only until pointers are mapped
+embedded-00414,EVENT.BIN,embedded,107,347056,16,,衝撃に強 特技に強 破魔無効  ,,in-place only until pointers are mapped
+embedded-00415,EVENT.BIN,embedded,108,347090,16,,電撃に強    破魔無効    ,,in-place only until pointers are mapped
+embedded-00416,EVENT.BIN,embedded,109,347124,16,,念動・精神・魔力反射 破魔無効 ,,in-place only until pointers are mapped
+embedded-00417,EVENT.BIN,embedded,110,347158,16,,破魔・呪殺反射 技・剣技に弱  ,,in-place only until pointers are mapped
+embedded-00418,EVENT.BIN,embedded,111,347192,16,,魔法に強 悪魔の攻撃・突撃に弱 ,,in-place only until pointers are mapped
+embedded-00419,EVENT.BIN,embedded,112,347226,16,,火炎吸収    氷結・ガンに弱 ,,in-place only until pointers are mapped
+embedded-00420,EVENT.BIN,embedded,113,347260,16,,電撃吸収    呪殺・ガンに弱 ,,in-place only until pointers are mapped
+embedded-00421,EVENT.BIN,embedded,114,347294,16,,衝撃に強    ガンに弱    ,,in-place only until pointers are mapped
+embedded-00422,EVENT.BIN,embedded,115,347328,16,,破魔・呪殺反射 火炎に弱    ,,in-place only until pointers are mapped
+embedded-00423,EVENT.BIN,embedded,116,347362,16,,火炎に弱    呪殺無効    ,,in-place only until pointers are mapped
+embedded-00424,EVENT.BIN,embedded,117,347396,16,,火炎に弱            ,,in-place only until pointers are mapped
+embedded-00425,EVENT.BIN,embedded,118,347430,16,,火炎・氷結に強 破魔無効    ,,in-place only until pointers are mapped
+embedded-00426,EVENT.BIN,embedded,119,347464,16,,衝撃に強 呪殺に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00427,EVENT.BIN,embedded,120,347498,16,,火炎・氷結に弱 破魔・呪殺無効 ,,in-place only until pointers are mapped
+embedded-00428,EVENT.BIN,embedded,121,347532,16,,魔法は吸収か無効物理に弱    ,,in-place only until pointers are mapped
+embedded-00429,EVENT.BIN,embedded,122,347566,16,,電撃・衝撃・念動に強      ,,in-place only until pointers are mapped
+embedded-00430,EVENT.BIN,embedded,123,347600,16,,呪殺に弱    他の魔法には強 ,,in-place only until pointers are mapped
+embedded-00431,EVENT.BIN,embedded,124,347634,16,,火炎・氷結に強 電撃に弱    ,,in-place only until pointers are mapped
+embedded-00432,EVENT.BIN,embedded,125,347668,16,,火炎吸収    氷結に弱    ,,in-place only until pointers are mapped
+embedded-00433,EVENT.BIN,embedded,126,347702,16,,氷結反射    火炎・突撃に弱 ,,in-place only until pointers are mapped
+embedded-00434,EVENT.BIN,embedded,127,347736,16,,衝撃反射    呪殺に弱    ,,in-place only until pointers are mapped
+embedded-00435,EVENT.BIN,embedded,128,347770,16,,電撃吸収 念動に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00436,EVENT.BIN,embedded,129,347804,16,,破魔・呪殺反射 物理に弱    ,,in-place only until pointers are mapped
+embedded-00437,EVENT.BIN,embedded,130,347838,16,,火炎・氷結・電撃に強      ,,in-place only until pointers are mapped
+embedded-00438,EVENT.BIN,embedded,131,347872,16,,魔法反射    物理に弱    ,,in-place only until pointers are mapped
+embedded-00439,EVENT.BIN,embedded,132,347906,16,,魔法に強    物理に弱    ,,in-place only until pointers are mapped
+embedded-00440,EVENT.BIN,embedded,133,347940,16,,剣に強 氷結・衝撃・ガンに弱  ,,in-place only until pointers are mapped
+embedded-00441,EVENT.BIN,embedded,134,347974,16,,呪殺反射    電撃に弱    ,,in-place only until pointers are mapped
+embedded-00442,EVENT.BIN,embedded,135,348008,16,,火炎無効    氷結に弱    ,,in-place only until pointers are mapped
+embedded-00443,EVENT.BIN,embedded,136,348042,16,,衝撃に強    物理に強    ,,in-place only until pointers are mapped
+embedded-00444,EVENT.BIN,embedded,137,348076,16,,氷結吸収    火炎に弱    ,,in-place only until pointers are mapped
+embedded-00445,EVENT.BIN,embedded,138,348110,16,,電撃吸収    呪殺無効    ,,in-place only until pointers are mapped
+embedded-00446,EVENT.BIN,embedded,139,348144,16,,電撃に強            ,,in-place only until pointers are mapped
+embedded-00447,EVENT.BIN,embedded,140,348178,16,,火炎吸収            ,,in-place only until pointers are mapped
+embedded-00448,EVENT.BIN,embedded,141,348212,16,,物理に強    電撃に弱    ,,in-place only until pointers are mapped
+embedded-00449,EVENT.BIN,embedded,142,348246,16,,呪殺吸収    氷結・電撃無効 ,,in-place only until pointers are mapped
+embedded-00450,EVENT.BIN,embedded,143,348280,16,,破魔・呪殺吸収 剣技に弱    ,,in-place only until pointers are mapped
+embedded-00451,EVENT.BIN,embedded,144,348314,16,,衝撃・念動に強         ,,in-place only until pointers are mapped
+embedded-00452,EVENT.BIN,embedded,145,348348,16,,呪殺・神経無効 火炎・破魔に弱 ,,in-place only until pointers are mapped
+embedded-00453,EVENT.BIN,embedded,146,348382,16,,呪殺・ガン無効 破魔に弱    ,,in-place only until pointers are mapped
+embedded-00454,EVENT.BIN,embedded,147,348416,16,,火炎反射 念動無効 氷結に弱  ,,in-place only until pointers are mapped
+embedded-00455,EVENT.BIN,embedded,148,348450,16,,火炎・氷結に弱         ,,in-place only until pointers are mapped
+embedded-00456,EVENT.BIN,embedded,149,348484,16,,物理反射 呪殺に弱 魔法に弱  ,,in-place only until pointers are mapped
+embedded-00457,EVENT.BIN,embedded,150,348518,16,,火・氷・電吸収 破魔呪殺無効  ,,in-place only until pointers are mapped
+embedded-00458,EVENT.BIN,embedded,151,348552,16,,破魔呪殺反射  物理に強    ,,in-place only until pointers are mapped
+embedded-00459,EVENT.BIN,embedded,152,348586,16,,呪殺無効            ,,in-place only until pointers are mapped
+embedded-00460,EVENT.BIN,embedded,153,348620,13,,破魔・呪殺・精神・神経無効,,in-place only until pointers are mapped
+embedded-00461,EVENT.BIN,embedded,154,348654,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00462,EVENT.BIN,embedded,155,348688,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00463,EVENT.BIN,embedded,156,348722,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00464,EVENT.BIN,embedded,157,348756,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00465,EVENT.BIN,embedded,158,348790,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00466,EVENT.BIN,embedded,159,348824,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00467,EVENT.BIN,embedded,160,348858,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00468,EVENT.BIN,embedded,161,348892,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00469,EVENT.BIN,embedded,162,348926,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00470,EVENT.BIN,embedded,163,348960,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00471,EVENT.BIN,embedded,164,348994,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00472,EVENT.BIN,embedded,165,349028,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00473,EVENT.BIN,embedded,166,349062,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00474,EVENT.BIN,embedded,167,349096,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00475,EVENT.BIN,embedded,168,349130,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00476,EVENT.BIN,embedded,169,349164,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00477,EVENT.BIN,embedded,170,349198,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00478,EVENT.BIN,embedded,171,349232,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00479,EVENT.BIN,embedded,172,349266,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00480,EVENT.BIN,embedded,173,349300,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00481,EVENT.BIN,embedded,174,349334,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00482,EVENT.BIN,embedded,175,349368,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00483,EVENT.BIN,embedded,176,349402,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00484,EVENT.BIN,embedded,177,349436,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00485,EVENT.BIN,embedded,178,349470,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00486,EVENT.BIN,embedded,179,349504,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00487,EVENT.BIN,embedded,180,349538,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00488,EVENT.BIN,embedded,181,349572,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00489,EVENT.BIN,embedded,182,349606,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00490,EVENT.BIN,embedded,183,349640,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00491,HOSI.BIN,embedded,0,69474,17,,第1の地点は、笠置山近くの更地……,,in-place only until pointers are mapped
+embedded-00492,HOSI.BIN,embedded,1,69516,13,,第2の地点は、氷川神社……,,in-place only until pointers are mapped
+embedded-00493,HOSI.BIN,embedded,2,69558,19,,第3の地点は、臨海公園の市立博物館……,,in-place only until pointers are mapped
+embedded-00494,HOSI.BIN,embedded,3,69600,18,,第4の地点は、矢来区の東亜テレビ……,,in-place only until pointers are mapped
+embedded-00495,HOSI.BIN,embedded,4,69642,11,,4つの場所を結ぶと……,,in-place only until pointers are mapped
+embedded-00496,HOSI.BIN,embedded,5,69684,11,,……魔法陣ができるわ。,,in-place only until pointers are mapped
+embedded-00497,HOSI.BIN,embedded,6,69726,19,,第5の地点に当たる場所は、雲雀ヶ丘……,,in-place only until pointers are mapped
+embedded-00498,HOSI.BIN,embedded,7,69768,19,,天堂組組長の屋敷が建っているあたりよ。,,in-place only until pointers are mapped
+embedded-00499,LEVEL_UP.BIN,embedded,0,36652,5,,魔法を習得,,in-place only until pointers are mapped
+embedded-00500,MAP2D.BIN,embedded,0,124500,27,,もね  もね  もね  もね  もね  もね  朝日区,,in-place only until pointers are mapped
+embedded-00501,MAP2D.BIN,embedded,1,124558,4,,臨海公園,,in-place only until pointers are mapped
+embedded-00502,MAP2D.BIN,embedded,2,124568,3,,笠置山,,in-place only until pointers are mapped
+embedded-00503,MAP2D.BIN,embedded,3,124578,3,,矢来区,,in-place only until pointers are mapped
+embedded-00504,MAP2D.BIN,embedded,4,124588,3,,中央区,,in-place only until pointers are mapped
+embedded-00505,MAP2D.BIN,embedded,5,124598,4,,雲雀ヶ丘,,in-place only until pointers are mapped
+embedded-00506,MAP2D.BIN,embedded,6,124608,3,,平崎市,,in-place only until pointers are mapped
+embedded-00507,MAP2D.BIN,embedded,7,124618,2,,全図,,in-place only until pointers are mapped
+embedded-00508,MAP2D.BIN,embedded,8,124758,14,,＞誰かいる。話しかけますか？,,in-place only until pointers are mapped
+embedded-00509,MAZE.BIN,embedded,0,120222,2,,肉サ,,in-place only until pointers are mapped
+embedded-00510,NAME.BIN,embedded,0,132788,149,,ばびぶべぼぱぴぷぺぽヴガギ      グゲゴザジズゼゾダヂヅデド      ），がぎぐげござじず 4T      387       れる強                                                                               ,,in-place only until pointers are mapped
+embedded-00511,NAME.BIN,embedded,1,133090,18,,あいうえお はひふへほ がぎぐげご ,,in-place only until pointers are mapped
+embedded-00512,NAME.BIN,embedded,2,133130,18,,かきくけこ まみむめも ざじずぜぞ ,,in-place only until pointers are mapped
+embedded-00513,NAME.BIN,embedded,3,133170,18,,さしすせそ や ゆ よ だぢづでど ,,in-place only until pointers are mapped
+embedded-00514,NAME.BIN,embedded,4,133210,18,,たちつてと らりるれろ ばびぶべぼ ,,in-place only until pointers are mapped
+embedded-00515,NAME.BIN,embedded,5,133250,18,,なにぬねの わ を ん ぱぴぷぺぽ ,,in-place only until pointers are mapped
+embedded-00516,NAME.BIN,embedded,6,133290,18,,ぁぃぅぇぉ ゃゅょっ  ー・←→？ ,,in-place only until pointers are mapped
+embedded-00517,NAME.BIN,embedded,7,133410,18,,アイウエオ ハヒフヘホ ガギグゲゴ ,,in-place only until pointers are mapped
+embedded-00518,NAME.BIN,embedded,8,133450,18,,カキクケコ マミムメモ ザジズゼゾ ,,in-place only until pointers are mapped
+embedded-00519,NAME.BIN,embedded,9,133490,18,,サシスセソ ヤ ユ ヨ ダヂヅデド ,,in-place only until pointers are mapped
+embedded-00520,NAME.BIN,embedded,10,133530,18,,タチツテト ラリルレロ バビブベボ ,,in-place only until pointers are mapped
+embedded-00521,NAME.BIN,embedded,11,133570,18,,ナニヌネノ ワ ヲ ン パピプペポ ,,in-place only until pointers are mapped
+embedded-00522,NAME.BIN,embedded,12,133610,18,,ァィゥェォ ャュョッヴ ー・←→？ ,,in-place only until pointers are mapped
+embedded-00523,NAME.BIN,embedded,13,134048,19,,コードネームは？           ,,in-place only until pointers are mapped
+embedded-00524,NAME.BIN,embedded,14,134130,18,,漢  字  ひらがな  カタカナ  ,,in-place only until pointers are mapped
+embedded-00525,NAME.BIN,embedded,15,134208,4,,漢  字,,in-place only until pointers are mapped
+embedded-00526,NAME.BIN,embedded,16,134248,4,,ひらがな,,in-place only until pointers are mapped
+embedded-00527,NAME.BIN,embedded,17,134288,4,,カタカナ,,in-place only until pointers are mapped
+embedded-00528,NAME.BIN,embedded,18,134328,19,,あなたの職業は？           ,,in-place only until pointers are mapped
+embedded-00529,NAME.BIN,embedded,19,134368,3,,会社員,,in-place only until pointers are mapped
+embedded-00530,NAME.BIN,embedded,20,134408,3,,学 生,,in-place only until pointers are mapped
+embedded-00531,NAME.BIN,embedded,21,134448,3,,公務員,,in-place only until pointers are mapped
+embedded-00532,NAME.BIN,embedded,22,134488,3,,バイト,,in-place only until pointers are mapped
+embedded-00533,NAME.BIN,embedded,23,134528,3,,自営業,,in-place only until pointers are mapped
+embedded-00534,NAME.BIN,embedded,24,134568,3,,無 職,,in-place only until pointers are mapped
+embedded-00535,NAME.BIN,embedded,25,134608,4,,英字数字,,in-place only until pointers are mapped
+embedded-00536,NORMCOM.BIN,embedded,0,129396,2,,魔神,,in-place only until pointers are mapped
+embedded-00537,NORMCOM.BIN,embedded,1,129402,2,,女神,,in-place only until pointers are mapped
+embedded-00538,NORMCOM.BIN,embedded,2,129408,5,,大天使霊鳥,,in-place only until pointers are mapped
+embedded-00539,NORMCOM.BIN,embedded,3,129420,2,,神樹,,in-place only until pointers are mapped
+embedded-00540,NORMCOM.BIN,embedded,4,129426,2,,秘神,,in-place only until pointers are mapped
+embedded-00541,NORMCOM.BIN,embedded,5,129432,2,,幻魔,,in-place only until pointers are mapped
+embedded-00542,NORMCOM.BIN,embedded,6,129438,2,,神獣,,in-place only until pointers are mapped
+embedded-00543,NORMCOM.BIN,embedded,7,129444,2,,聖獣,,in-place only until pointers are mapped
+embedded-00544,NORMCOM.BIN,embedded,8,129450,2,,精霊,,in-place only until pointers are mapped
+embedded-00545,NORMCOM.BIN,embedded,9,129456,2,,御魂,,in-place only until pointers are mapped
+embedded-00546,NORMCOM.BIN,embedded,10,129462,2,,英雄,,in-place only until pointers are mapped
+embedded-00547,NORMCOM.BIN,embedded,11,129468,8,,破壊神地母神鬼神,,in-place only until pointers are mapped
+embedded-00548,NORMCOM.BIN,embedded,12,129486,2,,龍神,,in-place only until pointers are mapped
+embedded-00549,NORMCOM.BIN,embedded,13,129492,2,,天使,,in-place only until pointers are mapped
+embedded-00550,NORMCOM.BIN,embedded,14,129498,2,,妖鳥,,in-place only until pointers are mapped
+embedded-00551,NORMCOM.BIN,embedded,15,129504,2,,妖魔,,in-place only until pointers are mapped
+embedded-00552,NORMCOM.BIN,embedded,16,129510,2,,妖精,,in-place only until pointers are mapped
+embedded-00553,NORMCOM.BIN,embedded,17,129516,2,,龍王,,in-place only until pointers are mapped
+embedded-00554,NORMCOM.BIN,embedded,18,129522,2,,魔獣,,in-place only until pointers are mapped
+embedded-00555,NORMCOM.BIN,embedded,19,129528,2,,珍獣,,in-place only until pointers are mapped
+embedded-00556,NORMCOM.BIN,embedded,20,129534,2,,地霊,,in-place only until pointers are mapped
+embedded-00557,NORMCOM.BIN,embedded,21,129540,2,,夜魔,,in-place only until pointers are mapped
+embedded-00558,NORMCOM.BIN,embedded,22,129546,5,,堕天使妖鬼,,in-place only until pointers are mapped
+embedded-00559,NORMCOM.BIN,embedded,23,129558,2,,鬼女,,in-place only until pointers are mapped
+embedded-00560,NORMCOM.BIN,embedded,24,129564,2,,邪神,,in-place only until pointers are mapped
+embedded-00561,NORMCOM.BIN,embedded,25,129570,2,,凶鳥,,in-place only until pointers are mapped
+embedded-00562,NORMCOM.BIN,embedded,26,129576,2,,妖樹,,in-place only until pointers are mapped
+embedded-00563,NORMCOM.BIN,embedded,27,129582,2,,死神,,in-place only until pointers are mapped
+embedded-00564,NORMCOM.BIN,embedded,28,129588,2,,妖獣,,in-place only until pointers are mapped
+embedded-00565,NORMCOM.BIN,embedded,29,129594,2,,邪鬼,,in-place only until pointers are mapped
+embedded-00566,NORMCOM.BIN,embedded,30,129600,2,,屍鬼,,in-place only until pointers are mapped
+embedded-00567,NORMCOM.BIN,embedded,31,129606,2,,妖虫,,in-place only until pointers are mapped
+embedded-00568,NORMCOM.BIN,embedded,32,129612,2,,魔王,,in-place only until pointers are mapped
+embedded-00569,NORMCOM.BIN,embedded,33,129618,2,,邪龍,,in-place only until pointers are mapped
+embedded-00570,NORMCOM.BIN,embedded,34,129624,2,,幽鬼,,in-place only until pointers are mapped
+embedded-00571,NORMCOM.BIN,embedded,35,129630,2,,悪霊,,in-place only until pointers are mapped
+embedded-00572,NORMCOM.BIN,embedded,36,129636,2,,外道,,in-place only until pointers are mapped
+embedded-00573,NORMCOM.BIN,embedded,37,129642,2,,造魔,,in-place only until pointers are mapped
+embedded-00574,NORMCOM.BIN,embedded,38,129654,16,,物理攻撃に弱  魔法を反射   ,,in-place only until pointers are mapped
+embedded-00575,NORMCOM.BIN,embedded,39,129688,16,,火炎に弱            ,,in-place only until pointers are mapped
+embedded-00576,NORMCOM.BIN,embedded,40,129722,16,,物理に強    破魔無効    ,,in-place only until pointers are mapped
+embedded-00577,NORMCOM.BIN,embedded,41,129756,16,,魔法に強    破魔無効    ,,in-place only until pointers are mapped
+embedded-00578,NORMCOM.BIN,embedded,42,129790,16,,全攻撃に強   破魔無効    ,,in-place only until pointers are mapped
+embedded-00579,NORMCOM.BIN,embedded,43,129824,16,,火炎反射 氷結に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00580,NORMCOM.BIN,embedded,44,129858,16,,火炎無効 氷結に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00581,NORMCOM.BIN,embedded,45,129892,16,,氷結反射 火炎に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00582,NORMCOM.BIN,embedded,46,129926,16,,衝・念に強 火炎に弱 破魔無効 ,,in-place only until pointers are mapped
+embedded-00583,NORMCOM.BIN,embedded,47,129960,16,,氷結無効    破魔無効    ,,in-place only until pointers are mapped
+embedded-00584,NORMCOM.BIN,embedded,48,129994,16,,電撃反射 剣技に強 破魔無効  ,,in-place only until pointers are mapped
+embedded-00585,NORMCOM.BIN,embedded,49,130028,16,,電撃無効    破魔無効    ,,in-place only until pointers are mapped
+embedded-00586,NORMCOM.BIN,embedded,50,130062,12,,衝撃反射 技に強破魔無効,,in-place only until pointers are mapped
+embedded-00587,NORMCOM.BIN,embedded,51,130096,16,,呪殺反射    破魔無効    ,,in-place only until pointers are mapped
+embedded-00588,NORMCOM.BIN,embedded,52,130130,16,,念動吸収    破魔・呪殺無効 ,,in-place only until pointers are mapped
+embedded-00589,NORMCOM.BIN,embedded,53,130164,16,,突撃・技・剣技反射 破魔無効  ,,in-place only until pointers are mapped
+embedded-00590,NORMCOM.BIN,embedded,54,130198,16,,呪殺に強    破魔無効    ,,in-place only until pointers are mapped
+embedded-00591,NORMCOM.BIN,embedded,55,130232,16,,破魔反射    物理に強    ,,in-place only until pointers are mapped
+embedded-00592,NORMCOM.BIN,embedded,56,130266,16,,突撃に弱 精神・魔力・破魔無効 ,,in-place only until pointers are mapped
+embedded-00593,NORMCOM.BIN,embedded,57,130300,16,,衝撃に強 特技に強 破魔無効  ,,in-place only until pointers are mapped
+embedded-00594,NORMCOM.BIN,embedded,58,130334,16,,電撃に強    破魔無効    ,,in-place only until pointers are mapped
+embedded-00595,NORMCOM.BIN,embedded,59,130368,16,,念動・精神・魔力反射 破魔無効 ,,in-place only until pointers are mapped
+embedded-00596,NORMCOM.BIN,embedded,60,130402,16,,破魔・呪殺反射 技・剣技に弱  ,,in-place only until pointers are mapped
+embedded-00597,NORMCOM.BIN,embedded,61,130436,16,,魔法に強 悪魔の攻撃・突撃に弱 ,,in-place only until pointers are mapped
+embedded-00598,NORMCOM.BIN,embedded,62,130470,16,,火炎吸収    氷結・ガンに弱 ,,in-place only until pointers are mapped
+embedded-00599,NORMCOM.BIN,embedded,63,130504,16,,電撃吸収    呪殺・ガンに弱 ,,in-place only until pointers are mapped
+embedded-00600,NORMCOM.BIN,embedded,64,130538,16,,衝撃に強    ガンに弱    ,,in-place only until pointers are mapped
+embedded-00601,NORMCOM.BIN,embedded,65,130572,16,,破魔・呪殺反射 火炎に弱    ,,in-place only until pointers are mapped
+embedded-00602,NORMCOM.BIN,embedded,66,130606,16,,火炎に弱    呪殺無効    ,,in-place only until pointers are mapped
+embedded-00603,NORMCOM.BIN,embedded,67,130640,16,,火炎に弱            ,,in-place only until pointers are mapped
+embedded-00604,NORMCOM.BIN,embedded,68,130674,16,,火炎・氷結に強 破魔無効    ,,in-place only until pointers are mapped
+embedded-00605,NORMCOM.BIN,embedded,69,130708,16,,衝撃に強 呪殺に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00606,NORMCOM.BIN,embedded,70,130742,16,,火炎・氷結に弱 破魔・呪殺無効 ,,in-place only until pointers are mapped
+embedded-00607,NORMCOM.BIN,embedded,71,130776,16,,魔法は吸収か無効物理に弱    ,,in-place only until pointers are mapped
+embedded-00608,NORMCOM.BIN,embedded,72,130810,16,,電撃・衝撃・念動に強      ,,in-place only until pointers are mapped
+embedded-00609,NORMCOM.BIN,embedded,73,130844,16,,呪殺に弱    他の魔法には強 ,,in-place only until pointers are mapped
+embedded-00610,NORMCOM.BIN,embedded,74,130878,16,,火炎・氷結に強 電撃に弱    ,,in-place only until pointers are mapped
+embedded-00611,NORMCOM.BIN,embedded,75,130912,16,,火炎吸収    氷結に弱    ,,in-place only until pointers are mapped
+embedded-00612,NORMCOM.BIN,embedded,76,130946,16,,氷結反射    火炎・突撃に弱 ,,in-place only until pointers are mapped
+embedded-00613,NORMCOM.BIN,embedded,77,130980,16,,衝撃反射    呪殺に弱    ,,in-place only until pointers are mapped
+embedded-00614,NORMCOM.BIN,embedded,78,131014,16,,電撃吸収 念動に弱 破魔無効  ,,in-place only until pointers are mapped
+embedded-00615,NORMCOM.BIN,embedded,79,131048,16,,破魔・呪殺反射 物理に弱    ,,in-place only until pointers are mapped
+embedded-00616,NORMCOM.BIN,embedded,80,131082,16,,火炎・氷結・電撃に強      ,,in-place only until pointers are mapped
+embedded-00617,NORMCOM.BIN,embedded,81,131116,16,,魔法反射    物理に弱    ,,in-place only until pointers are mapped
+embedded-00618,NORMCOM.BIN,embedded,82,131150,16,,魔法に強    物理に弱    ,,in-place only until pointers are mapped
+embedded-00619,NORMCOM.BIN,embedded,83,131184,16,,剣に強 氷結・衝撃・ガンに弱  ,,in-place only until pointers are mapped
+embedded-00620,NORMCOM.BIN,embedded,84,131218,16,,呪殺反射    電撃に弱    ,,in-place only until pointers are mapped
+embedded-00621,NORMCOM.BIN,embedded,85,131252,16,,火炎無効    氷結に弱    ,,in-place only until pointers are mapped
+embedded-00622,NORMCOM.BIN,embedded,86,131286,16,,衝撃に強    物理に強    ,,in-place only until pointers are mapped
+embedded-00623,NORMCOM.BIN,embedded,87,131320,16,,氷結吸収    火炎に弱    ,,in-place only until pointers are mapped
+embedded-00624,NORMCOM.BIN,embedded,88,131354,16,,電撃吸収    呪殺無効    ,,in-place only until pointers are mapped
+embedded-00625,NORMCOM.BIN,embedded,89,131388,16,,電撃に強            ,,in-place only until pointers are mapped
+embedded-00626,NORMCOM.BIN,embedded,90,131422,16,,火炎吸収            ,,in-place only until pointers are mapped
+embedded-00627,NORMCOM.BIN,embedded,91,131456,16,,物理に強    電撃に弱    ,,in-place only until pointers are mapped
+embedded-00628,NORMCOM.BIN,embedded,92,131490,16,,呪殺吸収    氷結・電撃無効 ,,in-place only until pointers are mapped
+embedded-00629,NORMCOM.BIN,embedded,93,131524,16,,破魔・呪殺吸収 剣技に弱    ,,in-place only until pointers are mapped
+embedded-00630,NORMCOM.BIN,embedded,94,131558,16,,衝撃・念動に強         ,,in-place only until pointers are mapped
+embedded-00631,NORMCOM.BIN,embedded,95,131592,16,,呪殺・神経無効 火炎・破魔に弱 ,,in-place only until pointers are mapped
+embedded-00632,NORMCOM.BIN,embedded,96,131626,16,,呪殺・ガン無効 破魔に弱    ,,in-place only until pointers are mapped
+embedded-00633,NORMCOM.BIN,embedded,97,131660,16,,火炎反射 念動無効 氷結に弱  ,,in-place only until pointers are mapped
+embedded-00634,NORMCOM.BIN,embedded,98,131694,16,,火炎・氷結に弱         ,,in-place only until pointers are mapped
+embedded-00635,NORMCOM.BIN,embedded,99,131728,16,,物理反射 呪殺に弱 魔法に弱  ,,in-place only until pointers are mapped
+embedded-00636,NORMCOM.BIN,embedded,100,131762,16,,火・氷・電吸収 破魔呪殺無効  ,,in-place only until pointers are mapped
+embedded-00637,NORMCOM.BIN,embedded,101,131796,16,,破魔呪殺反射  物理に強    ,,in-place only until pointers are mapped
+embedded-00638,NORMCOM.BIN,embedded,102,131830,16,,呪殺無効            ,,in-place only until pointers are mapped
+embedded-00639,NORMCOM.BIN,embedded,103,131864,13,,破魔・呪殺・精神・神経無効,,in-place only until pointers are mapped
+embedded-00640,NORMCOM.BIN,embedded,104,131898,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00641,NORMCOM.BIN,embedded,105,131932,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00642,NORMCOM.BIN,embedded,106,131966,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00643,NORMCOM.BIN,embedded,107,132000,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00644,NORMCOM.BIN,embedded,108,132034,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00645,NORMCOM.BIN,embedded,109,132068,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00646,NORMCOM.BIN,embedded,110,132102,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00647,NORMCOM.BIN,embedded,111,132136,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00648,NORMCOM.BIN,embedded,112,132170,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00649,NORMCOM.BIN,embedded,113,132204,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00650,NORMCOM.BIN,embedded,114,132238,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00651,NORMCOM.BIN,embedded,115,132272,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00652,NORMCOM.BIN,embedded,116,132306,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00653,NORMCOM.BIN,embedded,117,132340,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00654,NORMCOM.BIN,embedded,118,132374,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00655,NORMCOM.BIN,embedded,119,132408,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00656,NORMCOM.BIN,embedded,120,132442,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00657,NORMCOM.BIN,embedded,121,132476,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00658,NORMCOM.BIN,embedded,122,132510,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00659,NORMCOM.BIN,embedded,123,132544,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00660,NORMCOM.BIN,embedded,124,132578,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00661,NORMCOM.BIN,embedded,125,132612,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00662,NORMCOM.BIN,embedded,126,132646,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00663,NORMCOM.BIN,embedded,127,132680,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00664,NORMCOM.BIN,embedded,128,132714,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00665,NORMCOM.BIN,embedded,129,132748,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00666,NORMCOM.BIN,embedded,130,132782,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00667,NORMCOM.BIN,embedded,131,132816,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00668,NORMCOM.BIN,embedded,132,132850,16,,リザーブ            ,,in-place only until pointers are mapped
+embedded-00669,NORMCOM.BIN,embedded,133,132884,16,,リザーブ            ,,in-place only until pointers are mapped
