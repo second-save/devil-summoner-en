@@ -175,9 +175,12 @@ def region_c(org):
     a.ops('cmp/hs r1,r8\nbt p2\nmov r12,r0\ncmp/eq #16,r0\nbf p2')
     a.ldl('r1', TABLE_OFS)
     a.ops('add r1,r2\nadd r8,r2\nmov.b @r2,r1\ntst r1,r1\nbt p2\nmov r1,r12\np2:')
-    a.ldl('r3', X)
-    a.ops('''
-        mov.w @r3,r0
+    # X/W/Y/BOXH are u16 fields addressed off r3 = lowest of them (EVENT: X,W,Y,BOXH = +0,+4,+8,+12)
+    XB = min(X, W, Y, BOXH); dX, dW, dY, dB = X - XB, W - XB, Y - XB, BOXH - XB
+    rx = '@r3' if dX == 0 else f'@({dX},r3)'
+    a.ldl('r3', XB)
+    a.ops(f'''
+        mov.w {rx},r0
         cmp/pz r0
         bt havex
         bra xok
@@ -185,32 +188,32 @@ def region_c(org):
     havex:
     ''')
     a.ldl('r1', P_VAR); a.ops('mov.w @r1,r1\nadd r1,r0')
-    a.ops('''
+    a.ops(f'''
     xok:
         mov r0,r4
         add r12,r0
         add r13,r0
         mov r0,r1
-        mov.w @(4,r3),r0
+        mov.w @({dW},r3),r0
         cmp/hi r0,r1
         bf/s fits
         mov r4,r0
     ''')
     a.ldl('r7', LINEH)
-    a.ops('''
+    a.ops(f'''
         mov.w @r7,r2
-        mov.w @(8,r3),r0
+        mov.w @({dY},r3),r0
         add r2,r0
-        mov.w r0,@(8,r3)
+        mov.w r0,@({dY},r3)
         mov r0,r4
-        mov.w @(12,r3),r0
+        mov.w @({dB},r3),r0
         cmp/ge r0,r4
         bf/s fits
         mov #0,r0
-        mov.w r0,@r3
+        mov.w r0,{rx}
         mov r4,r0
         sub r2,r0
-        mov.w r0,@(8,r3)
+        mov.w r0,@({dY},r3)
     ''')
     a.ldl('r1', STATE); a.ldw('r2', 0x7FFF)
     a.ops('mov.w @r1,r0\nand r2,r0\ncmp/eq #1,r0\nmovt r1')
@@ -222,9 +225,9 @@ def region_c(org):
     a.ops('bra done\nmov.w r1,@r0\nperr:\nmov #-1,r1')
     a.ldl('r0', STACKERR)
     a.ops('bra done\nmov.w r1,@r0')
-    a.ops('''
+    a.ops(f'''
     fits:
-        mov.w r0,@r3
+        mov.w r0,{rx}
         mov r0,r5
         bsr draw
         mov r10,r4

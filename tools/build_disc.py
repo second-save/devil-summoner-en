@@ -24,6 +24,14 @@ def main():
     font = font_build.build_font()
     widths = list(open(os.path.join(ROOT, 'table/latin_font.widths'), 'rb').read())
     ev, font = vwf_patch.build(ex('EVENT.BIN'), bytes(font), widths)
+    import msgr_vwf_patch   # first-person (3D) mode message renderer
+    msgr, blobs = msgr_vwf_patch.build(ex('MSGR.COF'), ex('EVENT.BIN'))
+    font = bytearray(font)
+    for off, code in blobs:
+        assert font[off:off + len(code)] == ex('FONT16.FON')[off:off + len(code)], 'font tile area already used'
+        font[off:off + len(code)] = code
+    font = bytes(font)
+    open(os.path.join(FILES, 'MSGR.COF'), 'wb').write(msgr)
     open(os.path.join(FILES, 'EVENT.BIN'), 'wb').write(ev)
     open(os.path.join(FILES, 'FONT16.FON'), 'wb').write(font)
     open(os.path.join(FILES, 'COMBAT.BIN'), 'wb').write(combat_vwf_patch.build(ex('COMBAT.BIN')))
@@ -35,7 +43,7 @@ def main():
     run('tools/insert_mdt.py', 'csv/database.csv', 'extracted', FILES, *(['--placeholder'] if test else []))
     for f_ in ('BTL_SRF.MDT', 'BUTU_SRF.MDT'):
         if os.path.exists(os.path.join(FILES, f_)): patches_mdt.append(f_)
-    patches = {'EVENT.BIN': 'EVENT.BIN', 'FONT16.FON': 'FONT16.FON', 'COMBAT.BIN': 'COMBAT.BIN', 'NORMCOM.BIN': 'NORMCOM.BIN'}
+    patches = {'EVENT.BIN': 'EVENT.BIN', 'FONT16.FON': 'FONT16.FON', 'COMBAT.BIN': 'COMBAT.BIN', 'NORMCOM.BIN': 'NORMCOM.BIN', 'MSGR.COF': 'MSGR.COF'}
     # only EVE files that actually contain English
     import csv
     eng = {r['file'] for r in csv.DictReader(open(os.path.join(ROOT, 'csv/script.csv'), encoding='utf-8-sig')) if r['english']}

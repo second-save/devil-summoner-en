@@ -223,3 +223,13 @@ Recommended approach:
 - Demon talk: one JSON per personality (demon_grl, lady, yngm, hirk, boy, bst, kofu, crzy, west, cld_f, kemo, nbl_m, cyni, jijy, slm). Voices: gal / refined lady / punk / haughty noble lady / child / stilted beast / samurai / crazy / Kansai comic ("ya") / little girl / caveman ALL CAPS / gentleman knight / deadpan cynic / old geezer / stuttering slime.
 - Join line pattern `[8012] [8010]` = race + name ("I am Pixie ..."). [8013] requested item, [8014] given item, [8017] party member speaking (Rei/Kumiko), [8016]/[8015] hero names.
 - Space after translation: every COMBDATA file still has ≥14 KB free; EVFILE_0 2 KB, EVFILE_1 3.9 KB, MESFILE 4.3 KB.
+
+## First-person (3D) mode text: `MSGR.COF`
+- Dialogue in first-person exploration is drawn by `MSGR.COF` (loaded at `0x06060000`), not EVENT.BIN. It holds a
+  relocated copy of EVENT's renderer (EVENT address + `0x430AC`) with its own variables:
+  X `06079AA8`, W `06079AA4`, Y `06079AB0`, BOXH `06079AAC`, ADV `06079594`, LINEH `06079598`, FONTP `06075E88`
+  (statically `0x0021A000`), bitmap `06079568`, colour `0607A8C4`, pending `0607A8D0`, state `06079728`.
+- `tools/msgr_vwf_patch.py` reuses vwf_patch's generators with these addresses. Part 2 (cursor code) is 4 bytes too
+  big for MSGR's region C (the X/W/Y/BOXH fields are in a different order), so it runs from FONT16 tile 0x710. The
+  name and menu loop helper is in tile 0x700. MSGR's leading zero block is runtime data (DA_3D uses it), so don't use it.
+- `tools/test_msgr_vwf.py`: Japanese is identical to the original (blitter, dialogue line, menu loop), plus an English preview.
