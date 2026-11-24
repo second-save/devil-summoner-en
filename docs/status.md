@@ -20,6 +20,8 @@
 script.csv and database.csv are fully translated except 4/6 CHARNAME default names (and BTL_MES.MD8, which is
 developer English, not Japanese). Everything else is in program files (`csv/embedded.csv`, 296 unique strings,
 none inserted yet: build_disc.py never reads that CSV). Real text, by visibility:
+- DONE races (43, tools/insert_races.py, all 4 copies; DA_3D sprite strings now VWF via FONT16 tile 0x720).
+  Not seen in game yet.
 - Races (45) + resistance lines (65): copies in NORMCOM, EVENT, COMBAT (races only), DA_3D.
   Races: 3-word slots (NORMCOM `0603F974`/DA_3D `06064386`, stride 6, drawn by count 3, no 8000 needed;
   COMBAT `060743C0`/EVENT `06062640`, stride 8 with 8000). So 6 Latin chars max everywhere.
@@ -27,7 +29,8 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   EVENT `0602CA88` (dialogue interpreter, pairs ok); DA_3D `0602D19A` -> `0602B50C`, an UNPATCHED copy of the
   texture-string routine (needs the NORMCOM stub before English goes there).
   Resistances: 0x22-byte records (leading 0000, 16 chars, 8000) at NORMCOM `0603FA74`, 96 records; no direct
-  pointer, so the reader is still unknown (DA_3D `0602D3DA` mov #34 is a lead).
+  pointer, so the reader is still unknown. Correction: records start at `0603FA76` (17 words, no leading
+  space); the 0000 before it is the last race slot's padding (DA_3D `0602D3DA` mov #34 is a lead).
 - COMBAT demon quips under status effects (charm/happy/confuse/anger/ban/full moon, ~90 lines + 6 debug
   "仮MES"/"バグ" lines): fixed slots, 21 words room each (8000 + zero padding). Reader not traced yet.
 - EVENT fusion lines (合体させてよいか？ etc., 3), HOSI.BIN magic-circle scene (8), MAP2D city map

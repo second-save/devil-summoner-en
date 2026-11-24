@@ -119,7 +119,7 @@ def test_wrapper_interleave():
     print('menu column wrapper: interleaved strings render the same as sequential ones')
 
 # ---------------- NORMCOM sprite-texture strings ----------------
-def run_tex(binary, strings, TEXW=160):
+def run_tex(binary, strings, TEXW=160, entry=0x060391E4):
     cpu = SH2(); cpu.load(0x06020000, binary); cpu.load(0x0021A000, latin_font())
     RECS, SP = 0x060F8000, 0x060FFF00
     for i in range(len(strings)):
@@ -128,7 +128,7 @@ def run_tex(binary, strings, TEXW=160):
     for i, words in enumerate(strings):
         s = 0x060F0000; cpu.load(s, struct.pack('>%dH' % len(words), *words))
         cpu.wl(SP, 0); cpu.wl(SP + 4, i + 1); cpu.wl(SP + 8, RECS)
-        cpu.call(0x060391E4, s, len(words), 0x7FFF, 0, sp=SP)
+        cpu.call(entry, s, len(words), 0x7FFF, 0, sp=SP)
     return bytes(cpu.vdp1[0x1000:0x1000 + len(strings) * TEXW * 17 * 2])
 def test_tex_equivalence():
     rnd = random.Random(11)
@@ -136,6 +136,12 @@ def test_tex_equivalence():
     strings.append([0x40, 0x41, 0x8000, 0x42])          # terminator stops early
     assert run_tex(NORMCOM, strings) == run_tex(P.build_normcom(NORMCOM), strings)
     print('field sprite-texture strings: Japanese identical to original')
+    DA3D = open(os.path.join(ROOT, 'extracted/DA_3D.BIN'), 'rb').read()
+    assert run_tex(DA3D, strings, entry=P.D_TEXSTR) == run_tex(P.build_da3d(DA3D), strings, entry=P.D_TEXSTR)
+    from dstext import encode_text
+    en = [encode_text('Herald'), encode_text('Deity')]
+    assert run_tex(P.build_da3d(DA3D), en, entry=P.D_TEXSTR) == run_tex(P.build_normcom(NORMCOM), en)
+    print('3D-mode sprite-texture strings: Japanese identical, English same as NORMCOM')
 def tex_preview(path, TEXW=160):
     from dstext import encode_text
     from PIL import Image

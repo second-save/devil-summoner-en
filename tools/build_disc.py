@@ -3,6 +3,7 @@
   - EVENT.BIN : VWF patch (tools/vwf_patch.py)
   - COMBAT.BIN: VWF for demon talk + battle descriptions + battle menus (tools/combat_vwf_patch.py)
   - NORMCOM.BIN: VWF for field descriptions + menus (column wrapper code lives in FONT16 tiles 0x670+)
+  - DA_3D.BIN : VWF for 3D-mode sprite strings; races in NORMCOM/DA_3D/COMBAT/EVENT (tools/insert_races.py)
   - CFG_SET.BIN: CONFIG screen VWF + English (tools/patch_cfg.py)
   - FONT16.FON: proportional Latin glyphs at tiles 0x600+ and width table (table/latin_font.*)
   - *.EVE     : rebuilt from csv/script.csv (english column, auto-wrapped, ASCII packed 2 chars/word)
@@ -36,6 +37,8 @@ def main():
     open(os.path.join(FILES, 'FONT16.FON'), 'wb').write(font)
     open(os.path.join(FILES, 'COMBAT.BIN'), 'wb').write(combat_vwf_patch.build(ex('COMBAT.BIN')))
     open(os.path.join(FILES, 'NORMCOM.BIN'), 'wb').write(combat_vwf_patch.build_normcom(ex('NORMCOM.BIN')))
+    open(os.path.join(FILES, 'DA_3D.BIN'), 'wb').write(combat_vwf_patch.build_da3d(ex('DA_3D.BIN')))
+    run('tools/insert_races.py', FILES)
     test = '--test-placeholders' in sys.argv; patches_mdt = []
     run('tools/insert_eve.py', 'csv/script.csv', 'extracted', FILES, *(['--placeholder', 'COMBDATA/'] if test else []))
     run('tools/insert_db.py', 'csv/database.csv', 'extracted', FILES, *(['--placeholder'] if test else []))
@@ -43,7 +46,7 @@ def main():
     run('tools/insert_mdt.py', 'csv/database.csv', 'extracted', FILES, *(['--placeholder'] if test else []))
     for f_ in ('BTL_SRF.MDT', 'BUTU_SRF.MDT'):
         if os.path.exists(os.path.join(FILES, f_)): patches_mdt.append(f_)
-    patches = {'EVENT.BIN': 'EVENT.BIN', 'FONT16.FON': 'FONT16.FON', 'COMBAT.BIN': 'COMBAT.BIN', 'NORMCOM.BIN': 'NORMCOM.BIN', 'MSGR.COF': 'MSGR.COF'}
+    patches = {'EVENT.BIN': 'EVENT.BIN', 'FONT16.FON': 'FONT16.FON', 'COMBAT.BIN': 'COMBAT.BIN', 'NORMCOM.BIN': 'NORMCOM.BIN', 'MSGR.COF': 'MSGR.COF', 'DA_3D.BIN': 'DA_3D.BIN'}
     # only EVE files that actually contain English
     import csv
     eng = {r['file'] for r in csv.DictReader(open(os.path.join(ROOT, 'csv/script.csv'), encoding='utf-8-sig')) if r['english']}

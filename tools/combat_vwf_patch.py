@@ -553,12 +553,22 @@ def tex_string(org, glyph):
     a.pool()
     return a
 
+# DA_3D (3D mode) holds an identical copy at 0x0602B50C with its own glyph routine; code in tiles 0x720+
+D_TEXSTR, D_TEXGLYPH, D_TEXSTR_TILE = 0x0602B50C, 0x0602AED0, 0x720
 _font_blobs_base = font_blobs
 def font_blobs():
     out = _font_blobs_base()
     code = tex_string(FONT_LOW + N_TEXSTR_TILE * 32, N_TEXGLYPH).assemble()
-    assert len(code) <= 0x200
-    return out + [(N_TEXSTR_TILE * 32, code)]
+    assert len(code) <= 0x100   # 0x6C0 starts the width table
+    dcode = tex_string(FONT_LOW + D_TEXSTR_TILE * 32, D_TEXGLYPH).assemble()
+    assert len(dcode) <= 0x2E * 32   # free up to tile 0x74E (MSGR code ends at 0x718)
+    return out + [(N_TEXSTR_TILE * 32, code), (D_TEXSTR_TILE * 32, dcode)]
+
+def build_da3d(da3d_bin):
+    d = bytearray(da3d_bin)
+    st = stub(D_TEXSTR, FONT_LOW + D_TEXSTR_TILE * 32)
+    d[D_TEXSTR - BASE:D_TEXSTR - BASE + len(st)] = st
+    return bytes(d)
 
 _build_normcom_base = build_normcom
 def build_normcom(normcom_bin):
