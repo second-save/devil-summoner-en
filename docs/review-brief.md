@@ -44,4 +44,18 @@ patches read like machine translation. Your job: make each line read like a prof
 - Fix outright errors in the first pass (wrong meaning, wrong subject, wrong speaker) above all; note them in
   NN_notes.md with "MEANING:".
 
+## Demon talk (chunks 10-24, one personality file each)
+- These are the negotiation lines a demon of that personality says in battle: begging, threats, haggling, joining
+  ("[8012] [8010]" = race + name), leaving. One voice per file; make it consistent and fun to read:
+  GRL gal (valley-girl slang) · LADY refined lady · TLK_YNGM punk · TLK_HIRK haughty noble lady · TLK_BOY child ·
+  TLK_BST stilted beast · TLK_KOFU samurai (archaic) · TLK_CRZY unhinged · TLK_WEST Kansai comic (folksy, "ya") ·
+  CLD_F little girl · KEMO caveman, ALL CAPS · NBL_M gentleman knight · CYNI deadpan cynic · JIJY old geezer ·
+  SLM stuttering slime.
+- Chunk 10 (GRL) also holds lines shared by every personality file: keep those voice-neutral if they read as
+  system text (`>` narration, prompts).
+- The demon-talk box is narrower in words: at most 20 encoded words per line (the checker counts it), 3 lines.
+- `[8004]` is a short pause and may be moved or dropped; `[8013]`/`[8014]` are item names, `[8010]`/`[8012]` demon
+  name/race.
+- These files have plenty of space; the budget is not a concern, line fit is.
+
 When done, reply with: lines changed, budget used, and the top 3 meaning errors you fixed.
