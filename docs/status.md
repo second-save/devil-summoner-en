@@ -32,7 +32,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   Resistances: 0x22-byte records (leading 0000, 16 chars, 8000) at NORMCOM `0603FA74`, 96 records; no direct
   pointer, so the reader is still unknown. Correction: records start at `0603FA76` (17 words, no leading
   space); the 0000 before it is the last race slot's padding (DA_3D `0602D3DA` mov #34 is a lead).
-- COMBAT demon quips under status effects (charm/happy/confuse/anger/ban/full moon, ~90 lines + 6 debug
+- DONE battle quips (116 incl. debug lines): translations/battle_quips.json -> tools/insert_embedded.py
+  (generic in-place inserter for csv/embedded.csv; room = slot up to next data). Tables: 7 states x 16
+  personalities x 44 bytes from COMBAT `0607455C`, read via the demon-talk pointer `06073FD8` (grid renderer,
+  20 words/line). Column order: bst kemo kofu nbl_m hirk yngm grl boy cld_f lady crzy jijy cyni west slm debug.
+- (was) COMBAT demon quips under status effects (charm/happy/confuse/anger/ban/full moon, ~90 lines + 6 debug
   "仮MES"/"バグ" lines): fixed slots, 21 words room each (8000 + zero padding). Reader not traced yet.
 - EVENT fusion lines (合体させてよいか？ etc., 3), HOSI.BIN magic-circle scene (8), MAP2D city map
   (7 place names + "Someone's here. Talk?"), LEVEL_UP "learned a spell", COMBAT 現金/マグネタイト/アイテム/何も渡さない.

@@ -39,6 +39,7 @@ def main():
     open(os.path.join(FILES, 'NORMCOM.BIN'), 'wb').write(combat_vwf_patch.build_normcom(ex('NORMCOM.BIN')))
     open(os.path.join(FILES, 'DA_3D.BIN'), 'wb').write(combat_vwf_patch.build_da3d(ex('DA_3D.BIN')))
     run('tools/insert_analyze.py', FILES)
+    run('tools/insert_embedded.py', 'extracted', FILES)   # battle quips etc. (csv/embedded.csv)
     test = '--test-placeholders' in sys.argv; patches_mdt = []
     run('tools/insert_eve.py', 'csv/script.csv', 'extracted', FILES, *(['--placeholder', 'COMBDATA/'] if test else []))
     run('tools/insert_db.py', 'csv/database.csv', 'extracted', FILES, *(['--placeholder'] if test else []))
