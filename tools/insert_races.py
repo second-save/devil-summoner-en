@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from dstext import encode_text, decode_words
 TABLES = {'NORMCOM.BIN': (0x0603F974, 6), 'DA_3D.BIN': (0x06064386, 6),
           'COMBAT.BIN': (0x060743C0, 8), 'EVENT.BIN': (0x06062640, 8)}
+EXTRA = [('EVENT.BIN', 0x06074828, 6)]   # EVENT's field-analyze copy (drawn by count, like NORMCOM)
 N = 43
 
 def slot_words(en):
@@ -29,11 +30,11 @@ def patch(d, base, stride, races):
 def main():
     out = sys.argv[1]
     races = json.load(open(os.path.join(HERE, '..', 'translations', 'races.json'), encoding='utf-8'))
-    for f, (base, stride) in TABLES.items():
+    for f, base, stride in [(f, b, s) for f, (b, s) in TABLES.items()] + EXTRA:
         p = os.path.join(out, f); d = bytearray(open(p, 'rb').read())
         patch(d, base, stride, races)
         open(p, 'wb').write(d)
-    print(f'races: {N} written into {len(TABLES)} tables')
+    print(f'races: {N} written into {len(TABLES) + len(EXTRA)} tables')
 
 if __name__ == '__main__':
     assert slot_words('Herald') == [0x4865, 0x7261, 0x6C64] and slot_words('Holy')[2] == 0x8000

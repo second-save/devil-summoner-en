@@ -33,7 +33,7 @@ def main():
         font[off:off + len(code)] = code
     font = bytes(font)
     open(os.path.join(FILES, 'MSGR.COF'), 'wb').write(msgr)
-    open(os.path.join(FILES, 'EVENT.BIN'), 'wb').write(ev)
+    open(os.path.join(FILES, 'EVENT.BIN'), 'wb').write(combat_vwf_patch.build_event_tex(ev))
     open(os.path.join(FILES, 'FONT16.FON'), 'wb').write(font)
     open(os.path.join(FILES, 'COMBAT.BIN'), 'wb').write(combat_vwf_patch.build(ex('COMBAT.BIN')))
     open(os.path.join(FILES, 'NORMCOM.BIN'), 'wb').write(combat_vwf_patch.build_normcom(ex('NORMCOM.BIN')))

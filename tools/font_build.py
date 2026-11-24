@@ -7,7 +7,7 @@ Tile map (FONT16, 32 bytes/tile):
   0x660-0x662   legacy 96-byte ASCII width table (offset 0xCC00)
   0x670 / 0x690 / 0x6B0   menu VWF code (NORMCOM wrapper, COMBAT wrapper, NORMCOM sprite strings)
   0x6C0-0x6FF   per-tile width table, 2048 bytes at 0xD800 (0 = renderer default)
-  0x700-0x718   MSGR helpers (msgr_vwf_patch, added by build_disc); 0x720  DA_3D sprite strings"""
+  0x700-0x718   MSGR helpers (msgr_vwf_patch, added by build_disc); 0x720 / 0x728  DA_3D / EVENT sprite strings"""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
 sys.path.insert(0, HERE)

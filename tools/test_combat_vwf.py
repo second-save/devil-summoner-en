@@ -142,6 +142,10 @@ def test_tex_equivalence():
     en = [encode_text('Herald'), encode_text('Deity')]
     assert run_tex(P.build_da3d(DA3D), en, entry=P.D_TEXSTR) == run_tex(P.build_normcom(NORMCOM), en)
     print('3D-mode sprite-texture strings: Japanese identical, English same as NORMCOM')
+    EV = open(os.path.join(ROOT, 'extracted/EVENT.BIN'), 'rb').read()
+    assert run_tex(EV, strings, entry=P.E_TEXSTR) == run_tex(P.build_event_tex(EV), strings, entry=P.E_TEXSTR)
+    assert run_tex(P.build_event_tex(EV), en, entry=P.E_TEXSTR) == run_tex(P.build_normcom(NORMCOM), en)
+    print('EVENT sprite-texture strings: Japanese identical, English same as NORMCOM')
 def tex_preview(path, TEXW=160):
     from dstext import encode_text
     from PIL import Image

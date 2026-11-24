@@ -553,22 +553,25 @@ def tex_string(org, glyph):
     a.pool()
     return a
 
-# DA_3D (3D mode) holds an identical copy at 0x0602B50C with its own glyph routine; code in tiles 0x720+
+# DA_3D (3D mode) and EVENT (field analyze) hold identical copies with their own glyph routines
 D_TEXSTR, D_TEXGLYPH, D_TEXSTR_TILE = 0x0602B50C, 0x0602AED0, 0x720
+E_TEXSTR, E_TEXGLYPH, E_TEXSTR_TILE = 0x060517C4, 0x06051188, 0x728
 _font_blobs_base = font_blobs
 def font_blobs():
     out = _font_blobs_base()
     code = tex_string(FONT_LOW + N_TEXSTR_TILE * 32, N_TEXGLYPH).assemble()
     assert len(code) <= 0x100   # 0x6C0 starts the width table
     dcode = tex_string(FONT_LOW + D_TEXSTR_TILE * 32, D_TEXGLYPH).assemble()
-    assert len(dcode) <= 0x2E * 32   # free up to tile 0x74E (MSGR code ends at 0x718)
-    return out + [(N_TEXSTR_TILE * 32, code), (D_TEXSTR_TILE * 32, dcode)]
+    ecode = tex_string(FONT_LOW + E_TEXSTR_TILE * 32, E_TEXGLYPH).assemble()
+    assert len(dcode) <= (E_TEXSTR_TILE - D_TEXSTR_TILE) * 32 and len(ecode) <= (0x74E - E_TEXSTR_TILE) * 32
+    return out + [(N_TEXSTR_TILE * 32, code), (D_TEXSTR_TILE * 32, dcode), (E_TEXSTR_TILE * 32, ecode)]
 
-def build_da3d(da3d_bin):
-    d = bytearray(da3d_bin)
-    st = stub(D_TEXSTR, FONT_LOW + D_TEXSTR_TILE * 32)
-    d[D_TEXSTR - BASE:D_TEXSTR - BASE + len(st)] = st
+def tex_stub(binary, site, tile):
+    d = bytearray(binary); st = stub(site, FONT_LOW + tile * 32)
+    d[site - BASE:site - BASE + len(st)] = st
     return bytes(d)
+build_da3d = lambda b: tex_stub(b, D_TEXSTR, D_TEXSTR_TILE)
+build_event_tex = lambda b: tex_stub(b, E_TEXSTR, E_TEXSTR_TILE)
 
 _build_normcom_base = build_normcom
 def build_normcom(normcom_bin):
