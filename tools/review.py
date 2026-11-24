@@ -57,6 +57,13 @@ def export(n, files=FILES, k=0):
         flush(f, free, total)
     print(f'{k} chunks in {DIR}')
 
+def keep_wait_nl(old, new):
+    """new with [NL] put back after its k-th [WAIT] wherever old's k-th [WAIT] had one."""
+    o, n = old.split('[WAIT]'), new.split('[WAIT]')
+    if len(o) != len(n): return new  # code mismatch, reported by check()
+    return n[0] + ''.join('[WAIT]' + ('[NL]' + b.lstrip() if a.startswith('[NL]') and not b.startswith('[NL]') else b)
+                          for a, b in zip(o[1:], n[1:]))
+
 def load(nn):
     src = [l.rstrip('\n').split('\t') for l in open(os.path.join(DIR, f'{nn}.tsv'), encoding='utf-8')][1:]
     rev = {}
@@ -72,6 +79,8 @@ def do_check(nn):
         _, where, jp, old = src[i]
         errs = check(jp, en) + wrapped(en, bud['file'])[1]
         if en == old: errs.append('unchanged (leave it out)')
+        # wrap() restarts the line after [WAIT], but the game doesn't, so the old line break must stay
+        if keep_wait_nl(old, en) != en: errs.append('keep [NL] after [WAIT] as in the old line')
         if errs: bad += 1; print(f'#{i} {where}: ' + '; '.join(errs) + f'\n   {en}')
         else: grow += size(en, bud['file']) - size(old, bud['file'])
     print(f'{len(rev)} revised, {bad} with errors; size {grow:+d} bytes of {bud["budget"]} allowed')
