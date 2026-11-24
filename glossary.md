@@ -64,3 +64,8 @@ Atlus English race names (Nocturne / Soul Hackers 3DS) where known. Own choices:
 (Atlus "Element" is 7 letters), 悪霊 Wraith, 幽鬼 Ghost, 珍獣 Oddity, 妖虫 Vermin, 造魔 Golem.
 
 魔神 Deity, 女神 Megami, 大天使 Herald, 霊鳥 Avian, 神樹 Tree, 秘神 Enigma, 幻魔 Genma, 神獣 Avatar, 聖獣 Holy, 精霊 Spirit, 御魂 Mitama, 英雄 Hero, 破壊神 Fury, 地母神 Lady, 鬼神 Kishin, 龍神 Dragon, 天使 Divine, 妖鳥 Flight, 妖魔 Yoma, 妖精 Fairy, 龍王 Snake, 魔獣 Beast, 珍獣 Oddity, 地霊 Jirae, 夜魔 Night, 堕天使 Fallen, 妖鬼 Brute, 鬼女 Femme, 邪神 Vile, 凶鳥 Raptor, 妖樹 Wood, 死神 Reaper, 妖獣 Wilder, 邪鬼 Jaki, 屍鬼 Haunt, 妖虫 Vermin, 魔王 Tyrant, 邪龍 Drake, 幽鬼 Ghost, 悪霊 Wraith, 外道 Foul, 造魔 Golem, 人 Human
+
+## Resistances (analyze screen, `translations/resist.json`, 2 lines x 16 characters)
+Wk weak, Res resist (に強), Nul null (無効), Rpl repel (反射), Drn drain (吸収). Elements as in the descriptions:
+Phys, Magic, Fire, Ice, Elec, Force, Psy (念動), Expel (破魔), Death (呪殺), Nerve (神経), Mind (精神), Mag (魔力),
+Sword (剣技/剣), Skill (技), Tech (特技), Charge (突撃), Gun, Demon (悪魔の攻撃).

@@ -20,8 +20,9 @@
 script.csv and database.csv are fully translated except 4/6 CHARNAME default names (and BTL_MES.MD8, which is
 developer English, not Japanese). Everything else is in program files (`csv/embedded.csv`, 296 unique strings,
 none inserted yet: build_disc.py never reads that CSV). Real text, by visibility:
-- DONE races (43, tools/insert_races.py, all 4 copies; DA_3D sprite strings now VWF via FONT16 tile 0x720).
-  Not seen in game yet.
+- DONE races (43 x 5 tables) + resistances (66 x 3 tables), tools/insert_analyze.py. DA_3D and EVENT sprite
+  strings now VWF (FONT16 tiles 0x720/0x728). Resist format: Wk/Res/Nul/Rpl/Drn, 2 lines x 16 chars,
+  reader = base + idx*34 with idx >= 32 (EVENT 0x06055DE4). Records 66-95 (リザーブ) left alone. Not seen in game.
 - Races (45) + resistance lines (65): copies in NORMCOM, EVENT, COMBAT (races only), DA_3D.
   Races: 3-word slots (NORMCOM `0603F974`/DA_3D `06064386`, stride 6, drawn by count 3, no 8000 needed;
   COMBAT `060743C0`/EVENT `06062640`, stride 8 with 8000). So 6 Latin chars max everywhere.
