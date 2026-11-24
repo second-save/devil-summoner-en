@@ -29,7 +29,8 @@ patches read like machine translation. Your job: make each line read like a prof
   never glue a suffix onto one (`[8016]'s` is fine, `[8016]ing` is not).
 
 ## Style
-- Names and terms exactly as `glossary.md` (read it first). Demon/item names: `translations/names_*.json`.
+- Names and terms exactly as `glossary.md` (read it first). Demon/item names: `translations/names_*.json`,
+  but those are cut to 8 characters for menus: in dialogue write the full name (Dantalian, not Dantalin).
 - No honorifics, Western name order.
 - Natural, idiomatic, era-appropriate English. Contractions in speech. Vary sentence rhythm. Kill
   translationese: "It is that...", "As for...", "I wonder if...", needless "Hey,", literal "please take care of

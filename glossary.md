@@ -1,7 +1,9 @@
 # Glossary
 
 Rulings (see `docs/decisions.md`): no honorifics, Western name order, Atlus's official English spellings where they
-exist, otherwise Hepburn without macrons. Demon, item and spell names: use `translations/names_*.json` exactly.
+exist, otherwise Hepburn without macrons. Demon, item and spell names: `translations/names_*.json` (8-char menu
+forms); dialogue uses the full, untruncated name. `[8006]` = hero's given name, `[8007]` = surname; write
+`[8006] [8007]` for Japanese `[8007][8006]`.
 
 ## Characters
 | Japanese | English | Note |
@@ -26,6 +28,20 @@ exist, otherwise Hepburn without macrons. Demon, item and spell names: use `tran
 | 山城 | Yamashiro | |
 | イヌイ | Inui | |
 | 謎の男 | Masked man | |
+
+| 秦野久美子 | Kumiko Hatano | |
+| 天堂天山 / 天堂組 | Tenzan Tendo / Tendo-gumi | |
+| 山城議員 | Councilman Yamashiro | |
+| 名探偵さん | ace detective | Madame Ginko teasing Kyoji |
+| シドの先生 | Mister Sid / Sid | Takashi's address for Sid |
+| スサノオ / ダンタリアン / オルゴンゴースト | Susano-o / Dantalian / Orgone Ghost | full names in dialogue; `names_demons.json` holds 8-char menu forms |
+
+## Places
+雲雀ヶ丘 Hibarigaoka · 矢来区 Yarai Ward · 矢来銀座 Yarai Ginza · 矢東ビル Yato Building · 笠置山 Mt. Kasagi ·
+かさぎ荘 Kasagi Manor · 臨海公園 Rinkai Park · 臨海病院 Rinkai Hospital · 中央図書館 Central Library ·
+氷川神社 Hikawa Shrine · 関帝廟 Guandi Temple · 四川飯店 Sichuan Hanten · 喫茶アフロ Cafe Afro ·
+カーサ乾 Casa Inui · 東亜テレビ Toa TV · 擬似アストラル界 Pseudo-Astral Plane · 三途の川 River Sanzu ·
+無間地獄 Hell of Endless Suffering
 
 ## Terms
 | Japanese | English |

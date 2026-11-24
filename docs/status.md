@@ -3,7 +3,13 @@
 ## Done
 - First-pass script for everything (see README), VWF in all main renderers.
 
-## In progress (2026-11-24): story + NPC quality pass
+## Done 2026-11-24: story + NPC quality pass
+- 264 of 1,025 lines revised by 5 reviewer agents (~40 meaning errors fixed, honorifics removed, demon names
+  full in dialogue); EVE space after: EVFILE_0 2,080 B free, EVFILE_1 4,058, MESFILE 4,396.
+- Not built: the original Track 1 .bin is missing from the disc folder, so build_disc.py fails; not emulator-tested.
+- Open doubts (in work/review/*_notes.md, gitignored): Inaruna 06#20, soldier 05#22, 09#64 baby/expecting.
+
+## How the pass works
 - `python3 tools/review.py export` → `work/review/00..09.tsv` (00-03 EVFILE_0, 04-06 EVFILE_1, 07 EVFILE_2, 08-09 MESFILE).
 - Reviewers write `NN_rev.tsv` + `NN_notes.md`; `review.py apply NN` merges into translations/; then `tr.py sync`,
   `build_disc.py`, fold new terms from the notes into `glossary.md`.
