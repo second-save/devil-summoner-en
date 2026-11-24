@@ -16,6 +16,25 @@
 - Polish list: CLD_F いちごタンメン mishearing pun (chunks 10/11, also CYNI/SLM replies) still weak in English;
   sword name [NAME]ようおうはけん = "Kingslay" unverified (NBL_M 15#247).
 
+## Still Japanese (audit 2026-11-24)
+script.csv and database.csv are fully translated except 4/6 CHARNAME default names (and BTL_MES.MD8, which is
+developer English, not Japanese). Everything else is in program files (`csv/embedded.csv`, 296 unique strings,
+none inserted yet: build_disc.py never reads that CSV). Real text, by visibility:
+- Races (45) + resistance lines (65): copies in NORMCOM, EVENT, COMBAT (races only), DA_3D.
+  Races: 3-word slots (NORMCOM `0603F974`/DA_3D `06064386`, stride 6, drawn by count 3, no 8000 needed;
+  COMBAT `060743C0`/EVENT `06062640`, stride 8 with 8000). So 6 Latin chars max everywhere.
+  Users: NORMCOM `06035D5C` -> 060391E4 (VWF, pairs ok); COMBAT `06051E64` = [8012] in demon talk (pairs ok);
+  EVENT `0602CA88` (dialogue interpreter, pairs ok); DA_3D `0602D19A` -> `0602B50C`, an UNPATCHED copy of the
+  texture-string routine (needs the NORMCOM stub before English goes there).
+  Resistances: 0x22-byte records (leading 0000, 16 chars, 8000) at NORMCOM `0603FA74`, 96 records; no direct
+  pointer, so the reader is still unknown (DA_3D `0602D3DA` mov #34 is a lead).
+- COMBAT demon quips under status effects (charm/happy/confuse/anger/ban/full moon, ~90 lines + 6 debug
+  "仮MES"/"バグ" lines): fixed slots, 21 words room each (8000 + zero padding). Reader not traced yet.
+- EVENT fusion lines (合体させてよいか？ etc., 3), HOSI.BIN magic-circle scene (8), MAP2D city map
+  (7 place names + "Someone's here. Talk?"), LEVEL_UP "learned a spell", COMBAT 現金/マグネタイト/アイテム/何も渡さない.
+- NAME.BIN: the name-entry screen (kana grids, "Code name?", job choice) = the step-2 item.
+- Noise from the heuristic scan (ignore): ダゾヂ, 肉肉V, the long "0“”““働深" runs, もね, サゾ, 肉サ, 好前, etc.
+
 ## How the pass works
 - `python3 tools/review.py export` → `work/review/00..09.tsv` (00-03 EVFILE_0, 04-06 EVFILE_1, 07 EVFILE_2, 08-09 MESFILE).
 - Reviewers write `NN_rev.tsv` + `NN_notes.md`; `review.py apply NN` merges into translations/; then `tr.py sync`,
