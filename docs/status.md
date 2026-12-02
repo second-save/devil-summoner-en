@@ -82,8 +82,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
 - Verified headless: MAP2D full map (ward list "Asahi / Rinkai"; banner was "Hirasaki  Full Map" overflowing
   its label with a wrapped "p" at the left, now "Map"), Rinkai Park, NPC talk, the Museum 3D interior: location
   window "Museum 1F", examine text ">"Closed" Hirasaki City Museum".
-  Route from the bup-test2 save (LOAD slot 2): see the scratch museum route in the session log; in short Asahi
-  down*3, NPC NO, walk to the edge -> full map, down + C = Rinkai, right*2, up*2, left*2 = Museum.
+  Route to the Museum (keys after the Load screen; save = home, LOAD slot 2 at 113/116.5/118 s C, Start every
+  6 s 14..104), Museum by ~262 s:
+  128:down*0.15,129.5:c*0.3,136:down*0.15,137.5:c*0.3,160:down*3,167:up*0.15,168.5:c*0.3,171:c*0.3,173:c*0.3,
+  175:c*0.3,181:down*3,188:down*3,195:right*3,207:c*0.3,210:l*0.3,213:r*0.3,216:up*3,223:down*0.15,225:c*0.3,
+  242:right*2,250:up*2,258:left*2
 - OPEN graphics: "閉館中" sign in the Museum is a 3D texture; the status panel's second currency icon under
   "¥" (magnetite?) not checked against the original.
 - Next: Latin name entry (user's call; also fixes the city banner), then a debug warp to reach 3D interiors.
