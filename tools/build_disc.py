@@ -7,6 +7,7 @@
   - CFG_SET.BIN: CONFIG screen VWF + English (tools/patch_cfg.py)
   - NAME.BIN  : name-entry screen VWF, English prompts/tabs/jobs (tools/name_vwf_patch.py)
   - MAZE.BIN  : 3D location window VWF, English place names and floors (tools/maze_vwf_patch.py)
+  - SAVE/LOAD/AUTOMAPC.BIN: label VWF, English messages and place names (tools/save_vwf_patch.py)
   - FONT16.FON: proportional Latin glyphs at tiles 0x600+ and width table (table/latin_font.*)
   - *.EVE     : rebuilt from csv/script.csv (english column, auto-wrapped, ASCII packed 2 chars/word)
 usage: build_disc.py [--no-cfg] [--test-placeholders]
@@ -31,7 +32,8 @@ def main():
     msgr, blobs = msgr_vwf_patch.build(ex('MSGR.COF'), ex('EVENT.BIN'))
     import name_vwf_patch   # name-entry screen
     import maze_vwf_patch   # 3D-mode location window
-    blobs = list(blobs) + name_vwf_patch.font_blobs() + maze_vwf_patch.font_blobs()
+    import save_vwf_patch   # save / load screens, automap title
+    blobs = list(blobs) + name_vwf_patch.font_blobs() + maze_vwf_patch.font_blobs() + save_vwf_patch.font_blobs()
     font = bytearray(font)
     for off, code in blobs:
         assert font[off:off + len(code)] == ex('FONT16.FON')[off:off + len(code)], 'font tile area already used'
@@ -45,6 +47,7 @@ def main():
     open(os.path.join(FILES, 'DA_3D.BIN'), 'wb').write(combat_vwf_patch.build_da3d(ex('DA_3D.BIN')))
     open(os.path.join(FILES, 'NAME.BIN'), 'wb').write(name_vwf_patch.build(ex('NAME.BIN')))
     open(os.path.join(FILES, 'MAZE.BIN'), 'wb').write(maze_vwf_patch.build(ex('MAZE.BIN')))
+    for f_ in save_vwf_patch.FILES: open(os.path.join(FILES, f_), 'wb').write(save_vwf_patch.build(f_, ex(f_)))
     run('tools/insert_analyze.py', FILES)
     run('tools/insert_embedded.py', 'extracted', FILES)   # battle quips etc. (csv/embedded.csv)
     test = '--test-placeholders' in sys.argv; patches_mdt = []
@@ -54,7 +57,7 @@ def main():
     run('tools/insert_mdt.py', 'csv/database.csv', 'extracted', FILES, *(['--placeholder'] if test else []))
     for f_ in ('BTL_SRF.MDT', 'BUTU_SRF.MDT'):
         if os.path.exists(os.path.join(FILES, f_)): patches_mdt.append(f_)
-    patches = {'EVENT.BIN': 'EVENT.BIN', 'FONT16.FON': 'FONT16.FON', 'COMBAT.BIN': 'COMBAT.BIN', 'NORMCOM.BIN': 'NORMCOM.BIN', 'MSGR.COF': 'MSGR.COF', 'DA_3D.BIN': 'DA_3D.BIN', 'NAME.BIN': 'NAME.BIN', 'MAZE.BIN': 'MAZE.BIN'}
+    patches = {'EVENT.BIN': 'EVENT.BIN', 'FONT16.FON': 'FONT16.FON', 'COMBAT.BIN': 'COMBAT.BIN', 'NORMCOM.BIN': 'NORMCOM.BIN', 'MSGR.COF': 'MSGR.COF', 'DA_3D.BIN': 'DA_3D.BIN', 'NAME.BIN': 'NAME.BIN', 'MAZE.BIN': 'MAZE.BIN', 'SAVE.BIN': 'SAVE.BIN', 'LOAD.BIN': 'LOAD.BIN', 'AUTOMAPC.BIN': 'AUTOMAPC.BIN'}
     # only EVE files that actually contain English
     import csv
     eng = {r['file'] for r in csv.DictReader(open(os.path.join(ROOT, 'csv/script.csv'), encoding='utf-8-sig')) if r['english']}

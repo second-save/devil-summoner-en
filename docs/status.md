@@ -43,6 +43,28 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
 - NAME.BIN: the name-entry screen (kana grids, "Code name?", job choice) = the step-2 item.
 - Noise from the heuristic scan (ignore): ダゾヂ, 肉肉V, the long "0“”““働深" runs, もね, サゾ, 肉サ, 好前, etc.
 
+## 2026-12-02: beginning of the game (menus, name entry, save/load, location window)
+- In-game QA now works headless-ish: `python3 tools/smoke.py CUE NAME --keys "4:f3,7:j" --shots "6,9"` (Ymir,
+  private profile build/ymir-profile; window grabbed with ScreenCaptureKit, tools/wingrab.swift; Ymir needs focus
+  for keys). Profile has the user's backup RAM (MEGAMIDS_00 save at home): title -> Start -> C = Load screen ->
+  C = field. Savestates are per disc hash and keep old overlays/FONT16 in RAM: cold boot after code changes.
+  Cold boot to the name screen ~100-120 s (F at 14..104 s every 6 s).
+- RE: `.venv/bin/python -I tools/gh.py FILE dec|refs|func|callargs ADDR` (pyghidra; pools folded).
+  `callargs` lists every call of a routine with constant args = (string pointer, count, colour, X, Y...).
+  `tools/scan_runs.py FILE` finds Japanese runs whatever the terminator (count-drawn labels).
+- DONE NAME.BIN (tools/name_vwf_patch.py): VWF wrapper for its 19x14 cell grid (FONT16 tiles 0x730/0x738),
+  English prompts, tabs (Kanji/Hiragana/Katakana), YES/NO, jobs. Verified in game (cold boot).
+  NOT done: Latin name entry. Grids = KANJI.FON indices in table 0x060402F8 (0x13 words/row); a pick copies
+  the KANJI.FON glyph into FONT16 slot 0x750+ (0x06030738), which name fields, dialogue and saves show.
+  Options: put full-width A-Z (KANJI.FON row 3) in the table (wide letters), or that + width detection.
+  Field length: family 3 + given 4 slots.
+- DONE MAZE.BIN (tools/maze_vwf_patch.py): 3D location window, VWF cell drawer (tile 0x740) + pixel blitter,
+  10-char names (translations/locations.json, <= 64 px), floors 1F / B1F. Not yet seen in game.
+- DONE SAVE/LOAD/AUTOMAPC (tools/save_vwf_patch.py): tex-string VWF (tiles 0x677/0x67F/0x687), English messages
+  in place (translations/save_screen.json), place names (SAVE/LOAD: 8-char short names, see the shortcut note).
+- Still Japanese at the start: title logo (graphic), LOAD/NEW GAME/本体 buttons (graphics), DDS-NET page body
+  (graphic), address screen 平崎市/区 tiles, MAP2D city map (7 names + one prompt), field menus not yet checked.
+
 ## How the pass works
 - `python3 tools/review.py export` → `work/review/00..09.tsv` (00-03 EVFILE_0, 04-06 EVFILE_1, 07 EVFILE_2, 08-09 MESFILE).
 - Reviewers write `NN_rev.tsv` + `NN_notes.md`; `review.py apply NN` merges into translations/; then `tr.py sync`,

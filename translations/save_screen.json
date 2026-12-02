@@ -1,0 +1,22 @@
+{
+"未 使 用": "Empty",
+"容量不足のためセーブできません": "Not enough space to save.",
+"セーブには129ブロックが必要です": "Saving needs 129 free blocks.",
+"記録の更新をしますか？": "Overwrite this save?",
+"ゲームを終了しますか？": "Quit the game?",
+"正しく記録を保存できませんでした。 やり直してください。": "Saving failed.|Please try again.",
+"記録を保存できません。記録には129ブロックの容量が必要です。": "Cannot save the game.|Saving needs 129|free blocks.",
+"ファイルを正しくロードできませんでした。 やり直してください。": "Loading failed.|Please try again.",
+"このままゲームを開始した場合記録を保存することができません。": "If you start the game now, your progress|cannot be saved.",
+"それでもゲームを開始する場合はスタートボタンを押して下さい。": "To start anyway, press the Start button.",
+"このゲームの記録を、保存するためには、129の空き容量が必要です。": "Saving this game needs 129 free blocks.",
+"セガサターン本体の保存データ管理画面で他ゲームの記録を消す、またはカートリッジRAMにコピーしてからゲームを再スタートして下さい。": "Delete other saves in the Saturn's|memory manager, or copy them to a|cartridge RAM, then restart the game.",
+"自宅": "Home",
+"探偵事務所": "Agency",
+"朝日区": "Asahi",
+"臨海公園": "Rinkai",
+"笠置山": "Kasagi",
+"矢来区": "Yarai",
+"中央区": "Chuo",
+"雲雀ヶ丘": "Hibari"
+}
