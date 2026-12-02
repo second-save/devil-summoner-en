@@ -4,3 +4,4 @@ references/emulator-qa.md: Ymir 0.4.1 can abort at start in MIDIService (CoreMID
 references/emulator-qa.md: Ymir savestates are per disc hash folder and hold overlays/fonts in RAM: after code changes cold-boot, or the old resident font/code runs.
 references/platform-ps1.md (SH-2 too): `mov.w #0x8000` from a pool sign-extends to 0xFFFF8000; compare against a zero-extended word only after extu.w.
 pyghidra: a helper named tools/ghidra.py shadows the `ghidra` package (ImportError GhidraApplicationLayout); name it gh.py. SH-2 literal pools are not folded even with the block read-only: substitute pool values in the C text.
+references/emulator-qa.md: Ymir via CGEventPost on macOS: W/A/S (pad D-pad) were swallowed while D/F/J/K/L worked; bind the arrows to pad 1 in a private profile. Ymir savestates are uncompressed: WRAM-H sits at a fixed offset (0x1000DD in 0.4.1), so runtime strings and overlays can be read straight from the file.
