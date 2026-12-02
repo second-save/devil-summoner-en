@@ -18,5 +18,7 @@
   save/load copies take 8 (translations/locations_short.json, squeezed forms like "CasaInui", "MtKasagi").
   City map and save-screen wards drop "Ward" (Asahi, Rinkai, ...). Engine fix that would lift the 8-char cap:
   re-frame the 4-word copies in LOAD 0x0602A8C8 / SAVE 0x0602AD28.
-- **Name entry** (open, for the user): Latin names need either full-width letters from KANJI.FON in the kana grid
-  table (quick, wide letters in dialogue) or width handling for the dynamic name glyph slots 0x750+ (proper).
+- **Name entry: proper Latin names** (user, 2026-12-02; the other option was full-width KANJI.FON letters, wide
+  in dialogue). A picked Latin letter puts the proportional FONT16 glyph in its name slot with a per-slot width;
+  lowercase added to the Latin page. Default address in English (Hirasaki / Asahi, glyph pairs so 8 letters fit
+  4 slots); the city banner drops 市/区. Typed fields stay 4 letters each (one letter per slot).

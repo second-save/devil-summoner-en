@@ -31,6 +31,11 @@ def wrapper(org, blit):
     a = Asm(org)
     a.ldw('r0', 0x2020)
     a.ops('cmp/hs r0,r4\nbt pair')
+    if blit == BLIT_B:   # name slots holding a Latin glyph (width set, name_glyph_patch) join the phrase too
+        a.ldw('r0', 0x760); a.ops('cmp/hs r0,r4\nbt plain')
+        a.ldw('r0', 0x750); a.ops('cmp/hs r0,r4\nbf plain')
+        a.ldl('r1', FONT_LOW + TABLE_OFS); a.ops('add r4,r1\nmov.b @r1,r0\ntst r0,r0\nbf pair')
+    a.label('plain')
     a.ldl('r1', 'state'); a.ops('mov #0,r0\nmov.l r0,@r1')      # not a pair: forget the phrase
     a.ldl('r0', blit); a.ops('jmp @r0\nnop')                    # tail call, stack untouched
     a.label('pair')
@@ -43,6 +48,9 @@ def wrapper(org, blit):
         mov r6,r10
         mov r7,r11
     ''')
+    if blit == BLIT_B:   # the first slot of a field (0x750/754/758/75C) starts its own phrase at its cell
+        a.ldw('r0', 0x2020)
+        a.ops('cmp/hs r0,r8\nbt cont\nmov r8,r0\ntst #3,r0\nbt nocont\ncont:')
     a.ldl('r1', 'state')
     a.ops('''
         mov.l @r1,r0
@@ -56,11 +64,27 @@ def wrapper(org, blit):
         cmp/eq r5,r0
         bf setx
         mov.l @(12,r1),r9
+        bra setx
+        nop
+    nocont:
+    ''')
+    a.ldl('r1', 'state')
+    a.ops('''
     setx:
         mov #1,r0
         mov.l r0,@r1
         mov.l r5,@(4,r1)
         mov.l r6,@(8,r1)
+    ''')
+    a.ldw('r0', 0x2020)
+    a.ops('''
+        cmp/hs r0,r8
+        bt ascii
+        bsr tile
+        mov r8,r4
+        bra done
+        nop
+    ascii:
         mov r8,r4
         shlr8 r4
         bsr one
@@ -80,6 +104,7 @@ def wrapper(org, blit):
     a.ldw('r0', ASCII_TILE - 0x20)
     a.ops('''
         add r0,r4
+    tile:
         mov r4,r13
         sts.l pr,@-r15
         mov.l r12,@-r15
@@ -150,6 +175,13 @@ def build(name_bin):
     put(d, 0x20BF0, cells([(2, tr['漢字']), (8, tr['ひらがな']), (14, tr['カタカナ'])]), 19)
     for off, jp in ((0x20C40, '漢字'), (0x20C68, 'ひらがな'), (0x20C90, 'カタカナ'), (0x20DD0, '英字数字')):
         put(d, off, cells([(1, tr[jp])], 6) + [0x8000], 20)   # 0x28-byte slots (zeros after the 8000)
+    # job grid (KANJI.FON-index page rows 17/19/21, jobs at columns 4 and 11; the picker only uses the cursor
+    # position): packed English, which the blitter-A wrapper draws as Latin pairs
+    for row, (left, right) in zip((17, 19, 21), (('会社員', '学 生'), ('公務員', 'バイト'), ('自営業', '無 職'))):
+        off = 0x202F8 + row * 0x26
+        old = struct.unpack_from('>19H', d, off); assert old[4] and old[11], (row, old)
+        l, r = words(tr[left]), words(tr[right]); assert len(l) <= 7 and len(r) <= 8, (left, right)
+        put(d, off, cells([(4, l), (11, r)]), 19)
     # jobs: 0x28-byte slots, 8000-terminated
     for k, jp in enumerate(('会社員', '学 生', '公務員', 'バイト', '自営業', '無 職')):
         off = 0x20CE0 + 0x28 * k

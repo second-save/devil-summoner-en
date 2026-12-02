@@ -117,6 +117,11 @@ def build(binary):
         ws = struct.unpack_from('>5H', d, o); jp = ''.join(DEC[x] for x in ws[:ws.index(0x8000)])
         en = encode_text(tr[jp]) + [0x8000]; assert len(en) <= 5, (jp, tr[jp])
         struct.pack_into('>5H', d, o, *(en + [0] * (5 - len(en))))
+    # city banner = typed ward / city (name slots, 0x06030D4A) + 区 / 市 suffix: no suffix in English
+    # (a 4-slot name + 8000 fills a 10-byte slot exactly)
+    for a in (0x0603E6DE, 0x0603E6E2):
+        assert struct.unpack_from('>2H', d, a - BASE) in ((0x298, 0x8000), (0x296, 0x8000))
+        struct.pack_into('>H', d, a - BASE, 0x8000)
     o = PROMPT - BASE
     en = encode_text(tr['＞誰かいる。話しかけますか？']); assert len(en) <= PROMPT_ROOM
     struct.pack_into(f'>{PROMPT_ROOM}H', d, o, *(en + [0] * (PROMPT_ROOM - len(en))))

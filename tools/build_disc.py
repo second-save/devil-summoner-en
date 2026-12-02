@@ -9,6 +9,7 @@
   - MAZE.BIN  : 3D location window VWF, English place names and floors (tools/maze_vwf_patch.py)
   - MAP2D.BIN : city map labels VWF + English names (tools/map2d_vwf_patch.py)
   - SAVE/LOAD/AUTOMAPC.BIN: label VWF, English messages and place names (tools/save_vwf_patch.py)
+  - NAME/LOAD/SAVE/NORMCOM/EVENT/CFG_SET: Latin name glyphs + slot widths (tools/name_glyph_patch.py)
   - FONT16.FON: proportional Latin glyphs at tiles 0x600+ and width table (table/latin_font.*)
   - *.EVE     : rebuilt from csv/script.csv (english column, auto-wrapped, ASCII packed 2 chars/word)
 usage: build_disc.py [--no-cfg] [--test-placeholders]
@@ -36,6 +37,7 @@ def main():
     import save_vwf_patch   # save / load screens, automap title
     import map2d_vwf_patch  # city map
     blobs = list(blobs) + name_vwf_patch.font_blobs() + maze_vwf_patch.font_blobs() + save_vwf_patch.font_blobs() + map2d_vwf_patch.font_blobs()
+    import name_glyph_patch; blobs += name_glyph_patch.font_blobs()
     font = bytearray(font)
     for off, code in blobs:
         assert font[off:off + len(code)] == ex('FONT16.FON')[off:off + len(code)], 'font tile area already used'
@@ -74,7 +76,13 @@ def main():
         for f_ in ('ITEMNAME.DAT', 'MAGNAME.DAT', 'NORMHELP.DAT', 'BTL_HELP.DAT', 'DVLNAME.DAT', 'CHARNAME.DAT'):
             if os.path.exists(os.path.join(FILES, f_)): patches[f_] = f_
     if '--no-cfg' not in sys.argv:
-        run('tools/patch_cfg.py', 'extracted/CFG_SET.BIN', os.path.join(FILES, 'CFG_SET.BIN')); patches['CFG_SET.BIN'] = 'CFG_SET.BIN'
+        run('tools/patch_cfg.py', 'extracted/CFG_SET.BIN', os.path.join(FILES, 'CFG_SET.BIN'))
+    else:
+        open(os.path.join(FILES, 'CFG_SET.BIN'), 'wb').write(ex('CFG_SET.BIN'))
+    patches['CFG_SET.BIN'] = 'CFG_SET.BIN'
+    import name_glyph_patch   # Latin name glyphs + widths: copy hooks and FONT16-reload wrappers
+    for f_ in name_glyph_patch.FILES:
+        p_ = os.path.join(FILES, f_); data_ = name_glyph_patch.patch(f_, open(p_, 'rb').read()); open(p_, 'wb').write(data_)
     args = [f'{k}={os.path.join(FILES, v)}' for k, v in patches.items()]
     t1 = os.path.join(OUT, f'{NAME} (Track 1).bin')
     run('tools/patch_disc.py', os.path.join(SRC_DIR, f'{SRC} (Track 1).bin'), t1, 'files.tsv', *args)

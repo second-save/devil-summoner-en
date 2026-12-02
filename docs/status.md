@@ -79,6 +79,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
 - No button opened a field menu in the city (C/A/X/Y/Z/Start); X rotates. 3D location window, automap and
   MAP2D overhead map still unseen in game (need a walk into a building, or a warp/debug tool).
 - Next: Latin name entry (user's call; also fixes the city banner), then a debug warp to reach 3D interiors.
+- Headless QA (preferred over smoke.py, no window or focus): ~/develop/ymir-headless (README there), ~3.6x real
+  time. Route to name entry, cold boot: Start every 6 s 14..104, 112 down, 114 C (NEW GAME), Start every 6 s
+  120..204 (intro), name screen by ~213; first C moves the cursor into the grid.
+- DONE Latin name entry (tools/name_glyph_patch.py): verified in game headless, typed "Bbd" shows narrow and joined.
+  Not yet seen: the default address, the city banner, names in dialogue / save screens.
 
 ## How the pass works
 - `python3 tools/review.py export` → `work/review/00..09.tsv` (00-03 EVFILE_0, 04-06 EVFILE_1, 07 EVFILE_2, 08-09 MESFILE).
