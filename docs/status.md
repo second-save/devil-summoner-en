@@ -59,11 +59,17 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   Options: put full-width A-Z (KANJI.FON row 3) in the table (wide letters), or that + width detection.
   Field length: family 3 + given 4 slots.
 - DONE MAZE.BIN (tools/maze_vwf_patch.py): 3D location window, VWF cell drawer (tile 0x740) + pixel blitter,
-  10-char names (translations/locations.json, <= 64 px), floors 1F / B1F. Not yet seen in game.
+  10-char names (translations/locations.json, <= 64 px), floors 1F / B1F; same name loop + floors in the
+  window copies in NORMCOM and COMBAT. Emulator-tested (SH-2), not yet seen in game.
+- DONE MAP2D.BIN (tools/map2d_vwf_patch.py): city-map labels VWF (tile 0x5FA), 8 names, "Someone's here. Talk?".
+  SH-2 test only, not yet seen in game.
 - DONE SAVE/LOAD/AUTOMAPC (tools/save_vwf_patch.py): tex-string VWF (tiles 0x677/0x67F/0x687), English messages
   in place (translations/save_screen.json), place names (SAVE/LOAD: 8-char short names, see the shortcut note).
-- Still Japanese at the start: title logo (graphic), LOAD/NEW GAME/本体 buttons (graphics), DDS-NET page body
-  (graphic), address screen 平崎市/区 tiles, MAP2D city map (7 names + one prompt), field menus not yet checked.
+  LOAD screen verified in game ("Home", "Empty"); SAVE and automap not seen yet (no SH-2 test either).
+- Still Japanese at the start: title logo (graphic), 本体 button on the Load screen (graphic), DDS-NET page body
+  (graphic), address screen 平崎市/区 tiles, typed names (kana/kanji only), field menus not yet checked in game.
+- Next: a route from the Load screen into the 3D field (the save is at home: room menu -> Leave the room) to
+  check the location window, city map, field menu and Save screen; then Latin name entry (user's call).
 
 ## How the pass works
 - `python3 tools/review.py export` → `work/review/00..09.tsv` (00-03 EVFILE_0, 04-06 EVFILE_1, 07 EVFILE_2, 08-09 MESFILE).
