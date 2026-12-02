@@ -51,6 +51,16 @@ def configure():
         open(smpc, 'wb').write(bytes.fromhex('010000000000000501d8ffffffffffffff804c242d00000000'))
     s = open(toml).read()
     s2 = re.sub(r"Mute = \w+", "Mute = true", s, count=1)
+    # a paired gamepad's stick (drift) held the pad's vertical axis and swallowed W/S: keyboard D-pad only
+    s2 = s2.replace("DPad = [ 'GamepadDPad@0', 'GamepadLeftStick@0' ]", "DPad = [ ]")
+    # W/A/S (not D) are often swallowed (macOS press-and-hold?): pad-1 D-pad also on the arrows, taken from pad 2
+    def binds(sec, f):
+        nonlocal s2
+        i = s2.find(f'[{sec}]'); j = s2.find('\n[', i + 1); j = len(s2) if j < 0 else j
+        if i >= 0: s2 = s2[:i] + f(s2[i:j]) + s2[j:]
+    binds('Input.Port2.ControlPad.Binds', lambda t: re.sub(r"'(Up|Down|Left|Right)', ", '', t))
+    binds('Input.Port1.ControlPad.Binds', lambda t: re.sub(r"\n(\s*)(Up|Down|Left|Right) = \[ '(\w)' \]",
+                                                         r"\n\1\2 = [ '\3', '\2' ]", t))
     s2 = re.sub(r"(\[System\.IPL\]\s*Override = )\w+(\s*Path = )'[^']*'", lambda m: f"{m[1]}true{m[2]}'{BIOS}'", s2)
     if s2 != s:
         open(toml, 'w').write(s2)
@@ -91,7 +101,8 @@ def main():
 # macOS virtual key codes (ANSI layout) for Ymir's default pad-1 binds
 KEYCODES = {'a': 0, 's': 1, 'd': 2, 'f': 3, 'h': 4, 'g': 5, 'q': 12, 'w': 13, 'e': 14, 'o': 31, 'u': 32,
             'i': 34, 'l': 37, 'j': 38, 'k': 40, 'return': 36, 'space': 49, 'escape': 53,
-            'f2': 120, 'f3': 99, 'f12': 111}  # F2 quicksave, F3 quickload (Ymir defaults)
+            'f2': 120, 'f3': 99, 'f12': 111,
+            'left': 123, 'right': 124, 'down': 125, 'up': 126}  # F2 quicksave, F3 quickload (Ymir defaults)
 
 def press(pid, key, hold=0.15):
     """Bring Ymir (by PID) to the front, then hold a key for `hold` s with CGEvents (a zero-length

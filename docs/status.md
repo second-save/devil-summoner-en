@@ -68,8 +68,17 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   LOAD screen verified in game ("Home", "Empty"); SAVE and automap not seen yet (no SH-2 test either).
 - Still Japanese at the start: title logo (graphic), 本体 button on the Load screen (graphic), DDS-NET page body
   (graphic), address screen 平崎市/区 tiles, typed names (kana/kanji only), field menus not yet checked in game.
-- Next: a route from the Load screen into the 3D field (the save is at home: room menu -> Leave the room) to
-  check the location window, city map, field menu and Save screen; then Latin name entry (user's call).
+- In-game route (cold boot, room-menu savestate slot 0 in the private profile, then city savestate): room menu
+  -> Save (right, C) verified English; Leave the room (down, C) -> hallway -> Go out (down, C) -> 3D city.
+  smoke.py: W/A/S presses were swallowed by Ymir (D worked); the private profile now also binds the arrows to
+  pad 1 (keys "up/down/left/right"). Use arrows for the D-pad.
+- City banner "平崎市 朝日区" (bottom left) = the player's typed address: MAP2D 0x06030D4A copies *0x0603DB30
+  (ward) into name slot 0 and *0x0603DB2C (city) into slot 6, then appends 区 (0x0603E6DE) / 市 (0x0603E6E2).
+  The words are KANJI.FON glyph slots 0x758+, so it follows the Latin-name-entry decision. Slot 0's "Asahi" is
+  always overwritten by the typed ward.
+- No button opened a field menu in the city (C/A/X/Y/Z/Start); X rotates. 3D location window, automap and
+  MAP2D overhead map still unseen in game (need a walk into a building, or a warp/debug tool).
+- Next: Latin name entry (user's call; also fixes the city banner), then a debug warp to reach 3D interiors.
 
 ## How the pass works
 - `python3 tools/review.py export` → `work/review/00..09.tsv` (00-03 EVFILE_0, 04-06 EVFILE_1, 07 EVFILE_2, 08-09 MESFILE).
