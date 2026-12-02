@@ -82,7 +82,7 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
 - Verified headless: MAP2D full map (ward list "Asahi / Rinkai"; banner was "Hirasaki  Full Map" overflowing
   its label with a wrapped "p" at the left, now "Map"), Rinkai Park, NPC talk, the Museum 3D interior: location
   window "Museum 1F", examine text ">"Closed" Hirasaki City Museum".
-  Route to the Museum (keys after the Load screen; save = home, LOAD slot 2 at 113/116.5/118 s C, Start every
+  Route to the Museum (backup RAM build/qa/bup-home-latin.bin, a copy: --bup-rw writes; save at home, LOAD slot 2 at 113/116.5/118 s C, Start every
   6 s 14..104), Museum by ~262 s:
   128:down*0.15,129.5:c*0.3,136:down*0.15,137.5:c*0.3,160:down*3,167:up*0.15,168.5:c*0.3,171:c*0.3,173:c*0.3,
   175:c*0.3,181:down*3,188:down*3,195:right*3,207:c*0.3,210:l*0.3,213:r*0.3,216:up*3,223:down*0.15,225:c*0.3,
