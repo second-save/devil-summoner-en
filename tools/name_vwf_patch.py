@@ -11,8 +11,11 @@ unchanged), and draw a packed pair as two Latin glyphs (tile 0x600 + c - 0x20) a
 width table. A pair in the cell right after a pair continues at the previous pair's end, so a phrase is
 proportional while every other cell keeps its 16-px column (the grid cursor stays aligned).
 
-The hiragana / katakana grids are both drawn and read back on selection (0x060407B8 + row*0x28 + col*2),
-so writing Latin name tiles (font_build.name_tile) into them makes those tabs type Latin letters."""
+Not changed: the kana grids. What they show and what a pick enters come from KANJI.FON indices in the
+table at 0x060402F8 (0x13 words a row; hiragana rows 1-6, katakana 9-13); the picked glyph is copied
+from KANJI.FON into a FONT16 slot 0x750+ (0x06030738), which is what the name fields show. The FONT16
+strings at 0x060407E0 / 0x06040920 look like grids but are not what the screen draws. Latin names need
+Latin glyphs in that table (KANJI.FON has full-width A-Z) and widths for the dynamic 0x750+ slots."""
 import json, os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); sys.path.insert(0, HERE)
 from sh2asm import Asm
@@ -126,17 +129,6 @@ def cells(spec, n=19):
     assert len(row) == n, spec
     return row
 
-def grid_rows(upper):
-    T = lambda s: [name_tile(c) for c in s]
-    end = [name_tile('-'), name_tile('.'), 0xBF, 0xBD, 0xB4]   # ー・ -> - . ; ←, →, end keep their codes
-    if upper:
-        groups = [('ABCDE', 'FGHIJ', 'KLMNO'), ('PQRST', 'UVWXY', "Z'"), ('01234', '56789', '')]
-    else:
-        groups = [('abcde', 'fghij', 'klmno'), ('pqrst', 'uvwxy', "z'"), ('', '', '')]
-    rows = [cells([(1, T(g1)), (7, T(g2)), (13, T(g3))]) for g1, g2, g3 in groups]
-    rows += [cells([])] * 2 + [cells([(13, end)])]
-    return rows
-
 def put(d, off, ws, room):
     assert len(ws) <= room, (hex(off), len(ws), room)
     d[off:off + 2 * len(ws)] = struct.pack('>%dH' % len(ws), *ws)
@@ -157,16 +149,12 @@ def build(name_bin):
     # tab row (columns 1-4, 7-10, 13-16) and the single-tab redraw strings (drawn at columns 1 / 7 / 13)
     put(d, 0x20BF0, cells([(2, tr['漢字']), (8, tr['ひらがな']), (14, tr['カタカナ'])]), 19)
     for off, jp in ((0x20C40, '漢字'), (0x20C68, 'ひらがな'), (0x20C90, 'カタカナ'), (0x20DD0, '英字数字')):
-        put(d, off, cells([(1, tr[jp])], 4) + [0x8000], 5)
+        put(d, off, cells([(1, tr[jp])], 6) + [0x8000], 20)   # 0x28-byte slots (zeros after the 8000)
     # jobs: 0x28-byte slots, 8000-terminated
     for k, jp in enumerate(('会社員', '学 生', '公務員', 'バイト', '自営業', '無 職')):
         off = 0x20CE0 + 0x28 * k
         ws = words(tr[jp]) + [0x8000]
         put(d, off, ws + [0] * (19 - len(ws)), 19)
-    # kana grids -> Latin (rows 0x28 apart; columns 1-5, 7-11, 13-17)
-    for base, upper in ((0x207E0, True), (0x20920, False)):
-        for k, row in enumerate(grid_rows(upper)):
-            put(d, base + 0x28 * k, row, 19)
     return bytes(d)
 
 if __name__ == '__main__':
