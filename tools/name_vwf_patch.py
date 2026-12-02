@@ -9,7 +9,8 @@ pixel-precise glyph blitter (r4 tile, r5 X, r6 Y, r7 colour, @r15 colour 2) at X
 (resident at 0x0021A000) that pass every word below 0x2020 straight through (Japanese and the kana grid are
 unchanged), and draw a packed pair as two Latin glyphs (tile 0x600 + c - 0x20) advancing by the per-tile
 width table. A pair in the cell right after a pair continues at the previous pair's end, so a phrase is
-proportional while every other cell keeps its 16-px column (the grid cursor stays aligned).
+proportional while every other cell keeps its 16-px column (the grid cursor stays aligned); a pair padded with
+0 (odd tail) ends the phrase. Blitter B also joins name slots 0x750-0x75F holding a Latin glyph.
 
 Not changed: the kana grids. What they show and what a pick enters come from KANJI.FON indices in the
 table at 0x060402F8 (0x13 words a row; hiragana rows 1-6, katakana 9-13); the picked glyph is copied
@@ -32,6 +33,7 @@ def wrapper(org, blit):
     a.ldw('r0', 0x2020)
     a.ops('cmp/hs r0,r4\nbt pair')
     if blit == BLIT_B:   # name slots holding a Latin glyph (width set, name_glyph_patch) join the phrase too
+        # (not the narrow code-name letters: the A-Z grid uses the same tiles and must keep its cells)
         a.ldw('r0', 0x760); a.ops('cmp/hs r0,r4\nbt plain')
         a.ldw('r0', 0x750); a.ops('cmp/hs r0,r4\nbf plain')
         a.ldl('r1', FONT_LOW + TABLE_OFS); a.ops('add r4,r1\nmov.b @r1,r0\ntst r0,r0\nbf pair')
@@ -83,7 +85,7 @@ def wrapper(org, blit):
         bsr tile
         mov r8,r4
         bra done
-        nop
+        mov #1,r2
     ascii:
         mov r8,r4
         shlr8 r4
@@ -92,12 +94,15 @@ def wrapper(org, blit):
         mov r8,r4
         extu.b r4,r4
         tst r4,r4
-        bt done
+        bt/s done
+        mov #0,r2
         bsr one
         nop
+        mov #1,r2
     done:
     ''')
-    a.ldl('r1', 'state'); a.ops('mov.l r9,@(12,r1)\nlds.l @r15+,pr')
+    # r2 = still in a phrase: a padded pair (odd tail) ends its text, so the next cell starts a new phrase
+    a.ldl('r1', 'state'); a.ops('mov.l r2,@r1\nmov.l r9,@(12,r1)\nlds.l @r15+,pr')
     for r in (13, 12, 11, 10, 9): a.op(f'mov.l @r15+,r{r}')
     a.ops('rts\nmov.l @r15+,r8')
     a.label('one')   # r4 = ASCII code: draw at X r9, then X += width

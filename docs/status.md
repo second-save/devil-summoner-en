@@ -89,8 +89,15 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   End refuses a name whose first 3 slots are equal ("AAA" = empty, original rule); Start = next field / End on the
   name page only; code-name and address pages: D-pad to End (first press only focuses the grid; left from column 1
   wraps to End); hallway "Go out" = down, C -> city ~355 s.
-- OPEN job page (NAME): the two English job columns run together ("Office workerStudent") and the grid rows stay
-  drawn behind the "Is this OK?" summary. Code name shows one letter per 16-px cell ("C C").
+- DONE job page columns: a padded pair (odd tail) now ends its phrase, so "Student" no longer glues onto
+  "Office worker". Left as is: job rows still visible behind the "Is this OK?" summary (nothing in that state
+  clears the grid, so most likely original behaviour; not compared with the Japanese disc), cursor box is the
+  3-kanji width, code name shows one letter per 16-px cell like the original A-Z names (joining those tiles would
+  also pack the A-Z grid).
+- Verified headless: save in the room (slot shows "ABB  BBC  Home"), cold boot + LOAD lists and loads it, city
+  banner still "Hirasaki  Asahi" after the load (LOAD copy + width rebuild); Redman's line "...Asahi Ward in
+  Hirasaki City, huh? Hirasaki is a nice place." (script codes [801B]/[801C]). Saves were written to a scratch
+  copy of the backup RAM (runner --bup-rw), never the profile.
 
 ## How the pass works
 - `python3 tools/review.py export` → `work/review/00..09.tsv` (00-03 EVFILE_0, 04-06 EVFILE_1, 07 EVFILE_2, 08-09 MESFILE).
