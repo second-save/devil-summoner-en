@@ -76,8 +76,16 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   (ward) into name slot 0 and *0x0603DB2C (city) into slot 6, then appends 区 (0x0603E6DE) / 市 (0x0603E6E2).
   The words are KANJI.FON glyph slots 0x758+, so it follows the Latin-name-entry decision. Slot 0's "Asahi" is
   always overwritten by the typed ward.
-- No button opened a field menu in the city (C/A/X/Y/Z/Start); X rotates. 3D location window, automap and
-  MAP2D overhead map still unseen in game (need a walk into a building, or a warp/debug tool).
+- City controls (headless): the D-pad walks to the next road node (direction relative to the view; dead ends
+  ignore it), L/R rotate the view, "Someone's here. Talk?" stops the walk (C on NO declines). No field menu yet
+  in the prologue (city or 3D interior: A/B/C/X/Y/Z/L/R/Start, held 0.3 s and 1 s): automap not reachable yet.
+- Verified headless: MAP2D full map (ward list "Asahi / Rinkai"; banner was "Hirasaki  Full Map" overflowing
+  its label with a wrapped "p" at the left, now "Map"), Rinkai Park, NPC talk, the Museum 3D interior: location
+  window "Museum 1F", examine text ">"Closed" Hirasaki City Museum".
+  Route from the bup-test2 save (LOAD slot 2): see the scratch museum route in the session log; in short Asahi
+  down*3, NPC NO, walk to the edge -> full map, down + C = Rinkai, right*2, up*2, left*2 = Museum.
+- OPEN graphics: "閉館中" sign in the Museum is a 3D texture; the status panel's second currency icon under
+  "¥" (magnetite?) not checked against the original.
 - Next: Latin name entry (user's call; also fixes the city banner), then a debug warp to reach 3D interiors.
 - Headless QA (preferred over smoke.py, no window or focus): ~/develop/ymir-headless (README there), ~3.6x real
   time. Route to name entry, cold boot: Start every 6 s 14..104, 112 down, 114 C (NEW GAME), Start every 6 s
