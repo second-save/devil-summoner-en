@@ -1,0 +1,17 @@
+{
+"あなたの氏名は？": "Your name?",
+"コードネームは？": "Code name?",
+"あなたの住所は？": "Your address?",
+"これで いいですか？": "Is this OK?",
+"漢字": "Kanji",
+"ひらがな": "ABC",
+"カタカナ": "abc",
+"英字数字": "A-Z",
+"あなたの職業は？": "Your job?",
+"会社員": "Office worker",
+"学 生": "Student",
+"公務員": "Civil servant",
+"バイト": "Part-timer",
+"自営業": "Self-employed",
+"無 職": "Unemployed"
+}
