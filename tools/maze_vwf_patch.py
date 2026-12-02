@@ -10,6 +10,7 @@ to COMBAT's 0x060470F8). Changes:
     Latin glyphs, every glyph advances by its width (Japanese tiles: 16, as before);
   - the name loop draws 5 words (0x0603FF80 mov #3 -> #4), so a name holds 10 Latin characters;
   - floor tiles 地 / 下 / 階 -> blank / B / F (pool words), giving "1F" and "B1F";
+  - the same two changes in the copies in NORMCOM and COMBAT (WINDOWS, build_window);
   - the table's names from translations/locations.json (must fit the 64-px window: checked).
 The same table is copied into SAVE.BIN, LOAD.BIN and AUTOMAPC.BIN, whose renderers are not patched yet,
 so only MAZE's copy is translated."""
@@ -23,9 +24,12 @@ import combat_vwf_patch as C
 BASE, FONT_LOW = 0x06020000, 0x0021A000
 BLIT, BLIT_END = 0x0603EB38, 0x0603EB38 + (C.BLIT_END - C.BLIT)
 CELL, TILE = 0x0603E758, 0x740
-TABLE, NREC, NAME_LOOP = 0x0604532C, 144, 0x0603FF80
-FLOOR_POOLS = {0x060400C2: 0, 0x06040194: 0, 0x060400C4: name_tile('B'), 0x06040196: name_tile('B'),
-               0x06040198: name_tile('F')}
+TABLE, NREC = 0x0604532C, 144
+# the window code is copied in NORMCOM (menus open over 3D mode) and COMBAT (battle screen), which draw
+# through their own VWF column wrappers: (name-loop 'mov #3' address, floor pools 地下 / 地下階)
+WINDOWS = {'MAZE.BIN': (0x0603FF80, 0x060400C2, 0x06040194),
+           'NORMCOM.BIN': (0x06029C80, 0x06029DC2, 0x06029E94),
+           'COMBAT.BIN': (0x0604B1A0, 0x0604B2E2, 0x0604B3B4)}
 WINDOW_PX = 64
 
 def cell(org):
@@ -81,15 +85,24 @@ def put_names(d, table_off, tr):
         jp = ''.join(DEC.get(x, '?') for x in struct.unpack_from('>5H', d, o) if x)
         if jp in tr: struct.pack_into('>5H', d, o, *name_words(tr[jp]))
 
+def window(d, name):
+    loop, pool2, pool3 = WINDOWS[name]
+    assert d[loop - BASE:loop - BASE + 2] == b'\xED\x03'; d[loop - BASE + 1] = 4
+    for a, old, new in ((pool2, [0x138, 0x22B], [0, name_tile('B')]),
+                        (pool3, [0x138, 0x22B, 0x22C], [0, name_tile('B'), name_tile('F')])):
+        assert list(struct.unpack_from(f'>{len(old)}H', d, a - BASE)) == old
+        struct.pack_into(f'>{len(new)}H', d, a - BASE, *new)
+
+def build_window(name, binary):
+    d = bytearray(binary); window(d, name); return bytes(d)
+
 def build(maze):
     tr = json.load(open(os.path.join(ROOT, 'translations/locations.json'), encoding='utf-8'))
     d = bytearray(maze)
     blit = C.blitter(BLIT).assemble(); assert len(blit) <= BLIT_END - BLIT
     d[BLIT - BASE:BLIT - BASE + len(blit)] = blit
     st = C.stub(CELL, FONT_LOW + TILE * 32); d[CELL - BASE:CELL - BASE + len(st)] = st
-    assert d[NAME_LOOP - BASE:NAME_LOOP - BASE + 2] == b'\xED\x03'; d[NAME_LOOP - BASE + 1] = 4
-    for a, v in FLOOR_POOLS.items():
-        assert struct.unpack_from('>H', d, a - BASE)[0] in (0x138, 0x22B, 0x22C); struct.pack_into('>H', d, a - BASE, v)
+    window(d, 'MAZE.BIN')
     put_names(d, TABLE - BASE, tr)
     return bytes(d)
 

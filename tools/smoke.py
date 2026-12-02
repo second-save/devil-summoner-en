@@ -96,18 +96,18 @@ KEYCODES = {'a': 0, 's': 1, 'd': 2, 'f': 3, 'h': 4, 'g': 5, 'q': 12, 'w': 13, 'e
 def press(pid, key, hold=0.15):
     """Bring Ymir (by PID) to the front, then hold a key for `hold` s with CGEvents (a zero-length
     System Events keystroke falls between two emulated frames and is not seen by the game)."""
-    js = (f'ObjC.import("CoreGraphics"); var k = {KEYCODES[key]};'
+    # CGEventPostToPid is ignored by SDL: Ymir must be frontmost. One JXA call (NSRunningApplication, no
+    # System Events round-trip, which took seconds a press and made key timings drift).
+    js = ('ObjC.import("AppKit"); ObjC.import("CoreGraphics");'
+          f'var a = $.NSRunningApplication.runningApplicationWithProcessIdentifier({pid});'
+          'if (!a.active) { a.activateWithOptions(2); delay(0.25); }'
+          f'var k = {KEYCODES[key]};'
           '$.CGEventPost($.kCGHIDEventTap, $.CGEventCreateKeyboardEvent(null, k, true));'
           f'delay({hold});'
           '$.CGEventPost($.kCGHIDEventTap, $.CGEventCreateKeyboardEvent(null, k, false));')
-    # CGEventPostToPid is ignored by SDL: Ymir must be frontmost to see keys
-    r = subprocess.run(['osascript', '-e',
-        f'tell application "System Events" to set frontmost of (first process whose unix id is {pid}) to true'],
-        capture_output=True, text=True)
-    time.sleep(0.2)
-    r2 = subprocess.run(['osascript', '-l', 'JavaScript', '-e', js], capture_output=True, text=True)
-    if r.returncode or r2.returncode:
-        print(f'key {key!r} not sent: {r.stderr.strip()} {r2.stderr.strip()}', file=sys.stderr)
+    r = subprocess.run(['osascript', '-l', 'JavaScript', '-e', js], capture_output=True, text=True)
+    if r.returncode:
+        print(f'key {key!r} not sent: {r.stderr.strip()}', file=sys.stderr)
 
 if __name__ == '__main__':
     main()
