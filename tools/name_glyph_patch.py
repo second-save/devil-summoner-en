@@ -9,7 +9,10 @@ All three are stubbed to code in FONT16 tile 0x698 which, besides copying, write
 per-tile width table (FONT16 + TABLE_OFS + slot), so every VWF renderer draws the name narrow:
   - full-width A-Z, a-z, 0-9 and a few punctuation marks -> the proportional Latin glyph (ASCII_TILE + c - 0x20);
   - an index 0x2020-0x7E7E (never a KANJI.FON index, which stay below 0x1E7E) = two ASCII letters in one slot,
-    side by side; used for the English default address (8 letters in 4 slots);
+    side by side;
+  - an index 0x7F01+n (a pair never has DEL as its first letter) = STRINGS[n], up to three letters in one slot;
+    with pairs, used for the English default address. The address fields keep 3 slots, as in the original
+    (NAME's final copy, MAP2D and EVENT terminate the city / ward tile arrays at 0x002029D0 / D8 after 3);
   - anything else -> the KANJI.FON glyph, width 0 (= 16 px, as before).
 The width table lives inside FONT16.FON, which NORMCOM, EVENT and CFG_SET reload; the slot bitmaps sit past the
 file's end and survive. Those reloads go through wrappers that call fix_all afterwards, which rebuilds the 16
@@ -20,6 +23,7 @@ from sh2asm import Asm
 from font_build import ASCII_TILE, TABLE_OFS
 
 FONT_LOW, TILE = 0x0021A000, 0x698
+STR_TILE = 0x6B8   # STRINGS, 4 bytes each (tiles 0x6B6-0x6BF are free)
 CODE = FONT_LOW + TILE * 32
 NAMES, SLOT0 = 0x002029E8, 0x750
 KANJI_LS = 0x00250000
@@ -33,19 +37,25 @@ def kidx(ch):
 RANGES = [(kidx('Ａ'), kidx('Ｚ'), ord('A')), (kidx('ａ'), kidx('ｚ'), ord('a')), (kidx('０'), kidx('９'), ord('0'))]
 RANGES += [(kidx(f), kidx(f), ord(a)) for f, a in zip('．！？／‐’＆', ".!?/-'&")]
 
-DEFAULT_CITY, DEFAULT_WARD = 'Hirasaki', 'Asahi'   # 平崎市 / 朝日区
+# default address 平崎市 / 朝日区: one letter group per slot, 3 slots per field (4th always empty)
+DEFAULT_CITY, DEFAULT_WARD = ('Hir', 'as', 'aki'), ('As', 'ahi')
+STRINGS = sorted({g for g in DEFAULT_CITY + DEFAULT_WARD if len(g) == 3})
+STR0 = 0x7F01
+STR_ADDR = FONT_LOW + STR_TILE * 32
+STR_BIAS = (STR_ADDR - STR0 * 4) & 0xFFFFFFFF   # string of id = STR_BIAS + id * 4
 
-def pairs(s, n=4):
-    """'Hirasaki' -> packed pair indices for n slots (0 = empty), each pair narrow enough for 16 px."""
+def slot_index(g):
+    """Letter group -> slot index: a pair word, or a STRINGS id; it must fit the 16-px slot."""
     w = open(os.path.join(HERE, '..', 'table/latin_font.widths'), 'rb').read()
-    out = []
-    for i in range(0, len(s), 2):
-        p = s[i:i + 2]; assert sum(w[ord(c) - 0x20] for c in p) <= 16, p
-        out.append(ord(p[0]) << 8 | (ord(p[1]) if len(p) > 1 else 0))
-    assert len(out) <= n, s
-    return out + [0] * (n - len(out))
+    assert 1 <= len(g) <= 3 and sum(w[ord(c) - 0x20] for c in g) <= 16, g
+    if len(g) == 3: return STR0 + STRINGS.index(g)
+    return ord(g[0]) << 8 | (ord(g[1]) if len(g) > 1 else 0)
 
-def default_address(): return pairs(DEFAULT_CITY) + pairs(DEFAULT_WARD)
+def field(groups, n=4):
+    assert len(groups) <= 3, groups
+    return [slot_index(g) for g in groups] + [0] * (n - len(groups))
+
+def default_address(): return field(DEFAULT_CITY) + field(DEFAULT_WARD)
 
 def latin(idx):
     """Python model of kmap (for tests)."""
@@ -128,6 +138,8 @@ def code(org=CODE):
         bf/s clr
         add #4,r1
     ''')
+    a.ldw('r0', 0x7F00)
+    a.ops('cmp/hs r0,r4\nbt str')
     a.ldw('r0', 0x2020)
     a.ops('''
         cmp/hs r0,r4
@@ -154,6 +166,23 @@ def code(org=CODE):
         nop
         bra setw
         nop
+    str:
+        mov r4,r6
+        shll2 r6
+    ''')
+    a.ldl('r1', STR_BIAS)
+    a.ops('''
+        add r1,r6
+        mov #0,r2
+    sloop:
+        mov.b @r6+,r1
+        extu.b r1,r1
+        tst r1,r1
+        bt setw
+        bsr draw
+        nop
+        bra sloop
+        mov r0,r2
     kanji:
         mov r4,r1
         shll2 r1
@@ -173,6 +202,7 @@ def code(org=CODE):
     ''')
     a.ldl('r1', FONT_LOW + TABLE_OFS)
     a.ops('add r5,r1\nmov.b r3,@r1\nlds.l @r15+,pr\nrts\nnop')
+    a.pool()   # literals so far (mov.w reach)
     # ---- draw(r1 ASCII, r2 x, r7 slot bitmap): OR the glyph in at x; r0 = x + width ----------------
     a.label('draw')
     a.ldw('r0', ASCII_TILE - 0x20)
@@ -224,6 +254,8 @@ def code(org=CODE):
         cmp/eq r1,r0
         bt wz
     ''')
+    a.ldw('r1', 0x7F00)
+    a.ops('cmp/hs r1,r0\nbt wstr')
     a.ldw('r1', 0x2020)
     a.ops('''
         cmp/hs r1,r0
@@ -257,6 +289,27 @@ def code(org=CODE):
     wz:
         rts
         mov #0,r0
+    wstr:
+        sts.l pr,@-r15
+        shll2 r0
+    ''')
+    a.ldl('r2', STR_BIAS)
+    a.ops('''
+        add r0,r2
+        mov #0,r3
+    wsl:
+        mov.b @r2+,r0
+        extu.b r0,r0
+        tst r0,r0
+        bt wsd
+        bsr wasc
+        nop
+        bra wsl
+        add r0,r3
+    wsd:
+        lds.l @r15+,pr
+        rts
+        mov r3,r0
     wasc:
     ''')
     a.ldl('r1', FONT_LOW + TABLE_OFS + ASCII_TILE - 0x20)
@@ -346,7 +399,8 @@ def assembled():
     return blob, {k: v for k, v in a.labels.items()}
 
 def font_blobs():
-    return [(TILE * 32, assembled()[0])]
+    strs = b''.join(g.encode().ljust(4, b'\0') for g in STRINGS); assert len(strs) <= (0x6C0 - STR_TILE) * 32
+    return [(TILE * 32, assembled()[0]), (STR_TILE * 32, strs)]
 
 def entry(name): return assembled()[1][name]
 

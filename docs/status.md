@@ -82,8 +82,15 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
 - Headless QA (preferred over smoke.py, no window or focus): ~/develop/ymir-headless (README there), ~3.6x real
   time. Route to name entry, cold boot: Start every 6 s 14..104, 112 down, 114 C (NEW GAME), Start every 6 s
   120..204 (intro), name screen by ~213; first C moves the cursor into the grid.
-- DONE Latin name entry (tools/name_glyph_patch.py): verified in game headless, typed "Bbd" shows narrow and joined.
-  Not yet seen: the default address, the city banner, names in dialogue / save screens.
+- DONE Latin name entry (tools/name_glyph_patch.py), verified headless through to the city: typed names narrow in
+  the fields, summary and dialogue ("Hello, ABB residence", "So, CC, where do you live?"); default address and city
+  banner "Hirasaki  Asahi" (was "Hirasa": city/ward tile arrays hold 3 slots, so 3-letter string slots).
+  Full route (presses 1.5 s apart; C/Start held 0.3 s, D-pad 0.15 s or it auto-repeats): name screen ~215 s;
+  End refuses a name whose first 3 slots are equal ("AAA" = empty, original rule); Start = next field / End on the
+  name page only; code-name and address pages: D-pad to End (first press only focuses the grid; left from column 1
+  wraps to End); hallway "Go out" = down, C -> city ~355 s.
+- OPEN job page (NAME): the two English job columns run together ("Office workerStudent") and the grid rows stay
+  drawn behind the "Is this OK?" summary. Code name shows one letter per 16-px cell ("C C").
 
 ## How the pass works
 - `python3 tools/review.py export` → `work/review/00..09.tsv` (00-03 EVFILE_0, 04-06 EVFILE_1, 07 EVFILE_2, 08-09 MESFILE).
