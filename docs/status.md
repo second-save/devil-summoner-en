@@ -114,6 +114,15 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
 - Savestate after the Library scenes (Kumiko waiting to go to school, hero at the counter facing E):
   build/qa/library-done.state (ymir-headless --state, made from bup-home-latin.bin + the route above, test disc
   of 5da1bc6; rebuild it if the disc layout changes).
+- Verified headless (Kitayama U, story): front gate (HOUT, ">University main gate. The gate is closed.", Kumiko
+  "...go around back."), back gate (HOUTR, Kumiko's ticket errand: Yato Building, Yarai Ward, café in Rinkai Park;
+  choice "Do as Kumiko asks / Wait here"). All English, all fitting; Kasagi now on the full map. Route from
+  library-done.state (chained states, times per segment): 1 down, 3 up*.3, 5 left, 7/9/11 up*.3, 13 right,
+  15 up*.3, 19 left, 21/24 up*.3 (out, 34 s) | 1 down+left*1, 6 left*2 (11) | 1 down*1 (6) | 1/5/9 down*1 (13) |
+  1 right*1, 5 right*1, 9 down*1 = full map (14) | 1 down, 2.5 C = Kasagi (18) | 1 right*1 = front gate, then up,
+  C x4, leave (down, up*.3 x3) | city: 1 down*1, 6/11 up*1 (16) | 1 down*1 = back gate, 7 up*.3, C every 4 s.
+  State after the scene: build/qa/kitayama-done.state (next: Yato Building in Yarai).
+- OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
 - 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):
   +0x420 = 32x32 cells of 4 bytes (byte 0 walls/flags, byte 3 event id), so unvisited events can be read off
   the file. Player cell: 0x0604A100 = x (east +), 0x0604A104 = y (south +).
