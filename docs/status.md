@@ -102,6 +102,18 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   365.5 up (YES), C -> "Librarian: Welcome to Hirasaki Central Library. How may I help you?" (one line, as in
   the script). Fixed on the way: MAZE has its own copy of the Talk prompt (0x060450E4, drawn by count through
   the location-window VWF cell) and it was still Japanese; maze_vwf_patch now writes map2d.json's English.
+- Verified headless (Library, story): 3 patrons' lines, Kumiko's book scene at cell (6,3) ("On Ancient Japanese
+  Civilization", 4-way and 2-way choice menus), then the counter scene at (2,0) (library card choices, librarian,
+  ">Kumiko borrowed the book under BBC's name", "Will you come with me?"). All English, all fitting.
+  Route after the Library entrance (prompts: B = cancel): 336..343.5 up*0.4 every 1.5 s, 346 right, 348 up*0.3,
+  351 left, 353 up*0.3, 357 right, 359/361.5 up*0.3 (counter prompt), 364 down, 365.5 C (NO), 368 right,
+  370/372 up*0.3, 375 down, 376.5 C (patron 1), 379..389 up*0.3 every 2 s, 392 up, 393.5/396 C (patron 2),
+  399..407 up*0.3 every 2 s, 409 left, 411..417 up*0.3 every 2 s, 419 left, 421 up -> book scene, C every 2.5 s
+  423..453, 456 left, 458 up, 460 right, 462..468 up every 2 s, 470 right, 472 up, 474 B, 476 up, 478 B,
+  480/482 up -> counter scene, C every 2.5 s from 487 (ends ~525).
+- 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):
+  +0x420 = 32x32 cells of 4 bytes (byte 0 walls/flags, byte 3 event id), so unvisited events can be read off
+  the file. Player cell: 0x0604A100 = x (east +), 0x0604A104 = y (south +).
 - RAM/data for navigation: 0x002028B8 = current map record (district, x, y, ?, facing; updated on entering a
   location); MAP2D table 0x0603DCC4 (8 bytes per node: district, x, y, 08, facing, 00, 09, type), e.g. Rinkai
   entry node 11 (09,21), Museum 26 (1C,0D), Library 24 (08,08). City view: screen-up = south (+x left, -y up).
