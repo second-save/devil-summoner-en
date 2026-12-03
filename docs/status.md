@@ -135,6 +135,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   Level-up screen verified in game. Battle HUD "OFFENSE / ATTACK / Damage_156" is the original's English.
 - DONE stair/elevator location records: MAZEDATA *KAI* / *ELV* files (107) hold their own name fields (4 words
   + zero), shown during floor changes ("矢東ビル 2F" seen in game) -> maze_vwf_patch.build_mazedata. Verified.
+- DONE battle log BTL_MES.MD8 (resident at 0x002FA000, loaded at boot; it IS used: "Maha-AGION", "Damage_N"):
+  31 entries drawn with FNT12X12 kanji (攻撃力, 会心, 回避, 無効果, 攻撃範囲外, ...) -> English, '_' / '-' as word
+  joins (FNT8X12 has no space). tools/btl_mes_patch.py rebuilds the offsets, sharing identical strings and
+  suffixes to stay within the original 5082 bytes. Verified ("ATTACK / Dodged"). Old savestates keep the old
+  copy: scratch refresh.py pokes the new file in (runner REPL `poke`).
 - OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
 - 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):
   +0x420 = 32x32 cells of 4 bytes (byte 0 walls/flags, byte 3 event id), so unvisited events can be read off

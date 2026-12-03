@@ -12,6 +12,7 @@
   - SAVE/LOAD/AUTOMAPC.BIN: label VWF, English messages and place names (tools/save_vwf_patch.py)
   - NAME/LOAD/SAVE/NORMCOM/EVENT/CFG_SET: Latin name glyphs + slot widths (tools/name_glyph_patch.py)
   - NORMCOM/EVENT/LEVEL_UP/DA_3D: stat icons + labels redrawn in English (tools/stat_labels_patch.py)
+  - BTL_MES.MD8: battle log kanji entries in English (tools/btl_mes_patch.py)
   - COMBAT.BIN: its kana copy of the item names (tools/insert_names.py)
   - FONT16.FON: proportional Latin glyphs at tiles 0x600+ and width table (table/latin_font.*)
   - *.EVE     : rebuilt from csv/script.csv (english column, auto-wrapped, ASCII packed 2 chars/word)
@@ -91,6 +92,8 @@ def main():
         data_ = maze_vwf_patch.build_mazedata(open(p_, 'rb').read())
         if data_:
             f_ = 'MAZEDATA/' + os.path.basename(p_); open(os.path.join(FILES, f_), 'wb').write(data_); patches[f_] = f_
+    import btl_mes_patch   # battle log: English for the kanji entries
+    open(os.path.join(FILES, 'BTL_MES.MD8'), 'wb').write(btl_mes_patch.build(ex('BTL_MES.MD8'))); patches['BTL_MES.MD8'] = 'BTL_MES.MD8'
     import stat_labels_patch   # status / level-up stat icons and labels (raw sprites, 4 copies)
     stat_labels_patch.check({f_: ex(f_) for f_ in stat_labels_patch.OFFSETS})
     for f_ in stat_labels_patch.OFFSETS:
