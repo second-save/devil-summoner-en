@@ -9,6 +9,10 @@ The screen draws each label into its own VDP1 sprite texture: 0x06027E74 (16-px 
     holds 16 characters;
   - no runtime clipping: the builder (patch_cfg.py) keeps each label within its original
     Japanese width (length x 16 px), which the texture is guaranteed to hold.
+  - the 16-px glyph routine reads FONT16 one row lower (font-base literal 0x0021A000 -> 0x0021A002), so
+    glyphs draw one row higher: Latin descenders (g j y) use row 15, which spilled out of the label texture
+    into the next label's top row ("Party Panel" got a stray dash from "Auto Mapping"). Row 0 is blank in
+    every tile this screen draws, and the last row then reads the next tile's blank row 0.
 ABI (unchanged): r4 = string, r5 = word count, r6 = colour, r7 = start X,
   stack: [+0] Y, [+4] layer index, [+8] texture record table.
 """
@@ -18,6 +22,7 @@ from sh2asm import Asm
 BASE = 0x06020000
 E16, E12, END = 0x06027E74, 0x06027ED8, 0x06027F3C
 GLYPH16, GLYPH12 = 0x06027B64, 0x06027C20
+FONT_LIT = 0x06027C18                   # GLYPH16's pool: FONT16 base
 WTAB = 0x0021A000 + 0x660 * 32          # FONT16 (low RAM) + width table offset
 TABLE = 0x0021A000 + 0xD800             # per-tile width table (0 = default)
 ASCII_TILE = 0x600
@@ -121,6 +126,8 @@ def build(cfg_bin):
     for org, code, lim in ((E16, sA, b1_org), (b1_org, code1, E12), (E12, sB, b2_org), (b2_org, code2, END)):
         assert org + len(code) <= lim, (hex(org), len(code), lim - org)
         d[org - BASE:org - BASE + len(code)] = code
+    lit = FONT_LIT - BASE
+    assert d[lit:lit + 4] == bytes.fromhex('0021A000'); d[lit:lit + 4] = bytes.fromhex('0021A002')
     return bytes(d)
 
 if __name__ == '__main__':

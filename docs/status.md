@@ -140,6 +140,15 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   joins (FNT8X12 has no space). tools/btl_mes_patch.py rebuilds the offsets, sharing identical strings and
   suffixes to stay within the original 5082 bytes. Verified ("ATTACK / Dodged"). Old savestates keep the old
   copy: scratch refresh.py pokes the new file in (runner REPL `poke`).
+- Verified headless (story, from yato-done): Yarai pocket -> Ginza arcade (3D) -> Yarai streets -> full map
+  (node (3,11) right) -> Rinkai; Cafe Afro (TV news: Kyoji found dead; Hatano's message), Work Site (Sid Davis,
+  the chase, the shooting), River Sanzu (Charon), hospital (Rei), agency (hidden room items, office menu, SAVE,
+  CONFIG). All English. States: build/qa/cafe-hatano.state, build/qa/charon-done.state.
+  City walking notes: ward changes go through the full map, which keeps the hero's city coords (detect it by the
+  missing compass); taps stop at every node, long holds run past them; d-pad is camera-relative.
+- DONE CONFIG labels: Latin descenders (row 15) spilled into the next label's texture as stray dashes; the 16-px
+  glyph routine now reads FONT16 one row lower (cfg_vwf_patch FONT_LIT). Verified.
+- OPEN graphics: TV news caption under Kyoji's portrait (葛葉 キョウジ, in the café movie/graphic).
 - OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
 - 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):
   +0x420 = 32x32 cells of 4 bytes (byte 0 walls/flags, byte 3 event id), so unvisited events can be read off
