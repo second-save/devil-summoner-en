@@ -65,7 +65,8 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   SH-2 test only, not yet seen in game.
 - DONE SAVE/LOAD/AUTOMAPC (tools/save_vwf_patch.py): tex-string VWF (tiles 0x677/0x67F/0x687), English messages
   in place (translations/save_screen.json), place names (SAVE/LOAD: 8-char short names, see the shortcut note).
-  LOAD screen verified in game ("Home", "Empty"); SAVE and automap not seen yet (no SH-2 test either).
+  LOAD and SAVE verified in game; automap not reachable yet. tools/test_save_vwf.py: all three Japanese-identical
+  to the original, English identical to NORMCOM, widest automap title 61 px (Japanese 64).
 - Still Japanese at the start: title logo (graphic), 本体 button on the Load screen (graphic), DDS-NET page body
   (graphic), address screen 平崎市/区 tiles, typed names (kana/kanji only), field menus not yet checked in game.
 - In-game route (cold boot, room-menu savestate slot 0 in the private profile, then city savestate): room menu
@@ -87,6 +88,20 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   128:down*0.15,129.5:c*0.3,136:down*0.15,137.5:c*0.3,160:down*3,167:up*0.15,168.5:c*0.3,171:c*0.3,173:c*0.3,
   175:c*0.3,181:down*3,188:down*3,195:right*3,207:c*0.3,210:l*0.3,213:r*0.3,216:up*3,223:down*0.15,225:c*0.3,
   242:right*2,250:up*2,258:left*2
+- Story verified headless after Rinkai: Cafe Afro scene (Master, TV news, Kumiko, choices) all English and
+  fitting; Library interior, location window "Library 1F". Route to the Library (same save and Load presses as
+  the Museum route; café = up*1 then left from the park entrance; C every 2 s 246..316 for the scene):
+  128:down*0.15,129.5:c*0.3,136:down*0.15,137.5:c*0.3,160:down*3,167:up*0.15,168.5:c*0.3,171:c*0.3,173:c*0.3,
+  175:c*0.3,181:down*3,188:down*3,195:right*3,207:c*0.3,210:l*0.3,213:r*0.3,216:up*3,223:down*0.15,225:c*0.3,
+  236:up*1.0,239:left*1,246:c*0.3,248:c*0.3,250:c*0.3,252:c*0.3,254:c*0.3,256:c*0.3,258:c*0.3,260:c*0.3,262:c*0.3,
+  264:c*0.3,266:c*0.3,268:c*0.3,270:c*0.3,272:c*0.3,274:c*0.3,276:c*0.3,278:c*0.3,280:c*0.3,282:c*0.3,284:c*0.3,
+  286:c*0.3,288:c*0.3,290:c*0.3,292:c*0.3,294:c*0.3,296:c*0.3,298:c*0.3,300:c*0.3,302:c*0.3,304:c*0.3,306:c*0.3,
+  308:c*0.3,310:c*0.3,312:c*0.3,314:c*0.3,316:c*0.3,320:right*1,323:right*2,328:up+right*1
+- RAM/data for navigation: 0x002028B8 = current map record (district, x, y, ?, facing; updated on entering a
+  location); MAP2D table 0x0603DCC4 (8 bytes per node: district, x, y, 08, facing, 00, 09, type), e.g. Rinkai
+  entry node 11 (09,21), Museum 26 (1C,0D), Library 24 (08,08). City view: screen-up = south (+x left, -y up).
+  0x00202000 = arrival node when entering a district. MAZE's pad handler at 0x06031CF8 only runs with
+  0x0020000C set (debug controls: next to it 0xF5/0xF6/0xF8/0xF9/0xFC commands); not the normal field menu.
 - OPEN graphics: "閉館中" sign in the Museum is a 3D texture; the status panel's second currency icon under
   "¥" (magnetite?) not checked against the original.
 - Next: Latin name entry (user's call; also fixes the city banner), then a debug warp to reach 3D interiors.
