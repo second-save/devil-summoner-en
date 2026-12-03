@@ -133,6 +133,8 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   ST IN MA VI AG LU, labels SWD ATK / SWD HIT / GUN ATK / GUN HIT / DEFENSE / EVASION / MAG ATK / MAG DEF /
   ATTACK / HIT RATE in the 8x8 HUD font (tools/stat_labels_patch.py; preview: run it with an output .png).
   Level-up screen verified in game. Battle HUD "OFFENSE / ATTACK / Damage_156" is the original's English.
+- DONE stair/elevator location records: MAZEDATA *KAI* / *ELV* files (107) hold their own name fields (4 words
+  + zero), shown during floor changes ("矢東ビル 2F" seen in game) -> maze_vwf_patch.build_mazedata. Verified.
 - OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
 - 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):
   +0x420 = 32x32 cells of 4 bytes (byte 0 walls/flags, byte 3 event id), so unvisited events can be read off

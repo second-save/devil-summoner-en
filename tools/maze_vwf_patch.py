@@ -113,6 +113,20 @@ def build(maze):
     struct.pack_into(f'>{TALK_WORDS}H', d, TALK - BASE, *(en + [0] * (TALK_WORDS - len(en))))
     return bytes(d)
 
+def build_mazedata(data, tr=None):
+    """MAZEDATA stair (*KAI*) and elevator (*ELV*) files carry their own location records (shown by the
+    same window on floor changes): 4 name words + a zero word, so the 5-word English name fits.
+    Returns the patched file, or None when it holds no known name."""
+    tr = tr or json.load(open(os.path.join(ROOT, 'translations/locations.json'), encoding='utf-8'))
+    d = bytearray(data); n = 0
+    for jp, en in tr.items():
+        ws = encode_text(jp); pat = struct.pack(f'>{len(ws)}H', *ws); i = d.find(pat)
+        while i >= 0:
+            if all(x == 0 for x in d[i + 2 * len(ws):i + 10]):   # a 5-word name field
+                struct.pack_into('>5H', d, i, *name_words(en)); n += 1
+            i = d.find(pat, i + 1)
+    return bytes(d) if n else None
+
 if __name__ == '__main__':
     src, dst = sys.argv[1:3]
     open(dst, 'wb').write(build(open(src, 'rb').read()))

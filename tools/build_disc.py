@@ -7,6 +7,7 @@
   - CFG_SET.BIN: CONFIG screen VWF + English (tools/patch_cfg.py)
   - NAME.BIN  : name-entry screen VWF, English prompts/tabs/jobs (tools/name_vwf_patch.py)
   - MAZE.BIN  : 3D location window VWF, English place names and floors (tools/maze_vwf_patch.py)
+  - MAZEDATA/*KAI*, *ELV*: their own location records (maze_vwf_patch.build_mazedata)
   - MAP2D.BIN : city map labels VWF + English names (tools/map2d_vwf_patch.py)
   - SAVE/LOAD/AUTOMAPC.BIN: label VWF, English messages and place names (tools/save_vwf_patch.py)
   - NAME/LOAD/SAVE/NORMCOM/EVENT/CFG_SET: Latin name glyphs + slot widths (tools/name_glyph_patch.py)
@@ -85,6 +86,11 @@ def main():
     import name_glyph_patch   # Latin name glyphs + widths: copy hooks and FONT16-reload wrappers
     for f_ in name_glyph_patch.FILES:
         p_ = os.path.join(FILES, f_); data_ = name_glyph_patch.patch(f_, open(p_, 'rb').read()); open(p_, 'wb').write(data_)
+    os.makedirs(os.path.join(FILES, 'MAZEDATA'), exist_ok=True)   # stair / elevator location records
+    for p_ in sorted(glob.glob(os.path.join(ROOT, 'extracted/MAZEDATA/*.BIN'))):
+        data_ = maze_vwf_patch.build_mazedata(open(p_, 'rb').read())
+        if data_:
+            f_ = 'MAZEDATA/' + os.path.basename(p_); open(os.path.join(FILES, f_), 'wb').write(data_); patches[f_] = f_
     import stat_labels_patch   # status / level-up stat icons and labels (raw sprites, 4 copies)
     stat_labels_patch.check({f_: ex(f_) for f_ in stat_labels_patch.OFFSETS})
     for f_ in stat_labels_patch.OFFSETS:
