@@ -12,6 +12,7 @@
   - SAVE/LOAD/AUTOMAPC.BIN: label VWF, English messages and place names (tools/save_vwf_patch.py)
   - NAME/LOAD/SAVE/NORMCOM/EVENT/CFG_SET: Latin name glyphs + slot widths (tools/name_glyph_patch.py)
   - NORMCOM/EVENT/LEVEL_UP/DA_3D: stat icons + labels redrawn in English (tools/stat_labels_patch.py)
+  - NORMCOM/EVENT: EQUIP screen stat labels and Auto / Off (tools/equip_labels_patch.py)
   - BTL_MES.MD8: battle log kanji entries in English (tools/btl_mes_patch.py)
   - COMBAT.BIN: its kana copy of the item names (tools/insert_names.py)
   - FONT16.FON: proportional Latin glyphs at tiles 0x600+ and width table (table/latin_font.*)
@@ -102,6 +103,10 @@ def main():
     for f_ in stat_labels_patch.OFFSETS:
         p_ = os.path.join(FILES, f_); src_ = open(p_, 'rb').read() if os.path.exists(p_) else ex(f_)
         open(p_, 'wb').write(stat_labels_patch.build(f_, src_)); patches[f_] = f_
+    import equip_labels_patch   # EQUIP screen stat labels + Auto / Off
+    for f_ in equip_labels_patch.COPIES:
+        p_ = os.path.join(FILES, f_); src_ = open(p_, 'rb').read() if os.path.exists(p_) else ex(f_)
+        open(p_, 'wb').write(equip_labels_patch.build(f_, src_)); patches[f_] = f_
     args = [f'{k}={os.path.join(FILES, v)}' for k, v in patches.items()]
     t1 = os.path.join(OUT, f'{NAME} (Track 1).bin')
     run('tools/patch_disc.py', os.path.join(SRC_DIR, f'{SRC} (Track 1).bin'), t1, 'files.tsv', *args)

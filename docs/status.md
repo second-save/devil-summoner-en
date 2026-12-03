@@ -151,8 +151,10 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
 - DONE name punctuation in the 8x8 menu lists (ITEM / EQUIP / demon lists draw names with FONT8, same codes
   below 0xC0): space / '-' / '.' / "'" moved from 0xC1 / 0xC2 / 0xC3 / 0xB1 (円 / 10 / 11 / _ in FONT8: "D11Eagle",
   "SA#Chain") to 0xAE / 0xAD / 0xB0 / 0xB2 (・ blanked in FONT8.FON / ー / ． / ’). Verified "D.Eagle", "SA Chain".
-- OPEN EQUIP screen still Japanese: おすすめ / はずす and the stat column 力 知 魔 耐 速 運 / 剣攻撃 命中 銃攻撃 命中
-  防御 回避 魔法威力 防御 (NORMCOM, 8x8 list font area; next to fix).
+- DONE EQUIP screen (field menu): stat column built at runtime from an 18-glyph 1bpp table + label table (4 glyph
+  words, length, X offset per label), same data in NORMCOM and EVENT -> 5x7 capital cells: ST IN MA VI AG LU /
+  SWD ATK, SWD HIT, GUN ATK, GUN HIT, DEF, EVA, MAG ATK, MAG DEF; おすすめ / はずす -> Auto / Off
+  (tools/equip_labels_patch.py, preview: run it with a .png). Verified in game.
 - OPEN graphics: TV news caption under Kyoji's portrait (葛葉 キョウジ, in the café movie/graphic).
 - OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
 - 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):
