@@ -11,7 +11,8 @@ to COMBAT's 0x060470F8). Changes:
   - the name loop draws 5 words (0x0603FF80 mov #3 -> #4), so a name holds 10 Latin characters;
   - floor tiles 地 / 下 / 階 -> blank / B / F (pool words), giving "1F" and "B1F";
   - the same two changes in the copies in NORMCOM and COMBAT (WINDOWS, build_window);
-  - the table's names from translations/locations.json (must fit the 64-px window: checked).
+  - the table's names from translations/locations.json (must fit the 64-px window: checked);
+  - the "Someone's here. Talk?" prompt (MAZE's own copy of MAP2D's string, translations/map2d.json).
 The same table is copied into SAVE.BIN, LOAD.BIN and AUTOMAPC.BIN, whose renderers are not patched yet,
 so only MAZE's copy is translated."""
 import json, os, struct, sys
@@ -25,6 +26,7 @@ BASE, FONT_LOW = 0x06020000, 0x0021A000
 BLIT, BLIT_END = 0x0603EB38, 0x0603EB38 + (C.BLIT_END - C.BLIT)
 CELL, TILE = 0x0603E758, 0x740
 TABLE, NREC = 0x0604532C, 144
+TALK, TALK_WORDS = 0x060450E4, 14   # "＞誰かいる。話しかけますか？", drawn by count through CELL (same text as MAP2D)
 # the window code is copied in NORMCOM (menus open over 3D mode) and COMBAT (battle screen), which draw
 # through their own VWF column wrappers: (name-loop 'mov #3' address, floor pools 地下 / 地下階)
 WINDOWS = {'MAZE.BIN': (0x0603FF80, 0x060400C2, 0x06040194),
@@ -104,6 +106,11 @@ def build(maze):
     st = C.stub(CELL, FONT_LOW + TILE * 32); d[CELL - BASE:CELL - BASE + len(st)] = st
     window(d, 'MAZE.BIN')
     put_names(d, TABLE - BASE, tr)
+    jp = '＞誰かいる。話しかけますか？'
+    assert ''.join(DEC[x] for x in struct.unpack_from(f'>{TALK_WORDS}H', d, TALK - BASE)) == jp
+    en = encode_text(json.load(open(os.path.join(ROOT, 'translations/map2d.json'), encoding='utf-8'))[jp])
+    assert len(en) <= TALK_WORDS   # padding: tile 0 is blank
+    struct.pack_into(f'>{TALK_WORDS}H', d, TALK - BASE, *(en + [0] * (TALK_WORDS - len(en))))
     return bytes(d)
 
 if __name__ == '__main__':

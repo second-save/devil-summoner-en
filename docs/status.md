@@ -97,6 +97,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   264:c*0.3,266:c*0.3,268:c*0.3,270:c*0.3,272:c*0.3,274:c*0.3,276:c*0.3,278:c*0.3,280:c*0.3,282:c*0.3,284:c*0.3,
   286:c*0.3,288:c*0.3,290:c*0.3,292:c*0.3,294:c*0.3,296:c*0.3,298:c*0.3,300:c*0.3,302:c*0.3,304:c*0.3,306:c*0.3,
   308:c*0.3,310:c*0.3,312:c*0.3,314:c*0.3,316:c*0.3,320:right*1,323:right*2,328:up+right*1
+  Inside (3D: up = step, left/right = turn 90°, down = turn round): 336..343.5 up*0.4 every 1.5 s, 346 right,
+  348 up*0.3, 351 left, 353 up*0.3 (door), 357 right, 359/361.5 up*0.3, 364 up -> "Someone's here. Talk?",
+  365.5 up (YES), C -> "Librarian: Welcome to Hirasaki Central Library. How may I help you?" (one line, as in
+  the script). Fixed on the way: MAZE has its own copy of the Talk prompt (0x060450E4, drawn by count through
+  the location-window VWF cell) and it was still Japanese; maze_vwf_patch now writes map2d.json's English.
 - RAM/data for navigation: 0x002028B8 = current map record (district, x, y, ?, facing; updated on entering a
   location); MAP2D table 0x0603DCC4 (8 bytes per node: district, x, y, 08, facing, 00, 09, type), e.g. Rinkai
   entry node 11 (09,21), Museum 26 (1C,0D), Library 24 (08,08). City view: screen-up = south (+x left, -y up).
