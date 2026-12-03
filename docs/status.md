@@ -148,6 +148,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   missing compass); taps stop at every node, long holds run past them; d-pad is camera-relative.
 - DONE CONFIG labels: Latin descenders (row 15) spilled into the next label's texture as stray dashes; the 16-px
   glyph routine now reads FONT16 one row lower (cfg_vwf_patch FONT_LIT). Verified.
+- DONE name punctuation in the 8x8 menu lists (ITEM / EQUIP / demon lists draw names with FONT8, same codes
+  below 0xC0): space / '-' / '.' / "'" moved from 0xC1 / 0xC2 / 0xC3 / 0xB1 (円 / 10 / 11 / _ in FONT8: "D11Eagle",
+  "SA#Chain") to 0xAE / 0xAD / 0xB0 / 0xB2 (・ blanked in FONT8.FON / ー / ． / ’). Verified "D.Eagle", "SA Chain".
+- OPEN EQUIP screen still Japanese: おすすめ / はずす and the stat column 力 知 魔 耐 速 運 / 剣攻撃 命中 銃攻撃 命中
+  防御 回避 魔法威力 防御 (NORMCOM, 8x8 list font area; next to fix).
 - OPEN graphics: TV news caption under Kyoji's portrait (葛葉 キョウジ, in the café movie/graphic).
 - OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
 - 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):

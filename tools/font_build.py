@@ -2,7 +2,9 @@
 
 Tile map (FONT16, 32 bytes/tile):
   0x0B-0x24 / 0x25-0x3E  A-Z / a-z redrawn narrow (used by 8-bit names; Japanese text with Latin letters too)
-  0xC1 / 0xC2 / 0xC3 / 0xB1   name space / '-' / '.' / apostrophe (tiles unused by the original text)
+  0xAE / 0xAD / 0xB0 / 0xB2   name space / '-' / '.' / apostrophe: the menu lists (item, equip, demons) draw
+                names with the 8x8 FONT8, same codes below 0xC0: ・ (blanked in FONT8 by build_disc) / ー / ． / ’.
+                FONT16 tiles redrawn Latin. The old 0xC1-0xC3 / 0xB1 drew 円 / 10 / 11 / _ there ("D11Eagle")
   0x600-0x65F   ASCII 0x20-0x7F for packed text pairs (words 0x2020-0x7E7E)
   0x660-0x662   legacy 96-byte ASCII width table (offset 0xCC00)
   0x670 / 0x690 / 0x6B0   menu VWF code (NORMCOM wrapper, COMBAT wrapper, NORMCOM sprite strings)
@@ -12,7 +14,7 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
 sys.path.insert(0, HERE)
 ASCII_TILE, WTAB_OFS, TABLE_OFS = 0x600, 0xCC00, 0xD800
-NAME_PUNCT = {' ': 0xC1, '-': 0xC2, '.': 0xC3, "'": 0xB1}
+NAME_PUNCT = {' ': 0xAE, '-': 0xAD, '.': 0xB0, "'": 0xB2}
 def name_tile(ch):
     if 'A' <= ch <= 'Z': return 0x0B + ord(ch) - 65
     if 'a' <= ch <= 'z': return 0x25 + ord(ch) - 97

@@ -92,6 +92,9 @@ def main():
         data_ = maze_vwf_patch.build_mazedata(open(p_, 'rb').read())
         if data_:
             f_ = 'MAZEDATA/' + os.path.basename(p_); open(os.path.join(FILES, f_), 'wb').write(data_); patches[f_] = f_
+    f8 = bytearray(ex('FONT8.FON')); sp = font_build.NAME_PUNCT[' ']   # name space in the 8x8 menu lists:
+    f8[sp * 8:sp * 8 + 8] = bytes(8)                                    # its ・ (unused by English names) blank
+    open(os.path.join(FILES, 'FONT8.FON'), 'wb').write(f8); patches['FONT8.FON'] = 'FONT8.FON'
     import btl_mes_patch   # battle log: English for the kanji entries
     open(os.path.join(FILES, 'BTL_MES.MD8'), 'wb').write(btl_mes_patch.build(ex('BTL_MES.MD8'))); patches['BTL_MES.MD8'] = 'BTL_MES.MD8'
     import stat_labels_patch   # status / level-up stat icons and labels (raw sprites, 4 copies)

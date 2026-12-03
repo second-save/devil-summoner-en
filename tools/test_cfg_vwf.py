@@ -42,8 +42,10 @@ def to_png(textures, path, scale=3):
 if __name__ == '__main__':
     patched = cfg_vwf_patch.build(CFG)
     a, b = draw_labels(CFG, jp_labels()), draw_labels(patched, jp_labels())
-    assert a == b, 'Japanese labels differ'
-    print('CONFIG: all 18 Japanese labels pixel-identical to original')
+    row = TEXW * 2   # the patch draws glyphs one row higher (cfg_vwf_patch FONT_LIT); otherwise identical
+    for x, y in zip(a, b):
+        assert x[:row] == bytes(row) and y == x[row:] + bytes(row), 'Japanese labels differ'
+    print('CONFIG: all 18 Japanese labels pixel-identical to original, one row higher')
     to_png(b, os.path.join(ROOT, 'work/cfg_jp.png'))
 
 def english_preview(path):
