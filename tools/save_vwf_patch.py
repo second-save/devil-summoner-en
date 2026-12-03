@@ -32,7 +32,7 @@ FILES = {
         rows=[(0xB1FE, 3, 11), (0xB01E, 2, 20), (0xB01E + 2 * 40, 2, 20), (0xB01E + 4 * 40, 2, 20), (0xB01E + 6 * 40, 4, 20)],
         words={0x52A62: [0, B], 0x52A66: [F]}),
     'AUTOMAPC.BIN': dict(tex=0x06026CD0, glyph=0x06026B6C, tile=0x687, table=0x3A418, names='locations.json',
-        text=[], rows=[], words={}, count5=0x06029B24),
+        text=[(0xA69C, 6)], rows=[], words={}, count5=0x06029B24),   # 0xA69C: marker menu, 6 words by count
 }
 
 def jp_at(d, off, n):

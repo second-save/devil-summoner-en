@@ -53,3 +53,7 @@ if __name__ == '__main__':
     jpw = 4 * 16   # the Japanese record: 4 full-width glyphs
     print(f'AUTOMAPC: widest English title {w} px (Japanese {jpw} px)')
     assert w <= jpw + 1, w   # +1: the shadow column
+    # marker menu label (6 words by count from 0x0602A69C)
+    am = S.build('AUTOMAPC.BIN', open(os.path.join(ROOT, 'extracted/AUTOMAPC.BIN'), 'rb').read())
+    ws = list(struct.unpack_from('>6H', am, 0xA69C)); w = ink_width(run_tex(am, [ws], S.FILES['AUTOMAPC.BIN']['tex']), 0)
+    print(f'AUTOMAPC: marker label {w} px (Japanese 96 px)'); assert w <= 6 * 16 + 1, w
