@@ -155,6 +155,9 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   words, length, X offset per label), same data in NORMCOM and EVENT -> 5x7 capital cells: ST IN MA VI AG LU /
   SWD ATK, SWD HIT, GUN ATK, GUN HIT, DEF, EVA, MAG ATK, MAG DEF; おすすめ / はずす -> Auto / Off
   (tools/equip_labels_patch.py, preview: run it with a .png). Verified in game.
+- Verified headless (story, after Victor): Asahi (Casa Inui lobby resident, hero's home: father at the door,
+  YES / NO, name choices), agency in the Ginza arcade (Yarai 3D, cell (11,6) facing 0xC0): Marie's library job.
+  All English. State: build/qa/marie-library-job.state.
 - OPEN graphics: TV news caption under Kyoji's portrait (葛葉 キョウジ, in the café movie/graphic).
 - OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
 - 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):
