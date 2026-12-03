@@ -122,6 +122,17 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   1 right*1, 5 right*1, 9 down*1 = full map (14) | 1 down, 2.5 C = Kasagi (18) | 1 right*1 = front gate, then up,
   C x4, leave (down, up*.3 x3) | city: 1 down*1, 6/11 up*1 (16) | 1 down*1 = back gate, 7 up*.3, C every 4 s.
   State after the scene: build/qa/kitayama-done.state (next: Yato Building in Yarai).
+- Verified headless (Yato Bldg., story, from kitayama-done.state through Kasagi/Yarai streets): ZATU1F cell
+  (3,3) scene (Masked man), first battle, results, level-up. City streets connect across wards without the full
+  map; scratch tools probe.py/bfs.py walk the road graph by the hero's map coords (0x0603EF14/16 words).
+- DONE battle results window: COMBAT 0x0604EB14 built "ませき"/"ほうぎょく" from immediates -> "Stone"/"Jewel"
+  (combat_vwf_patch.reward_labels; label 1 loop 3 -> 5 chars, label 2 moved to buffer+13). Verified in game.
+- DONE COMBAT's own kana item-name table (268 x 20 bytes at 0x06072AC0, older item order): translated by kana
+  from database.csv item names in insert_names.py (16 names only in this list: COMBAT_ONLY).
+- DONE status / level-up stat graphics (raw RGB sprites, same block in NORMCOM/EVENT/LEVEL_UP/DA_3D): icons
+  ST IN MA VI AG LU, labels SWD ATK / SWD HIT / GUN ATK / GUN HIT / DEFENSE / EVASION / MAG ATK / MAG DEF /
+  ATTACK / HIT RATE in the 8x8 HUD font (tools/stat_labels_patch.py; preview: run it with an output .png).
+  Level-up screen verified in game. Battle HUD "OFFENSE / ATTACK / Damage_156" is the original's English.
 - OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
 - 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):
   +0x420 = 32x32 cells of 4 bytes (byte 0 walls/flags, byte 3 event id), so unvisited events can be read off

@@ -10,6 +10,8 @@
   - MAP2D.BIN : city map labels VWF + English names (tools/map2d_vwf_patch.py)
   - SAVE/LOAD/AUTOMAPC.BIN: label VWF, English messages and place names (tools/save_vwf_patch.py)
   - NAME/LOAD/SAVE/NORMCOM/EVENT/CFG_SET: Latin name glyphs + slot widths (tools/name_glyph_patch.py)
+  - NORMCOM/EVENT/LEVEL_UP/DA_3D: stat icons + labels redrawn in English (tools/stat_labels_patch.py)
+  - COMBAT.BIN: its kana copy of the item names (tools/insert_names.py)
   - FONT16.FON: proportional Latin glyphs at tiles 0x600+ and width table (table/latin_font.*)
   - *.EVE     : rebuilt from csv/script.csv (english column, auto-wrapped, ASCII packed 2 chars/word)
 usage: build_disc.py [--no-cfg] [--test-placeholders]
@@ -83,6 +85,11 @@ def main():
     import name_glyph_patch   # Latin name glyphs + widths: copy hooks and FONT16-reload wrappers
     for f_ in name_glyph_patch.FILES:
         p_ = os.path.join(FILES, f_); data_ = name_glyph_patch.patch(f_, open(p_, 'rb').read()); open(p_, 'wb').write(data_)
+    import stat_labels_patch   # status / level-up stat icons and labels (raw sprites, 4 copies)
+    stat_labels_patch.check({f_: ex(f_) for f_ in stat_labels_patch.OFFSETS})
+    for f_ in stat_labels_patch.OFFSETS:
+        p_ = os.path.join(FILES, f_); src_ = open(p_, 'rb').read() if os.path.exists(p_) else ex(f_)
+        open(p_, 'wb').write(stat_labels_patch.build(f_, src_)); patches[f_] = f_
     args = [f'{k}={os.path.join(FILES, v)}' for k, v in patches.items()]
     t1 = os.path.join(OUT, f'{NAME} (Track 1).bin')
     run('tools/patch_disc.py', os.path.join(SRC_DIR, f'{SRC} (Track 1).bin'), t1, 'files.tsv', *args)

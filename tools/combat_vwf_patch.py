@@ -397,7 +397,34 @@ def build(combat_bin):
         c = mk().assemble()
         assert org + len(c) <= end, (hex(org), len(c), end - org)
         d[org - BASE:end - BASE] = c + bytes(end - org - len(c))
+    reward_labels(d)
     return bytes(d)
+
+# ---- battle results window labels -------------------------------------------------------------------
+# 0x0604EB14 builds "EXP" "ITEM" "ませき" "ほうぎょく" byte by byte in a stack buffer (8x8 HUD font codes) and
+# draws [0..2], [4..7], [8..10], [12..16]. Bytes 8..19 are free for the last two, so "Stone" at 8 (loop
+# bound 3 -> 5 chars) and "Jewel" at 13; the fill code is rewritten as mov #c,r0 / mov.b r0,@(k,r15).
+REWARD_FILL, REWARD_FILL_END = 0x0604EB28, 0x0604EB9A
+REWARD_LOOP1, REWARD_PTR2 = 0x0604EE04, 0x0604EE4C
+REWARD_TEXT = {0: 'EXP', 4: 'ITEM', 8: 'Stone', 13: 'Jewel'}
+
+def reward_labels(d):
+    from font_build import name_tile
+    o = REWARD_FILL - BASE
+    assert d[o:o + 4] == b'\xe3\x0f\x2f\x30' and d[REWARD_LOOP1 - BASE:REWARD_LOOP1 - BASE + 8] == bytes.fromhex('6193 7101 691C 3986')
+    assert d[REWARD_PTR2 - BASE:REWARD_PTR2 - BASE + 2] == b'\x71\x0c'
+    a = Asm(REWARD_FILL); hi = False
+    for k0, s in REWARD_TEXT.items():
+        for i, ch in enumerate(s):
+            k = k0 + i
+            if k >= 16 and not hi: a.ops('mov r15,r2\nadd #16,r2'); hi = True
+            a.ops(f'mov #{name_tile(ch)},r0\nmov.b r0,@({k - 16},r2)' if k >= 16 else f'mov #{name_tile(ch)},r0\nmov.b r0,@({k},r15)')
+    c = a.assemble(); n = REWARD_FILL_END - REWARD_FILL; assert len(c) <= n, len(c)
+    d[o:o + n] = c + bytes.fromhex('0009') * ((n - len(c)) // 2)
+    loop = Asm(REWARD_LOOP1); loop.ops(f'add #1,r9\nmov r9,r0\ncmp/eq #{len(REWARD_TEXT[8])},r0\nnop')
+    d[REWARD_LOOP1 - BASE:REWARD_LOOP1 - BASE + 8] = loop.assemble()
+    d[REWARD_PTR2 - BASE + 1] = 13
+    assert len(REWARD_TEXT[13]) == 5   # second loop bound (r9 <= 4) unchanged
 
 # ---- NORMCOM.BIN (field menus): same description window + blitter copies ----------------------------
 N_BLIT, N_BLIT_END = 0x06027F30, 0x06028044

@@ -27,7 +27,33 @@ def main():
         try: b = encode_name(en)
         except (ValueError, KeyError) as e: print(f'{r["id"]}: {e}'); ok = False; continue
         off = int(r['offset']); get(KINDS[k])[off:off + 8] = b; n += 1
+    n += combat_items(src, get)
     for f, d in data.items(): open(os.path.join(outdir, f), 'wb').write(d)
     print(f'names inserted: {n}')
     sys.exit(0 if ok else 1)
+# COMBAT.BIN keeps its own kana copy of the item names (battle results screen): 268 slots of 20 bytes at
+# 0x06072AC0, same byte codes as ITEMNAME but an older item order, so translated by kana, not by index.
+COMBAT_ITEMS, COMBAT_N, COMBAT_SLOT = 0x52AC0, 268, 20
+COMBAT_ONLY = {   # names that are spelled differently in ITEMNAME or only exist in this old list
+    'くびかりマンダラ': 'Mandau', 'アストラ902': 'M902', 'GXバスター': 'GXBuster', 'びゃくえんよろい': 'Byakuen',
+    'バッドウィングス': 'BatWings', 'エンゼルウィング': 'AngelWng', 'ズンドコドラム': 'Zundoko', 'パッパラッパ': 'Papparap',
+    'じゅんびちゅう': 'Reserve', 'まなみみこにかん': 'Manami', 'しらはどりかつら': 'Wig', 'しょうききょう': 'Shokikyo',
+    'しかいふ': 'Shikaifu', 'ミテイデヤンス': 'TBD', 'ミテイナノダー': 'TBD', '005ポポ': '005Popo'}
+
+def combat_items(src, get):
+    f12 = {}
+    for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../table/font12.tbl'), encoding='utf-8'):
+        k, _, v = l.rstrip('\n').partition('=')
+        if v: f12[int(k, 16)] = v
+    tr = dict(COMBAT_ONLY)
+    for r in csv.DictReader(open(src, encoding='utf-8-sig')):
+        if r['kind'] == 'item-name' and r['english']: tr.setdefault(r['japanese'], r['english'])
+    d = get('COMBAT.BIN'); n = 0
+    for i in range(COMBAT_N):
+        o = COMBAT_ITEMS + i * COMBAT_SLOT
+        jp = ''.join(f12[b] for b in d[o:o + COMBAT_SLOT] if b)
+        if jp not in tr: raise SystemExit(f'COMBAT item {i}: no translation for {jp}')
+        d[o:o + COMBAT_SLOT] = encode_name(tr[jp], COMBAT_SLOT); n += 1
+    return n
+
 if __name__ == '__main__': main()
