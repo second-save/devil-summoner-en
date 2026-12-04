@@ -245,7 +245,7 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   event (0,1): ">"Closed" Hirasaki City Museum", "The security system is on. The entrance won't open." (sets
   flag 0x53). Back at the agency Rei: "The museum was closed, but a sinister aura was pouring out from inside.",
   then DDS-NET Redman's mail: he can disable the museum's security over the NET. All English.
-  The office menu prompt types only while keys are pressed: scratch helper agnet.py waits for the menu highlight.
+  QA note: the office menu prompt finishes typing only on a key press; wait for the yellow highlight, not a time.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
