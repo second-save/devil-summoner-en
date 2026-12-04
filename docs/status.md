@@ -241,6 +241,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   reached through the warps. Then Marie's pay at the House of Fortunes ("Who'd have thought it was Susano-o's
   curse?", 50,000 yen). Also a neighbor at (0,29,31). All English. State: build/qa/hikawa-done.state.
   To compare with the original disc: the enemy-skill banner "PALYZE-EYE" (like "PHOTO'N-SHOT" above).
+- Verified headless (story): Museum lead-in. Museum = Rinkai node (1,13,26) up (normal map HHAK1F); the door
+  event (0,1): ">"Closed" Hirasaki City Museum", "The security system is on. The entrance won't open." (sets
+  flag 0x53). Back at the agency Rei: "The museum was closed, but a sinister aura was pouring out from inside.",
+  then DDS-NET Redman's mail: he can disable the museum's security over the NET. All English.
+  The office menu prompt types only while keys are pressed: scratch helper agnet.py waits for the menu highlight.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
