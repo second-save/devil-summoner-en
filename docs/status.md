@@ -191,6 +191,10 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   Isono, Rei), cell (Momochi, Isono: Kitayama University), Kyoji's voice, release, police lobby gossip, Marie
   bails him out and gives the Casa Inui job (YES/NO), Rei (Kitayama U in an uproar), free roam in Chuo.
   All English. State: build/qa/casa-inui-job.state.
+- Verified headless (story): Casa Inui (Asahi, IMAN1F-4F): resident labels, elevator floor menu (to leave the
+  elevator, confirm the current floor again), stairs, the Inui room (4F (7,4), entered from (7,5) facing N; reach it
+  via 1F back stairs (0,3) -> 3F back section -> second elevator (6,3) -> 4F (5,4)), "Vengeful voice", Inui and
+  the Inui Platoon battle, Inui's lament, level-ups. All English. State: build/qa/casa-inui-done.state.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
