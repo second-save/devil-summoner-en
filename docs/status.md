@@ -205,6 +205,12 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   Azuma's office (4F (15,6)): Sid ("You are... Kyoji Kuzunoha"), battle, his spell ("Soul of 'Kyoji Kuzunoha'!"),
   withdrawal, Shikioji battle, Rei ("You're not the real Kyoji, are you?"), level-ups. All English.
   State: build/qa/sid-shikioji-done.state.
+- Verified headless (story): after Sid: agency DDS-NET mail from Redman (Azuma often climbed Mt. Kasagi), Professor
+  Azuma's mountain hut (not inside the Mt. Kasagi maze: leave IYA by its west exit (1,1) to Kasagi summit node
+  (2,27,5), then left), his whole account (Hata clan kingdom, the princess, the seal, Kumiko Hatano in
+  Hibarigaoka). All English. State: build/qa/azuma-hut-done.state.
+  Note for headless travel: a ward's city-map exit opens when you step ONTO the edge node (e.g. Rinkai (1,32,9)
+  -> (1,33,9)); pressing toward the edge while standing on it does nothing.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
