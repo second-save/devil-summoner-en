@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Bar drink menu names (Yarai Ginza bar): 16 records of 16 bytes (u32, 8-byte 8-bit-tile name, u16 price, ...),
+"""Bar menu names (Yarai Ginza bar): 16 records of 16 bytes (u32, 8-byte 8-bit-tile name, u16 price, ...),
 one copy in EVENT.BIN and one in MSGR.COF. Same tile codes as ITEMNAME, so encoded with font_build.encode_name.
-Descriptions are in SHOPSMP.EVE messages 790-805 (translated through script.csv)."""
+Descriptions are in SHOPSMP.EVE messages 790-805 (translated through script.csv).
+TALK list: 6 records of 12 bytes (u32, 8-byte name; 0x00 is the space) right after, at TALK_OFF from the drinks."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from font_build import encode_name
@@ -12,6 +13,10 @@ NAMES = [('かちわりロック', 'Rocks'), ('スパークミクサー', 'Spark
          ('ガムシロップ', 'GumSyrup'), ('バイオリキュール', 'Bio-Liq'), ('メタモルトニック', 'MetaMolt'),
          ('オーガスクイーズ', 'OgreSqz'), ('せいしゅねこまた', 'Nekomata'), ('マッハシトロン', 'MachCitr'),
          ('デモンズミネラル', 'DemonMin')]
+
+TALK_OFF = 0x198   # EVENT.BIN 0x4759C / MSGR.COF 0x1604C
+TALK = [('マスター', 'Master'), ('わかい おとこ', 'YoungMan'), ('ホワイトレディ', 'WhiteLdy'), ('おくの フタり', 'Couple'),
+        ('わかい おんな', 'Woman'), ('すみの オンナ', 'Lady')]
 
 def _kana():
     t = {}
@@ -26,6 +31,11 @@ def build(name, data):
         o = base + i * 16
         got = ''.join(t[b] for b in d[o:o + 8] if b)
         assert got == jp, f'{name} drink {i}: {got} != {jp}'
+        d[o:o + 8] = encode_name(en)
+    for i, (jp, en) in enumerate(TALK):
+        o = base + TALK_OFF + i * 12 + 4
+        got = ''.join(t[b] if b else ' ' for b in d[o:o + 8]).rstrip()
+        assert got == jp, f'{name} talk {i}: {got} != {jp}'
         d[o:o + 8] = encode_name(en)
     return bytes(d)
 
