@@ -173,6 +173,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   (Marie's pay, "No jobs right now."), Goofy's clothes shop (12,10) (talk, BUY list, amount prompt), agency:
   Rei's visit (Professor Azuma in Asahi Ward, "god descent" on Mt. Kasagi). All English. Route Rinkai -> agency:
   (1,33,9) up = city map (Yarai) -> (3,17,28) up = Ginza arcade -> (11,6) facing east.
+- Verified headless (story): Asahi after Rei's visit: most entrances lead into the "Otherworld" (KYOZ, map 15);
+  at its edge Rei: "This place is... an Otherworld!... We'd better go to Mt. Kasagi first." Mt. Kasagi (Kasagi
+  (29,14) up, cell (0,1)): god descent (choice Amaterasu / Gabriel / Ishtar, YES/NO, Amaterasu scene), Rei
+  joins the party. Also Asahi: hero's home door (father), the Hikawa Shrine path, Kasagi: Kitayama U gates,
+  "There's an empty lot". All English. State: build/qa/rei-god-descent.state.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
