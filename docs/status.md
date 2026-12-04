@@ -187,6 +187,10 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   headless battles (scratch mazenav.fight): HP / Rei's MP to 999 (0x00205004, 0x00205058, 0x00205060) and the
   hero's derived attack words 0x0020501C (x8) to 500; poking the base stats 0x00205030 to 99 blocks the
   level-up screen (no point can be placed).
+- Verified headless (story): after Azuma's house: Inspector Momochi arrests Kyoji (Asahi street, Detective
+  Isono, Rei), cell (Momochi, Isono: Kitayama University), Kyoji's voice, release, police lobby gossip, Marie
+  bails him out and gives the Casa Inui job (YES/NO), Rei (Kitayama U in an uproar), free roam in Chuo.
+  All English. State: build/qa/casa-inui-job.state.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
