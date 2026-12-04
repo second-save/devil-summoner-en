@@ -164,6 +164,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   "<name> obtained." / " is full." / " found." (suffix appended to the item name in the 14-word buffer
   0x060451C0), "You can't move.", "Auto Recover ON", "It had no effect." -> translations/maze.json via
   maze_vwf_patch (MSGS). Verified in game through the same box (0x060450DC descriptor, 0x06040BC4).
+- Verified headless (story): Otherworld Library (ITOS1F-4F, B1F) after the DDS-NET mail: floors / stairs, the
+  locked-in patron on 2F, item pickups ("LukInc. found.", "Chinshin found."), elevator floor menu (4F..B1F),
+  random battles (Medicine drop), boss Fuguruma (intro "Voice: Hohohoh... Welcome to my abode, now an
+  Otherworld.", defeat line), back to the Rinkai map. All English. The hero alone at this level loses to the
+  boss headless; QA kept HP topped up (hero HP word 0x00205006). State: build/qa/otherworld-library-done.state.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
