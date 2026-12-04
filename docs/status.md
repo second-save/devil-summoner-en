@@ -159,6 +159,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   YES / NO, name choices), agency in the Ginza arcade (Yarai 3D, cell (11,6) facing 0xC0): Marie's library job.
   All English. State: build/qa/marie-library-job.state.
 - Verified headless: Library (normal map HTOS1F) after Marie's job: librarian and 4 patrons, all English.
+- DONE MAZE.BIN's own 3D-mode messages (were Japanese, found on an Otherworld ambush): encounter banners
+  ("The demons ambushed you!", "Demons got behind you!", "A chance to strike first!"), search results, item
+  "<name> obtained." / " is full." / " found." (suffix appended to the item name in the 14-word buffer
+  0x060451C0), "You can't move.", "Auto Recover ON", "It had no effect." -> translations/maze.json via
+  maze_vwf_patch (MSGS). Verified in game through the same box (0x060450DC descriptor, 0x06040BC4).
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter

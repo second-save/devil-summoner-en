@@ -13,6 +13,8 @@ to COMBAT's 0x060470F8). Changes:
   - the same two changes in the copies in NORMCOM and COMBAT (WINDOWS, build_window);
   - the table's names from translations/locations.json (must fit the 64-px window: checked);
   - the "Someone's here. Talk?" prompt (MAZE's own copy of MAP2D's string, translations/map2d.json).
+  - MAZE's own messages (search results, item found / full, encounter banners, Auto Recover, no effect:
+    translations/maze.json).
 The same table is copied into SAVE.BIN, LOAD.BIN and AUTOMAPC.BIN, whose renderers are not patched yet,
 so only MAZE's copy is translated."""
 import json, os, struct, sys
@@ -27,6 +29,11 @@ BLIT, BLIT_END = 0x0603EB38, 0x0603EB38 + (C.BLIT_END - C.BLIT)
 CELL, TILE = 0x0603E758, 0x740
 TABLE, NREC = 0x0604532C, 144
 TALK, TALK_WORDS = 0x060450E4, 14   # "＞誰かいる。話しかけますか？", drawn by count through CELL (same text as MAP2D)
+# MAZE's own messages, drawn by count (14 words) through CELL; 6-word slots are suffixes appended to an
+# item name (<= 8 words) in the 14-word buffer 0x060451C0 (0x06034270). (address, words)
+MSGS = [(0x06045124, 14), (0x06045150, 14), (0x0604516C, 14), (0x06045188, 14), (0x060451A4, 14),
+        (0x060451D0, 6), (0x060451DC, 6), (0x060451E8, 6), (0x060451F4, 6),
+        (0x06045234, 14), (0x06045250, 14), (0x0604526C, 14), (0x060452B4, 14), (0x060452D0, 14)]
 # the window code is copied in NORMCOM (menus open over 3D mode) and COMBAT (battle screen), which draw
 # through their own VWF column wrappers: (name-loop 'mov #3' address, floor pools 地下 / 地下階)
 WINDOWS = {'MAZE.BIN': (0x0603FF80, 0x060400C2, 0x06040194),
@@ -111,6 +118,12 @@ def build(maze):
     en = encode_text(json.load(open(os.path.join(ROOT, 'translations/map2d.json'), encoding='utf-8'))[jp])
     assert len(en) <= TALK_WORDS   # padding: tile 0 is blank
     struct.pack_into(f'>{TALK_WORDS}H', d, TALK - BASE, *(en + [0] * (TALK_WORDS - len(en))))
+    tr = json.load(open(os.path.join(ROOT, 'translations/maze.json'), encoding='utf-8'))
+    for addr, words in MSGS:
+        o = addr - BASE; w = struct.unpack_from(f'>{words}H', d, o)
+        jp = ''.join(DEC[x] for x in w if x)
+        en = encode_text(tr[jp]); assert len(en) <= words, (jp, len(en))
+        struct.pack_into(f'>{words}H', d, o, *(en + [0] * (words - len(en))))
     return bytes(d)
 
 def build_mazedata(data, tr=None):
