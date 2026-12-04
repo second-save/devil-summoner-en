@@ -14,6 +14,7 @@
   - NORMCOM/EVENT/LEVEL_UP/DA_3D: stat icons + labels redrawn in English (tools/stat_labels_patch.py)
   - NORMCOM/EVENT: EQUIP screen stat labels and Auto / Off (tools/equip_labels_patch.py)
   - BTL_MES.MD8: battle log kanji entries in English (tools/btl_mes_patch.py)
+  - LEVEL_UP.BIN: "Spell learned" banner, 5 proportional tiles in FONT16 0x663-0x667 (tools/levelup_spell_patch.py)
   - COMBAT.BIN: its kana copy of the item names (tools/insert_names.py)
   - FONT16.FON: proportional Latin glyphs at tiles 0x600+ and width table (table/latin_font.*)
   - *.EVE     : rebuilt from csv/script.csv (english column, auto-wrapped, ASCII packed 2 chars/word)
@@ -43,6 +44,7 @@ def main():
     import map2d_vwf_patch  # city map
     blobs = list(blobs) + name_vwf_patch.font_blobs() + maze_vwf_patch.font_blobs() + save_vwf_patch.font_blobs() + map2d_vwf_patch.font_blobs()
     import name_glyph_patch; blobs += name_glyph_patch.font_blobs()
+    import levelup_spell_patch; blobs += levelup_spell_patch.font_blobs()   # level-up "Spell learned" tiles
     font = bytearray(font)
     for off, code in blobs:
         assert font[off:off + len(code)] == ex('FONT16.FON')[off:off + len(code)], 'font tile area already used'
@@ -103,6 +105,8 @@ def main():
     for f_ in stat_labels_patch.OFFSETS:
         p_ = os.path.join(FILES, f_); src_ = open(p_, 'rb').read() if os.path.exists(p_) else ex(f_)
         open(p_, 'wb').write(stat_labels_patch.build(f_, src_)); patches[f_] = f_
+    p_ = os.path.join(FILES, 'LEVEL_UP.BIN')   # level-up "Spell learned" banner (after stat_labels wrote it)
+    data_ = levelup_spell_patch.build(open(p_, 'rb').read()); open(p_, 'wb').write(data_); patches['LEVEL_UP.BIN'] = 'LEVEL_UP.BIN'
     import equip_labels_patch   # EQUIP screen stat labels + Auto / Off
     for f_ in equip_labels_patch.COPIES:
         p_ = os.path.join(FILES, f_); src_ = open(p_, 'rb').read() if os.path.exists(p_) else ex(f_)

@@ -178,6 +178,15 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   (29,14) up, cell (0,1)): god descent (choice Amaterasu / Gabriel / Ishtar, YES/NO, Amaterasu scene), Rei
   joins the party. Also Asahi: hero's home door (father), the Hikawa Shrine path, Kasagi: Kitayama U gates,
   "There's an empty lot". All English. State: build/qa/rei-god-descent.state.
+- DONE level-up "魔法を習得" banner (LEVEL_UP.BIN 0x06028F2C, seen when Rei learned Dormina): the code copies
+  exactly 5 tiles + 8000 and draws fixed 16-px cells, so "Spell learned" is set proportionally into 5 tiles
+  stored in free FONT16 slots 0x663-0x667 (tools/levelup_spell_patch.py). Verified in game.
+- Verified headless (story): Professor's Otherworld (KYOZ): items (Renchi, Mumei, Jewel), Professor Azuma's
+  house (0,8): Takashi's scene, battle (Yakou / Tenaga / Ashinaga), "He's going to blow himself up!", the
+  explosion; level-up screens (hero, Rei: "LEVEL UP! N pts. LEFT", "OK? YES NO"). All English. QA cheats for
+  headless battles (scratch mazenav.fight): HP / Rei's MP to 999 (0x00205004, 0x00205058, 0x00205060) and the
+  hero's derived attack words 0x0020501C (x8) to 500; poking the base stats 0x00205030 to 99 blocks the
+  level-up screen (no point can be placed).
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
