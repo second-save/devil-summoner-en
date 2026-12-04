@@ -454,7 +454,7 @@ database-00451,ITEMNAME.DAT,item-name,63,6052,8,,ビガラのほうりん,Vigara
 database-00452,ITEMNAME.DAT,item-desc,63,6060,41,,攻撃力32 命中24 前列／後列 ♀[NL]BINDの効果／後列から攻撃可能,Atk 32 Hit 24 front/back ♀[NL]Inflicts BIND / Usable from back row,
 database-00453,ITEMNAME.DAT,item-name,64,6148,8,,むめいのかたな,Mumei,"8-bit tile codes (<0x100), fixed 8 bytes"
 database-00454,ITEMNAME.DAT,item-desc,64,6156,41,,攻撃力10 命中5 0〜1回 ♂♀,Atk 10 Hit 5 0-1 hits ♂♀,
-database-00455,ITEMNAME.DAT,item-name,65,6244,8,,しちせいけん,Shichisi,"8-bit tile codes (<0x100), fixed 8 bytes"
+database-00455,ITEMNAME.DAT,item-name,65,6244,8,,しちせいけん,7-Star,"8-bit tile codes (<0x100), fixed 8 bytes"
 database-00456,ITEMNAME.DAT,item-desc,65,6252,41,,攻撃力24 命中12 ♂♀,Atk 24 Hit 12 ♂♀,
 database-00457,ITEMNAME.DAT,item-name,66,6340,8,,くりからのこだち,Kurikara,"8-bit tile codes (<0x100), fixed 8 bytes"
 database-00458,ITEMNAME.DAT,item-desc,66,6348,41,,攻撃力20 命中45 2〜3回 ♂♀,Atk 20 Hit 45 2-3 hits ♂♀,
