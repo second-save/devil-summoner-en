@@ -159,14 +159,15 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   YES / NO, name choices), agency in the Ginza arcade (Yarai 3D, cell (11,6) facing 0xC0): Marie's library job.
   All English. State: build/qa/marie-library-job.state.
 - Verified headless: Library (normal map HTOS1F) after Marie's job: librarian and 4 patrons, all English.
-- BLOCKER (story QA): after accepting Marie's library job, entering the Library still loads the normal map
+- NOT A TRANSLATION BUG (checked on the original disc: Marie's scene replayed in Japanese, trip to the Library,
+  same normal map, index 0): after accepting Marie's library job, entering the Library still loads the normal map
   HTOS1F (map index 0), never the Otherworld set ITOS1F-4F / ITOSB1 (indices 9-13). Checked: both entrances
   ((10,10), (9,9)), every cell / talk prompt of HTOS1F (its cell table has only exit, desk, 4 patrons), time
   passing. The index is written to the maze entry record 0x00201000 (byte 1 = map index, 3/4 = start x/y) about
   2 s after the step, by the entry event, ~2 s before MAZE.BIN loads it (MAZE 0x06030C78 -> 0x06036688, table
   0x0604532C, 0x20 per map). Entering with the original disc from the same state also gives HTOS1F, but that state
   already went through Marie's scene with our EVFILE_0, so a broken flag write in the rebuilt script is not ruled
-  out. Forced entry (poke 00 0A 00 01 03 at 0x00201000 when byte 0 turns 0) works: ITOS1F, stairs at (5,3) ->
+  out -> ruled out by the original-disc replay; some other game condition is unmet. Forced entry (poke 00 0A 00 01 03 at 0x00201000 when byte 0 turns 0) works: ITOS1F, stairs at (5,3) ->
   2F. State: scratch states/itos.state.
 - OPEN graphics: TV news caption under Kyoji's portrait (葛葉 キョウジ, in the café movie/graphic).
 - OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
