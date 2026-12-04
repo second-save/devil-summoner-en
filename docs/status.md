@@ -215,6 +215,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   Otherworld (GIRL: warp cells; the boss scene is e02 at (0,4), reached via (7,3) -> (2,2), (0,2) -> (3,7)),
   Striges / Strigoii scene and battle, Kumiko's parents, Takashi brings her back, Rei goes after him, Momochi and
   Isono. All English. State: build/qa/hatano-house-done.state.
+- Verified headless (story): back at the agency Rei's debrief (seals, the empty lot); Marie at the House of Fortunes
+  pays the Casa Inui job (50,000 yen) and gives the Kasagi Manor job. This is the story trigger after Hatano: the
+  empty lot only says "There's an empty lot." before it (moon phase does not matter; phase byte is 0x00204288,
+  0-15, full = 8). Also seen: Kitayama U Main Hall 2F (assistant professor, "Professor Azuma's lab"), café TV
+  (Ambassador Thorman). All English. State: build/qa/kasagi-manor-job.state.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
