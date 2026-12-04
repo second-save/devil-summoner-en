@@ -246,6 +246,16 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   flag 0x53). Back at the agency Rei: "The museum was closed, but a sinister aura was pouring out from inside.",
   then DDS-NET Redman's mail: he can disable the museum's security over the NET. All English.
   QA note: the office menu prompt finishes typing only on a key press; wait for the yellow highlight, not a time.
+- Verified headless (story): Museum Otherworld (HAKU1F-4F, maps 57-60; warp/stair bytes are 0-based map indexes).
+  1F: Rei at the shrine exhibit (4,2) ("Shrines like this are built to seal something..."), display cases
+  (">A piece from the museum's collection, a Beautiful Painting, is on display."), chest at (7,5); stairs up (3,0).
+  2F: Rei turned to bronze, Dantalian ("One more piece for the great Dantalian's collection."); the chest at (3,1)
+  holds input until C; stairs up (4,6). 3F: (1,1)/(1,3)/(4,0)/(2,6) drop to 2F; stairs up (0,5) entered from (0,6).
+  4F: statue Rei (3,5) ("Defeat Dantalian... and I'll be saved..."), Dantalian (3,0) speech, boss battle, last
+  words, level-up; then (3,5) again: "Restore Rei from her bronze form?", "Used Petranon.", Rei's thanks ("from now
+  on, we're partners."). All English. State: build/qa/museum-done.state.
+  Fixed: item しちせいけん "Shichisi" (truncated romanization) -> "7-Star" (not yet seen in game: QA states keep the
+  boot-time ITEMNAME in RAM).
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
