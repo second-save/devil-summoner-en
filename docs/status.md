@@ -220,6 +220,14 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   empty lot only says "There's an empty lot." before it (moon phase does not matter; phase byte is 0x00204288,
   0-15, full = 8). Also seen: Kitayama U Main Hall 2F (assistant professor, "Professor Azuma's lab"), café TV
   (Ambassador Thorman). All English. State: build/qa/kasagi-manor-job.state.
+- Verified headless (story): Kasagi Manor ("Kasagi Apt", IMA21F-IMA24F, a stair/warp puzzle): 1F east stairs
+  (7,2) -> 3F east; 4F door (3,5) -> (3,3); the boss room is 4F (2,0), reached from 2F (2,4) -> 4F (2,3).
+  Tenketsu chest, Kashiyama's intro ("My photographs are ART!!"), boss battle, his last words, level-ups. All English.
+  State: build/qa/kasagi-manor-done.state.
+  Not a bug: the level-up "Spell learned" banner shows "*****" in QA states booted before the banner patch (the
+  FONT16 copy in RAM is from boot); build/files/FONT16.FON has the new tiles at 0x663.
+  To compare with the original disc: the enemy-skill banner "PHOTO'N-SHOT" (uppercase banner text is not in our
+  translations, so presumably original graphics like FIRE-BREATH / CRADLE-SONG).
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
