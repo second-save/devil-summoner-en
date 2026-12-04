@@ -233,6 +233,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   0x00203010 + f/8, bit f%8). Rei's debrief sets it; collecting the late Casa Inui pay at Marie's shop clears
   0x3f-0x41 (the Japanese disc does the same). The intended order is debrief, then re-enter the agency. QA: set bit 1
   of 0x00203018, enter the agency: Marie's Hikawa job scene is all English; the shrine is then the Otherworld IGIN.
+- Verified headless (story): Hikawa Shrine. Asahi nodes (0,29,18) / (0,30,27) lead into the Otherworld IGIN
+  (map 50, a warp maze). Susano-o's scene is event 2 at (12,5), stepped into from (12,4) facing south; (12,4) is
+  reached through the warps. Then Marie's pay at the House of Fortunes ("Who'd have thought it was Susano-o's
+  curse?", 50,000 yen). Also a neighbor at (0,29,31). All English. State: build/qa/hikawa-done.state.
+  To compare with the original disc: the enemy-skill banner "PALYZE-EYE" (like "PHOTO'N-SHOT" above).
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
