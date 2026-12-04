@@ -195,6 +195,12 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   elevator, confirm the current floor again), stairs, the Inui room (4F (7,4), entered from (7,5) facing N; reach it
   via 1F back stairs (0,3) -> 3F back section -> second elevator (6,3) -> 4F (5,4)), "Vengeful voice", Inui and
   the Inui Platoon battle, Inui's lament, level-ups. All English. State: build/qa/casa-inui-done.state.
+- DONE healing spot target list "メンバーすべて" (whole party) -> "Party" (EVENT.BIN 0x06036860 draws it as 7
+  FONT8 chars, 8 px apart, from mov.w literals and mov #imm; tools/heal_label_patch.py). Seen at the Kitayama U
+  Main Hall healing spot; verified in game (RAM patch identical to the built bytes).
+- Verified headless (story): Kitayama U: main gate (Officer, Momochi, Isono turn Kyoji away), back woods
+  (DOUT0F, entered from Kasagi (2,17,18) down; door to Main Hall at (10,9) from (10,8)), Main Hall 1F (IDAI1F),
+  healing spot (>A mysterious power fills the air...). English apart from the fixed label above.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
