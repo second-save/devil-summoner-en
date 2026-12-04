@@ -211,6 +211,10 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   Hibarigaoka). All English. State: build/qa/azuma-hut-done.state.
   Note for headless travel: a ward's city-map exit opens when you step ONTO the edge node (e.g. Rinkai (1,32,9)
   -> (1,33,9)); pressing toward the edge while standing on it does nothing.
+- Verified headless (story): Hibarigaoka ("Hibari" on the map, deliberate fit): Tendo mansion gate, Kumiko's house
+  Otherworld (GIRL: warp cells; the boss scene is e02 at (0,4), reached via (7,3) -> (2,2), (0,2) -> (3,7)),
+  Striges / Strigoii scene and battle, Kumiko's parents, Takashi brings her back, Rei goes after him, Momochi and
+  Isono. All English. State: build/qa/hatano-house-done.state.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
