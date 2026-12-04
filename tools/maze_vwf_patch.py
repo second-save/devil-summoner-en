@@ -133,7 +133,7 @@ def build_mazedata(data, tr=None):
     tr = tr or json.load(open(os.path.join(ROOT, 'translations/locations.json'), encoding='utf-8'))
     d = bytearray(data); n = 0
     for jp, en in tr.items():
-        ws = encode_text(jp); pat = struct.pack(f'>{len(ws)}H', *ws); i = d.find(pat)
+        ws = encode_text(jp, vwf=False); pat = struct.pack(f'>{len(ws)}H', *ws); i = d.find(pat)   # source text: tiles, not packed ASCII
         while i >= 0:
             if all(x == 0 for x in d[i + 2 * len(ws):i + 10]):   # a 5-word name field
                 struct.pack_into('>5H', d, i, *name_words(en)); n += 1
