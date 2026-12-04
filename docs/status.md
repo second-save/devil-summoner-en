@@ -256,6 +256,7 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   on, we're partners."). All English. State: build/qa/museum-done.state.
   Fixed: item しちせいけん "Shichisi" (truncated romanization) -> "7-Star" (not yet seen in game: QA states keep the
   boot-time ITEMNAME in RAM).
+- FIXED: Ginza bar (Yarai Ginza arcade door at (6,6), past the couple at (6,7)) drink menu showed the 16 drink names in kana: they are 8-byte 8-bit-tile strings in EVENT.BIN 0x47404 and MSGR.COF 0x15EB4 (16-byte records), not in script.csv. tools/bar_drinks_patch.py (wired into build_disc.py) encodes English names with encode_name and asserts the original kana. Verified in game by poking RAM 0x06067404 (menu reads the EVENT.BIN copy); descriptions (SHOPSMP.EVE 790-805) were already English. Also on this floor: boxing gym (2,5, Sanpei) and Club Ezekiel (6,4) entrances, English.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter

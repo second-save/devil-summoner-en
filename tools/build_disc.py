@@ -110,6 +110,9 @@ def main():
     data_ = levelup_spell_patch.build(open(p_, 'rb').read()); open(p_, 'wb').write(data_); patches['LEVEL_UP.BIN'] = 'LEVEL_UP.BIN'
     import heal_label_patch   # healing spot "Party" target label (FONT8 chars in code)
     p_ = os.path.join(FILES, 'EVENT.BIN'); data_ = heal_label_patch.build(open(p_, 'rb').read()); open(p_, 'wb').write(data_)
+    import bar_drinks_patch   # Ginza bar drink names (EVENT.BIN + MSGR.COF)
+    for f_ in bar_drinks_patch.TABLES:
+        p_ = os.path.join(FILES, f_); data_ = bar_drinks_patch.build(f_, open(p_, 'rb').read()); open(p_, 'wb').write(data_)
     import equip_labels_patch   # EQUIP screen stat labels + Auto / Off
     for f_ in equip_labels_patch.COPIES:
         p_ = os.path.join(FILES, f_); src_ = open(p_, 'rb').read() if os.path.exists(p_) else ex(f_)
