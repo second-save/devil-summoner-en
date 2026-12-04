@@ -169,6 +169,10 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   random battles (Medicine drop), boss Fuguruma (intro "Voice: Hohohoh... Welcome to my abode, now an
   Otherworld.", defeat line), back to the Rinkai map. All English. The hero alone at this level loses to the
   boss headless; QA kept HP topped up (hero HP word 0x00205006). State: build/qa/otherworld-library-done.state.
+- Verified headless (story, after the library): House of Fortunes = Ginza arcade (8,5) from (9,5) facing west
+  (Marie's pay, "No jobs right now."), Goofy's clothes shop (12,10) (talk, BUY list, amount prompt), agency:
+  Rei's visit (Professor Azuma in Asahi Ward, "god descent" on Mt. Kasagi). All English. Route Rinkai -> agency:
+  (1,33,9) up = city map (Yarai) -> (3,17,28) up = Ginza arcade -> (11,6) facing east.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
