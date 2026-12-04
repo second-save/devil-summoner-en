@@ -233,6 +233,9 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   0x00203010 + f/8, bit f%8). Rei's debrief sets it; collecting the late Casa Inui pay at Marie's shop clears
   0x3f-0x41 (the Japanese disc does the same). The intended order is debrief, then re-enter the agency. QA: set bit 1
   of 0x00203018, enter the agency: Marie's Hikawa job scene is all English; the shrine is then the Otherworld IGIN.
+  The same clear of 0x3f blocks DDS-NET: the mail chain (EVFILE_0 entries 227-237) keeps showing Redman's Azuma
+  mail until 0x3f is set. QA: set bit 7 of 0x00203017 (not 0x41: that replays the Hikawa job). Then NET shows
+  Redman's museum mail and Rei's "Let's go to the museum." All English.
 - Verified headless (story): Hikawa Shrine. Asahi nodes (0,29,18) / (0,30,27) lead into the Otherworld IGIN
   (map 50, a warp maze). Susano-o's scene is event 2 at (12,5), stepped into from (12,4) facing south; (12,4) is
   reached through the warps. Then Marie's pay at the House of Fortunes ("Who'd have thought it was Susano-o's
