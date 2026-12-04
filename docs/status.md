@@ -228,6 +228,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   FONT16 copy in RAM is from boot); build/files/FONT16.FON has the new tiles at 0x663.
   To compare with the original disc: the enemy-skill banner "PHOTO'N-SHOT" (uppercase banner text is not in our
   translations, so presumably original graphics like FIRE-BREATH / CRADLE-SONG).
+- SOLVED (not a bug, our route): after Kasagi Manor no new job appears. The Hikawa Shrine job is Marie's
+  visit to the agency (EVFILE_0 entry 210, msgs 0288-0294), dispatched only while story flag 0x41 is set (flags at
+  0x00203010 + f/8, bit f%8). Rei's debrief sets it; collecting the late Casa Inui pay at Marie's shop clears
+  0x3f-0x41 (the Japanese disc does the same). The intended order is debrief, then re-enter the agency. QA: set bit 1
+  of 0x00203018, enter the agency: Marie's Hikawa job scene is all English; the shrine is then the Otherworld IGIN.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
