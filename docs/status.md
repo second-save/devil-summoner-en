@@ -201,6 +201,10 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
 - Verified headless (story): Kitayama U: main gate (Officer, Momochi, Isono turn Kyoji away), back woods
   (DOUT0F, entered from Kasagi (2,17,18) down; door to Main Hall at (10,9) from (10,8)), Main Hall 1F (IDAI1F),
   healing spot (>A mysterious power fills the air...). English apart from the fixed label above.
+- Verified headless (story): Kitayama U Main Hall (IDAI1F-4F): professor and student NPCs, stairs, Professor
+  Azuma's office (4F (15,6)): Sid ("You are... Kyoji Kuzunoha"), battle, his spell ("Soul of 'Kyoji Kuzunoha'!"),
+  withdrawal, Shikioji battle, Rei ("You're not the real Kyoji, are you?"), level-ups. All English.
+  State: build/qa/sid-shikioji-done.state.
 - SOLVED (not a bug): after Marie's library job the Library stays the normal map HTOS1F (index 0) until the
   agency's DDS-NET mail is read (office menu > NET access: Redman's "demons in Hirasaki" mail, all English).
   Then entering the Library loads the Otherworld ITOS1F (index 10). Moon phase / time passing does not matter
