@@ -70,7 +70,7 @@ def main():
     run('tools/insert_mdt.py', 'csv/database.csv', 'extracted', FILES, *(['--placeholder'] if test else []))
     for f_ in ('BTL_SRF.MDT', 'BUTU_SRF.MDT'):
         if os.path.exists(os.path.join(FILES, f_)): patches_mdt.append(f_)
-    patches = {'EVENT.BIN': 'EVENT.BIN', 'FONT16.FON': 'FONT16.FON', 'COMBAT.BIN': 'COMBAT.BIN', 'NORMCOM.BIN': 'NORMCOM.BIN', 'MSGR.COF': 'MSGR.COF', 'DA_3D.BIN': 'DA_3D.BIN', 'NAME.BIN': 'NAME.BIN', 'MAZE.BIN': 'MAZE.BIN', 'SAVE.BIN': 'SAVE.BIN', 'LOAD.BIN': 'LOAD.BIN', 'AUTOMAPC.BIN': 'AUTOMAPC.BIN', 'MAP2D.BIN': 'MAP2D.BIN'}
+    patches = {'EVENT.BIN': 'EVENT.BIN', 'FONT16.FON': 'FONT16.FON', 'COMBAT.BIN': 'COMBAT.BIN', 'NORMCOM.BIN': 'NORMCOM.BIN', 'MSGR.COF': 'MSGR.COF', 'DA_3D.BIN': 'DA_3D.BIN', 'NAME.BIN': 'NAME.BIN', 'MAZE.BIN': 'MAZE.BIN', 'SAVE.BIN': 'SAVE.BIN', 'LOAD.BIN': 'LOAD.BIN', 'AUTOMAPC.BIN': 'AUTOMAPC.BIN', 'MAP2D.BIN': 'MAP2D.BIN', 'HOSI.BIN': 'HOSI.BIN'}
     # only EVE files that actually contain English
     import csv
     eng = {r['file'] for r in csv.DictReader(open(os.path.join(ROOT, 'csv/script.csv'), encoding='utf-8-sig')) if r['english']}

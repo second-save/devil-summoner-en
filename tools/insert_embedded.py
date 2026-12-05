@@ -3,13 +3,14 @@
 Room = the words from the string start up to the next non-zero word (strings sit in zero-padded slots),
 minus one for the terminator. Text is packed ASCII and wrapped for the demon-talk grid (20 words a line)
 when the file is COMBAT.BIN, since its strings go through that renderer.
-Translations: translations/battle_quips.json (Japanese -> English).
+Translations: translations/battle_quips.json, hosi.json (Japanese -> English).
 usage: insert_embedded.py extracted_dir out_dir"""
 import csv, json, os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); sys.path.insert(0, HERE)
 from dstext import encode_text
 from vwf_wrap import wrap
-SOURCES = ['battle_quips.json']
+SOURCES = ['battle_quips.json', 'hosi.json']
+TILES = {'HOSI.BIN'}   # renderer draws full-width font tiles, not packed ASCII
 
 def room(d, off):
     k = off
@@ -34,7 +35,7 @@ def main():
         if f == 'COMBAT.BIN':
             en, warns = wrap(en, max_words=20)
             if warns: print(f'{r["id"]}: {warns}'); ok = False
-        w = encode_text(en) + [0x8000]
+        w = encode_text(en, vwf=f not in TILES) + [0x8000]
         if len(w) - 1 > room(d, off): print(f'{r["id"]}: {len(w) - 1} words > room {room(d, off)}: {en!r}'); ok = False; continue
         d[off:off + 2 * len(w)] = struct.pack(f'>{len(w)}H', *w)
         n += 1
