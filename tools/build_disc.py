@@ -10,6 +10,7 @@
   - MAZEDATA/*KAI*, *ELV*: their own location records (maze_vwf_patch.build_mazedata)
   - MAP2D.BIN : city map labels VWF + English names (tools/map2d_vwf_patch.py)
   - SAVE/LOAD/AUTOMAPC.BIN: label VWF, English messages and place names (tools/save_vwf_patch.py)
+  - END_ROLL.BIN: staff roll names in English (tools/end_roll_patch.py)
   - SAVE/LOAD: SYSTEM / CARTRIDGE memory buttons redrawn (tools/load_buttons_patch.py)
   - NAME/LOAD/SAVE/NORMCOM/EVENT/CFG_SET: Latin name glyphs + slot widths (tools/name_glyph_patch.py)
   - NORMCOM/EVENT/LEVEL_UP/DA_3D: stat icons + labels redrawn in English (tools/stat_labels_patch.py)
@@ -117,6 +118,8 @@ def main():
     import bar_menu_patch   # Ginza bar drink + talk names (EVENT.BIN + MSGR.COF)
     for f_ in bar_menu_patch.TABLES:
         p_ = os.path.join(FILES, f_); data_ = bar_menu_patch.build(f_, open(p_, 'rb').read()); open(p_, 'wb').write(data_)
+    import end_roll_patch   # staff roll names in English (tile bank in END_ROLL)
+    open(os.path.join(FILES, 'END_ROLL.BIN'), 'wb').write(end_roll_patch.build(ex('END_ROLL.BIN'))); patches['END_ROLL.BIN'] = 'END_ROLL.BIN'
     import equip_labels_patch   # EQUIP screen stat labels + Auto / Off
     for f_ in equip_labels_patch.COPIES:
         p_ = os.path.join(FILES, f_); src_ = open(p_, 'rb').read() if os.path.exists(p_) else ex(f_)
