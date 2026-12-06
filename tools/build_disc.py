@@ -10,6 +10,7 @@
   - MAZEDATA/*KAI*, *ELV*: their own location records (maze_vwf_patch.build_mazedata)
   - MAP2D.BIN : city map labels VWF + English names (tools/map2d_vwf_patch.py)
   - SAVE/LOAD/AUTOMAPC.BIN: label VWF, English messages and place names (tools/save_vwf_patch.py)
+  - SAVE/LOAD: SYSTEM / CARTRIDGE memory buttons redrawn (tools/load_buttons_patch.py)
   - NAME/LOAD/SAVE/NORMCOM/EVENT/CFG_SET: Latin name glyphs + slot widths (tools/name_glyph_patch.py)
   - NORMCOM/EVENT/LEVEL_UP/DA_3D: stat icons + labels redrawn in English (tools/stat_labels_patch.py)
   - NORMCOM/EVENT: EQUIP screen stat labels and Auto / Off (tools/equip_labels_patch.py)
@@ -61,6 +62,9 @@ def main():
     open(os.path.join(FILES, 'MAZE.BIN'), 'wb').write(maze_vwf_patch.build(ex('MAZE.BIN')))
     open(os.path.join(FILES, 'MAP2D.BIN'), 'wb').write(map2d_vwf_patch.build(ex('MAP2D.BIN')))
     for f_ in save_vwf_patch.FILES: open(os.path.join(FILES, f_), 'wb').write(save_vwf_patch.build(f_, ex(f_)))
+    import load_buttons_patch   # SYSTEM / CARTRIDGE memory buttons (raw sprites in LOAD + SAVE)
+    for f_ in load_buttons_patch.OFFSETS:
+        p_ = os.path.join(FILES, f_); data_ = load_buttons_patch.build(f_, open(p_, 'rb').read()); open(p_, 'wb').write(data_)
     run('tools/insert_analyze.py', FILES)
     run('tools/insert_embedded.py', 'extracted', FILES)   # battle quips etc. (csv/embedded.csv)
     test = '--test-placeholders' in sys.argv; patches_mdt = []

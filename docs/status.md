@@ -67,7 +67,7 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   in place (translations/save_screen.json), place names (SAVE/LOAD: 8-char short names, see the shortcut note).
   LOAD and SAVE verified in game; automap not reachable yet. tools/test_save_vwf.py: all three Japanese-identical
   to the original, English identical to NORMCOM, widest automap title 61 px (Japanese 64).
-- Still Japanese at the start: title logo (graphic), 本体 button on the Load screen (graphic), DDS-NET page body
+- Still Japanese at the start: title logo (graphic), 本体 button on the Load screen (graphic; FIXED 2026-12-06), DDS-NET page body
   (graphic), address screen 平崎市/区 tiles, typed names (kana/kanji only), field menus not yet checked in game.
 - In-game route (cold boot, room-menu savestate slot 0 in the private profile, then city savestate): room menu
   -> Save (right, C) verified English; Leave the room (down, C) -> hallway -> Go out (down, C) -> 3D city.
@@ -281,6 +281,12 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   Yarai (3,11) right = city map > Rinkai > (10,12) right, up. Mechanics, for later: the entry record
   0x00201000 (byte 1 = map index, 3/4 = start x/y) is written ~2 s after the step, MAZE loads it ~2 s later
   (MAZE 0x06030C78 -> 0x06036688, table 0x0604532C, 0x20 per map; ITOSB1/1F-4F = 9-13).
+- FIXED: Load/Save memory buttons 本体 / カートリッジ -> SYSTEM / CARTRIDGE (tools/load_buttons_patch.py): raw RGB555
+  104x24 sprites, lit + dim, same bytes in LOAD.BIN and SAVE.BIN (sprite tables LOAD 0x51680 / SAVE 0x50570).
+  Kanji erased by colour (lit ink 0xFFFF + 0x8000 shadow, dim ink 0x8000 + 0xB166 highlight, at +1,+1), letters
+  in the NEW GAME / LOAD serif. Verified headless: dim SYSTEM on the Load screen; the other three by poking the
+  RAM sprite table's VRAM word 0x060716A0 (72A0 lit SYSTEM, 7780 lit CARTRIDGE, 79F0 dim CARTRIDGE): no cartridge
+  in the runner, so the toggle is not reachable by keys. SAVE screen not looked at (same bytes, same patch).
 - OPEN graphics: TV news caption under Kyoji's portrait (葛葉 キョウジ, in the café movie/graphic).
 - OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
 - 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):
