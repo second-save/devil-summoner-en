@@ -303,7 +303,13 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   only: cafe-hatano.state is past the scene and the route from yato-done to the café was not replayed.
 - Event images: every ECD is a directory of named raw RGB555 images (16-byte entries: name, u32 offset from 0x100):
   BG_xx 320x224 / 352x240 backgrounds, MS_xx 64x96, UP_xx / N2x 128x100, DEVxxx.CHR demon art.
-- OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
+- FIXED: Japanese signs in 3D textures (tools/tex_signs_patch.py, TEX3D/*_CHR.BIN, 11 banks): 北山大学 (HOUT, DOUT)
+  -> KITAYAMA, 閉館中 -> CLOSED, くずのは探偵事務所 -> KUZUNOHA DETECTIVES, 占いの館 -> HOUSE OF FORTUNES, 金王屋
+  -> KINNO-YA, 不動産 / 丸瀬不動産 -> REALTY / MARUSE, 骨董 -> CURIO, 歯車堂本舗 -> HAGURUMA, 薬 -> DRUGS, 入室禁止 ->
+  NO ENTRY, 研究室 (HDAI, IDAI) -> LAB, 動力室 -> POWER, 立入禁止 -> KEEP OUT, 消火器 -> FIRE, 市長室 -> MAYOR,
+  市議会 -> COUNCIL. Checked in the preview; in game only that HOUT's texture sits in VDP1 VRAM at file+0xE080
+  (kitayama-done.state), the signs themselves were not seen on screen. Left as is: Chinatown Chinese signs,
+  calligraphy/decor, SHI 64's illegible tiny door plates, TAKASHI's DUM000 "Now Drawing" placeholder.
 - 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):
   +0x420 = 32x32 cells of 4 bytes (byte 0 walls/flags, byte 3 event id), so unvisited events can be read off
   the file. Player cell: 0x0604A100 = x (east +), 0x0604A104 = y (south +).
@@ -312,7 +318,7 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   entry node 11 (09,21), Museum 26 (1C,0D), Library 24 (08,08). City view: screen-up = south (+x left, -y up).
   0x00202000 = arrival node when entering a district. MAZE's pad handler at 0x06031CF8 only runs with
   0x0020000C set (debug controls: next to it 0xF5/0xF6/0xF8/0xF9/0xFC commands); not the normal field menu.
-- OPEN graphics: "閉館中" sign in the Museum is a 3D texture; the status panel's second currency icon under
+- OPEN graphics: the status panel's second currency icon under
   "¥" (magnetite?) not checked against the original.
 - Next: Latin name entry (user's call; also fixes the city banner), then a debug warp to reach 3D interiors.
 - Headless QA (preferred over smoke.py, no window or focus): ~/develop/ymir-headless (README there), ~3.6x real

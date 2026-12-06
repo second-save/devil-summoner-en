@@ -12,6 +12,7 @@
   - SAVE/LOAD/AUTOMAPC.BIN: label VWF, English messages and place names (tools/save_vwf_patch.py)
   - EVN*.ECD (7): DDS-NET page body in English (tools/ddsnet_page_patch.py)
   - EVN0600.ECD: Kyoji's TV photo caption (tools/kyoji_caption_patch.py)
+  - TEX3D/*_CHR.BIN: Japanese signs in 3D textures (tools/tex_signs_patch.py)
   - END_ROLL.BIN: staff roll names in English (tools/end_roll_patch.py)
   - SAVE/LOAD: SYSTEM / CARTRIDGE memory buttons redrawn (tools/load_buttons_patch.py)
   - NAME/LOAD/SAVE/NORMCOM/EVENT/CFG_SET: Latin name glyphs + slot widths (tools/name_glyph_patch.py)
@@ -127,6 +128,10 @@ def main():
         open(os.path.join(FILES, f_), 'wb').write(ddsnet_page_patch.build(f_, ex(f_))); patches[f_] = f_
     import kyoji_caption_patch   # café TV photo caption (N30.EVC)
     f_ = kyoji_caption_patch.FILE; open(os.path.join(FILES, f_), 'wb').write(kyoji_caption_patch.build(ex(f_))); patches[f_] = f_
+    import tex_signs_patch   # Japanese signs in 3D-mode textures
+    os.makedirs(os.path.join(FILES, 'TEX3D'), exist_ok=True)
+    for b_ in tex_signs_patch.FILES:
+        f_ = 'TEX3D/' + b_; open(os.path.join(FILES, f_), 'wb').write(tex_signs_patch.build(ex(f_))); patches[f_] = f_
     import equip_labels_patch   # EQUIP screen stat labels + Auto / Off
     for f_ in equip_labels_patch.COPIES:
         p_ = os.path.join(FILES, f_); src_ = open(p_, 'rb').read() if os.path.exists(p_) else ex(f_)

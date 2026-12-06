@@ -5,7 +5,9 @@ The page is one raw RGB555 352x240 VDP1 sprite, stored in 7 event files. Its bod
 to ~4 px a character, unreadable even on the original disc, so the English is a new in-world front page set in a
 3x5 pixel font (7 px line pitch) on the same flat panel: x 32-311, y 109-199, background 0xE318, ink 0xC210 (the
 original text grey)."""
-import os, struct
+import os, struct, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pixel_fonts import F35 as FONT
 OFFSETS = {'EVN01B0.ECD': 0x100, 'EVN0B01.ECD': 0x23100, 'EVN0500.ECD': 0x23100, 'EVN0501.ECD': 0x23100,
            'EVN0511.ECD': 0x23100, 'EVN0993.ECD': 0x23100, 'EVN1E63.ECD': 0x23100}
 W, X0, X1, Y0, Y1, BG, INK = 352, 32, 311, 109, 199, 0xE318, 0xC210
@@ -17,16 +19,6 @@ TEXT = ["WELCOME TO DDS-NET, THE PRIVATE NETWORK OF THE DEVIL SUMMONERS. ACCESS 
         "REPORTS OF DEMONS AND OTHERWORLD INCIDENTS IN HIRASAKI CITY ARE ON THE RISE. MEMBERS ARE ASKED "
         "TO SHARE WHAT THEY LEARN AND NOT TO ACT ALONE.",
         "NEVER GIVE YOUR ACCESS CODE TO ANYONE OUTSIDE THE NETWORK."]
-FONT = {   # 3x5, rows top to bottom, '#' = ink
-    'A': '.#. #.# ### #.# #.#', 'B': '##. #.# ##. #.# ##.', 'C': '.## #.. #.. #.. .##', 'D': '##. #.# #.# #.# ##.',
-    'E': '### #.. ##. #.. ###', 'F': '### #.. ##. #.. #..', 'G': '.## #.. #.# #.# .##', 'H': '#.# #.# ### #.# #.#',
-    'I': '### .#. .#. .#. ###', 'J': '..# ..# ..# #.# .#.', 'K': '#.# #.# ##. #.# #.#', 'L': '#.. #.. #.. #.. ###',
-    'M': '#.# ### ### #.# #.#', 'N': '##. #.# #.# #.# #.#', 'O': '.#. #.# #.# #.# .#.', 'P': '##. #.# ##. #.. #..',
-    'Q': '.#. #.# #.# ##. .##', 'R': '##. #.# ##. #.# #.#', 'S': '.## #.. .#. ..# ##.', 'T': '### .#. .#. .#. .#.',
-    'U': '#.# #.# #.# #.# ###', 'V': '#.# #.# #.# #.# .#.', 'W': '#.# #.# ### ### #.#', 'X': '#.# #.# .#. #.# #.#',
-    'Y': '#.# #.# .#. .#. .#.', 'Z': '### ..# .#. #.. ###', '.': '... ... ... ... .#.', ',': '... ... ... .#. #..',
-    ':': '... .#. ... .#. ...', '-': '... ... ### ... ...', "'": '.#. .#. ... ... ...', ' ': '... ... ... ... ...',
-}
 
 def lines():
     out = []
@@ -47,13 +39,12 @@ def build(name, data):
     for y in range(Y0, Y1 + 1): d[px(X0, y):px(X1 + 1, y)] = struct.pack('>H', BG) * (X1 + 1 - X0)
     for r, line in enumerate(lines()):
         for c, ch in enumerate(line):
-            for y, row in enumerate(FONT[ch].split()):
+            for y, row in enumerate(FONT[ch]):
                 for x, v in enumerate(row):
                     if v == '#': d[px(LEFT + 4 * c + x, TOP + PITCH * r + y):px(LEFT + 4 * c + x, TOP + PITCH * r + y) + 2] = struct.pack('>H', INK)
     return bytes(d)
 
 if __name__ == '__main__':   # preview: ddsnet_page_patch.py out.png
-    import sys
     from PIL import Image
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
     n = build('EVN01B0.ECD', open(os.path.join(root, 'extracted/EVN01B0.ECD'), 'rb').read())
