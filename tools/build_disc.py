@@ -11,6 +11,7 @@
   - MAP2D.BIN : city map labels VWF + English names (tools/map2d_vwf_patch.py)
   - SAVE/LOAD/AUTOMAPC.BIN: label VWF, English messages and place names (tools/save_vwf_patch.py)
   - EVN*.ECD (7): DDS-NET page body in English (tools/ddsnet_page_patch.py)
+  - EVN0600.ECD: Kyoji's TV photo caption (tools/kyoji_caption_patch.py)
   - END_ROLL.BIN: staff roll names in English (tools/end_roll_patch.py)
   - SAVE/LOAD: SYSTEM / CARTRIDGE memory buttons redrawn (tools/load_buttons_patch.py)
   - NAME/LOAD/SAVE/NORMCOM/EVENT/CFG_SET: Latin name glyphs + slot widths (tools/name_glyph_patch.py)
@@ -124,6 +125,8 @@ def main():
     import ddsnet_page_patch   # DDS-NET page body (raw sprite in 7 event files)
     for f_ in ddsnet_page_patch.OFFSETS:
         open(os.path.join(FILES, f_), 'wb').write(ddsnet_page_patch.build(f_, ex(f_))); patches[f_] = f_
+    import kyoji_caption_patch   # café TV photo caption (N30.EVC)
+    f_ = kyoji_caption_patch.FILE; open(os.path.join(FILES, f_), 'wb').write(kyoji_caption_patch.build(ex(f_))); patches[f_] = f_
     import equip_labels_patch   # EQUIP screen stat labels + Auto / Off
     for f_ in equip_labels_patch.COPIES:
         p_ = os.path.join(FILES, f_); src_ = open(p_, 'rb').read() if os.path.exists(p_) else ex(f_)

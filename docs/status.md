@@ -298,7 +298,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   character (illegible on the original too), so it is replaced by a new in-world English front page in a 3x5 font.
   Verified headless from agency-first.state by poking the patched rows into the event file's RAM copy (0x283100,
   loaded before the state was saved); a fresh load of the file was not run.
-- OPEN graphics: TV news caption under Kyoji's portrait (葛葉 キョウジ, in the café movie/graphic).
+- FIXED: TV news caption under Kyoji's photo (café, "Kyoji found dead"): N30.EVC in EVN0600.ECD (raw 128x100,
+  file 0x29100) -> "KYOJI KUZUNOHA" in a 5x7 caps font (tools/kyoji_caption_patch.py). Checked in the preview
+  only: cafe-hatano.state is past the scene and the route from yato-done to the café was not replayed.
+- Event images: every ECD is a directory of named raw RGB555 images (16-byte entries: name, u32 offset from 0x100):
+  BG_xx 320x224 / 352x240 backgrounds, MS_xx 64x96, UP_xx / N2x 128x100, DEVxxx.CHR demon art.
 - OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
 - 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):
   +0x420 = 32x32 cells of 4 bytes (byte 0 walls/flags, byte 3 event id), so unvisited events can be read off
