@@ -323,6 +323,15 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   (ffmpeg); the two intro sprites in TITLE.BIN (0x1ce64 120x28 red, 0x16644 288x53 gradient) redrawn. Font:
   macOS Trattatello, so the build needs macOS + ffmpeg. 悪魔召喚師 diamonds kept as a kanji subtitle. Verified
   headless (cold boot, Start at 30 s: sweep at 43-44 s, title at 46 s).
+- FIXED (2026-12-06 leftover scan): last live program strings: demon-talk give menu Cash / Magnetite / Item /
+  Give nothing, the [8016] / [8017] names (Kyoji Kuzunoha / Rei, COMBAT 0x0607451C / 0x0607452C) and the 4 EVENT
+  fusion prompts (sprite strings, 4 x 20-word slots at 0x0607458E): translations/embedded_misc.json through
+  insert_embedded (EXTRA rows). Bytes checked in the build; not seen on screen (needs demons to fuse / a demon demand).
+  Scan left only noise, リザーブ records, quip tails after 8000, unreferenced (…名) placeholders.
+- OPEN, release blocker: Gouma-den fusion screen text is garbled (seen headless from madame-done.state, ARCA1F
+  (6,14), with the new FONT16 poked in): {F12} strings from shop.json ("2-way fusion" -> "2-way fu" with overlapping
+  letters, "Victor: Not emoush denoms"). FONT12 renderer at a 12-px advance with FONT16 Latin tile codes: wrong
+  glyphs and widths. Never verified before.
 - OPEN graphics: the status panel's second currency icon under
   "¥" (magnetite?) not checked against the original.
 - Next: Latin name entry (user's call; also fixes the city banner), then a debug warp to reach 3D interiors.
