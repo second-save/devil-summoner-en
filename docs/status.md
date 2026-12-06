@@ -328,10 +328,16 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   fusion prompts (sprite strings, 4 x 20-word slots at 0x0607458E): translations/embedded_misc.json through
   insert_embedded (EXTRA rows). Bytes checked in the build; not seen on screen (needs demons to fuse / a demon demand).
   Scan left only noise, リザーブ records, quip tails after 8000, unreferenced (…名) placeholders.
-- OPEN, release blocker: Gouma-den fusion screen text is garbled (seen headless from madame-done.state, ARCA1F
-  (6,14), with the new FONT16 poked in): {F12} strings from shop.json ("2-way fusion" -> "2-way fu" with overlapping
-  letters, "Victor: Not emoush denoms"). FONT12 renderer at a 12-px advance with FONT16 Latin tile codes: wrong
-  glyphs and widths. Never verified before.
+- FIXED: Gouma-den fusion screens (tools/gouma_vwf_patch.py). They load FONT12 over FONT16's first 432 tiles and
+  drew the {F12} SHOPSMP strings one 12-px tile per letter: FONT12 has m/n swapped and an s-like g, and English
+  overflowed every box ("2-way fu" over the next row). Now {F12} strings are packed ASCII; the 5 EVENT loops that
+  draw them with 0x0603B760 (menus, help, symbols legend, charts, search) go through a wrapper (code in unused
+  width-table entries, FONT16 0xDE60) that draws pairs proportionally and fixes the loop's X; ASCII glyphs are
+  raised 3 rows there and, in the 12-px dialogue mode, in Victor's header line (pre-blitter at 0x06026100).
+  FONT12 m/n/g fixed for the 8-byte name drawer. Chart race names = races.json names, cut to <= 26 px
+  ("Meg.", "Kish."; footnote explains). Verified headless (build/qa/gouma-fusion.state, new FONT16/SHOPSMP/EVENT
+  sites poked): menu, Fusion symbols, Fusion search > Fusion rules > Normal 3-way chart + Reading charts, View
+  status, Victor lines. Not seen: 2-way/3-way/sword fusion with demons (QA party has none), result screens.
 - OPEN graphics: the status panel's second currency icon under
   "¥" (magnetite?) not checked against the original.
 - Next: Latin name entry (user's call; also fixes the city banner), then a debug warp to reach 3D interiors.

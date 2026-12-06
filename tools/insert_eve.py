@@ -46,9 +46,8 @@ def main():
             if r.get(col) and not text.startswith('{F12}'):
                 text, warns = wrap(text, max_words=20 if f.startswith('COMBDATA') else None)
                 for w_ in warns: print(f'{r["id"]}: warning: {w_}')
-            f12 = text.startswith('{F12}')        # 12-px FONT12 mode string: one fixed-width tile per letter
-            if f12: text = text[5:]
-            try: msgs.append(encode_text(text, vwf=bool(r.get(col)) and not f12))
+            if text.startswith('{F12}'): text = text[5:]   # FONT12-mode screen (Gouma-den): no auto-wrap; packed ASCII
+            try: msgs.append(encode_text(text, vwf=bool(r.get(col))))    # draws from the FONT16 Latin tiles there too
             except KeyError as e:
                 print(f'{r["id"]}: character {e} not in font table'); ok = False; msgs.append([])
         orig = open(os.path.join(exdir, f), 'rb').read()

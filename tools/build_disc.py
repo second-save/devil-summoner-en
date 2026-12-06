@@ -21,6 +21,7 @@
   - NORMCOM/EVENT: EQUIP screen stat labels and Auto / Off (tools/equip_labels_patch.py)
   - BTL_MES.MD8: battle log kanji entries in English (tools/btl_mes_patch.py)
   - EVENT.BIN: healing spot "Party" target label (tools/heal_label_patch.py)
+  - EVENT.BIN, FONT12.FON: Gouma-den fusion menus in proportional English, FONT12 m/n/g fixed (tools/gouma_vwf_patch.py)
   - LEVEL_UP.BIN: "Spell learned" banner, 5 proportional tiles in FONT16 0x663-0x667 (tools/levelup_spell_patch.py)
   - COMBAT.BIN: its kana copy of the item names (tools/insert_names.py)
   - FONT16.FON: proportional Latin glyphs at tiles 0x600+ and width table (table/latin_font.*)
@@ -56,9 +57,10 @@ def main():
     for off, code in blobs:
         assert font[off:off + len(code)] == ex('FONT16.FON')[off:off + len(code)], 'font tile area already used'
         font[off:off + len(code)] = code
-    font = bytes(font)
+    import gouma_vwf_patch   # fusion menu glyph wrapper, in unused width-table entries (not an original-font area)
+    font = gouma_vwf_patch.patch_font(bytes(font))
     open(os.path.join(FILES, 'MSGR.COF'), 'wb').write(msgr)
-    open(os.path.join(FILES, 'EVENT.BIN'), 'wb').write(combat_vwf_patch.build_event_tex(ev))
+    open(os.path.join(FILES, 'EVENT.BIN'), 'wb').write(combat_vwf_patch.build_event_tex(gouma_vwf_patch.build(ev)))
     open(os.path.join(FILES, 'FONT16.FON'), 'wb').write(font)
     open(os.path.join(FILES, 'COMBAT.BIN'), 'wb').write(maze_vwf_patch.build_window('COMBAT.BIN', combat_vwf_patch.build(ex('COMBAT.BIN'))))
     open(os.path.join(FILES, 'NORMCOM.BIN'), 'wb').write(maze_vwf_patch.build_window('NORMCOM.BIN', combat_vwf_patch.build_normcom(ex('NORMCOM.BIN'))))
@@ -108,6 +110,7 @@ def main():
     f8 = bytearray(ex('FONT8.FON')); sp = font_build.NAME_PUNCT[' ']   # name space in the 8x8 menu lists:
     f8[sp * 8:sp * 8 + 8] = bytes(8)                                    # its ・ (unused by English names) blank
     open(os.path.join(FILES, 'FONT8.FON'), 'wb').write(f8); patches['FONT8.FON'] = 'FONT8.FON'
+    open(os.path.join(FILES, 'FONT12.FON'), 'wb').write(gouma_vwf_patch.build_font12(ex('FONT12.FON'))); patches['FONT12.FON'] = 'FONT12.FON'
     import btl_mes_patch   # battle log: English for the kanji entries
     open(os.path.join(FILES, 'BTL_MES.MD8'), 'wb').write(btl_mes_patch.build(ex('BTL_MES.MD8'))); patches['BTL_MES.MD8'] = 'BTL_MES.MD8'
     import stat_labels_patch   # status / level-up stat icons and labels (raw sprites, 4 copies)
