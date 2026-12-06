@@ -293,6 +293,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   in the NEW GAME / LOAD serif. Verified headless: dim SYSTEM on the Load screen; the other three by poking the
   RAM sprite table's VRAM word 0x060716A0 (72A0 lit SYSTEM, 7780 lit CARTRIDGE, 79F0 dim CARTRIDGE): no cartridge
   in the runner, so the toggle is not reachable by keys. SAVE screen not looked at (same bytes, same patch).
+- FIXED: DDS-NET page body (agency > NET access; tools/ddsnet_page_patch.py). The page is a raw 352x240 sprite in
+  7 event files (EVN01B0 0x100; EVN0B01/0500/0501/0511/0993/1E63 0x23100); the Japanese body was shrunk to ~4 px a
+  character (illegible on the original too), so it is replaced by a new in-world English front page in a 3x5 font.
+  Verified headless from agency-first.state by poking the patched rows into the event file's RAM copy (0x283100,
+  loaded before the state was saved); a fresh load of the file was not run.
 - OPEN graphics: TV news caption under Kyoji's portrait (葛葉 キョウジ, in the café movie/graphic).
 - OPEN graphics: the gate-pillar sign "北山大学" (vertical, 3D texture in HOUT/HOUTR) is still Japanese.
 - 3D maps: extracted/MAZEDATA/*.BIN (Library = HTOS1F). Header longs are load addresses (base 0x00240000):
