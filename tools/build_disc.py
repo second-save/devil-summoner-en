@@ -12,6 +12,7 @@
   - SAVE/LOAD/AUTOMAPC.BIN: label VWF, English messages and place names (tools/save_vwf_patch.py)
   - EVN*.ECD (7): DDS-NET page body in English (tools/ddsnet_page_patch.py)
   - EVN0600.ECD: Kyoji's TV photo caption (tools/kyoji_caption_patch.py)
+  - TESTLOGO.COF, TITLE.BIN: title logo in English (tools/title_logo_patch.py; needs ffmpeg)
   - TEX3D/*_CHR.BIN: Japanese signs in 3D textures (tools/tex_signs_patch.py)
   - END_ROLL.BIN: staff roll names in English (tools/end_roll_patch.py)
   - SAVE/LOAD: SYSTEM / CARTRIDGE memory buttons redrawn (tools/load_buttons_patch.py)
@@ -128,6 +129,9 @@ def main():
         open(os.path.join(FILES, f_), 'wb').write(ddsnet_page_patch.build(f_, ex(f_))); patches[f_] = f_
     import kyoji_caption_patch   # café TV photo caption (N30.EVC)
     f_ = kyoji_caption_patch.FILE; open(os.path.join(FILES, f_), 'wb').write(kyoji_caption_patch.build(ex(f_))); patches[f_] = f_
+    import title_logo_patch   # title screen bitmap + intro sprite
+    open(os.path.join(FILES, 'TESTLOGO.COF'), 'wb').write(title_logo_patch.build_testlogo(ex('TESTLOGO.COF'))); patches['TESTLOGO.COF'] = 'TESTLOGO.COF'
+    open(os.path.join(FILES, 'TITLE.BIN'), 'wb').write(title_logo_patch.build_title(ex('TITLE.BIN'))); patches['TITLE.BIN'] = 'TITLE.BIN'
     import tex_signs_patch   # Japanese signs in 3D-mode textures
     os.makedirs(os.path.join(FILES, 'TEX3D'), exist_ok=True)
     for b_ in tex_signs_patch.FILES:

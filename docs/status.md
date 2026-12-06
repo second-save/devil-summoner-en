@@ -67,7 +67,7 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   in place (translations/save_screen.json), place names (SAVE/LOAD: 8-char short names, see the shortcut note).
   LOAD and SAVE verified in game; automap not reachable yet. tools/test_save_vwf.py: all three Japanese-identical
   to the original, English identical to NORMCOM, widest automap title 61 px (Japanese 64).
-- Still Japanese at the start: title logo (graphic), 本体 button on the Load screen (graphic; FIXED 2026-12-06), DDS-NET page body
+- Still Japanese at the start: title logo (graphic; FIXED 2026-12-06), 本体 button on the Load screen (graphic; FIXED 2026-12-06), DDS-NET page body
   (graphic), address screen 平崎市/区 tiles, typed names (kana/kanji only), field menus not yet checked in game.
 - In-game route (cold boot, room-menu savestate slot 0 in the private profile, then city savestate): room menu
   -> Save (right, C) verified English; Leave the room (down, C) -> hallway -> Go out (down, C) -> 3D city.
@@ -318,6 +318,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   entry node 11 (09,21), Museum 26 (1C,0D), Library 24 (08,08). City view: screen-up = south (+x left, -y up).
   0x00202000 = arrival node when entering a district. MAZE's pad handler at 0x06031CF8 only runs with
   0x0020000C set (debug controls: next to it 0xF5/0xF6/0xF8/0xF9/0xFC commands); not the normal field menu.
+- FIXED: title logo -> SHIN MEGAMI TENSEI / DEVIL SUMMONER (tools/title_logo_patch.py): the final screen is
+  TESTLOGO.COF (VDP2 RGB888 352x240), its face behind the lettering restored from TAITLFIX.CPK's last frame
+  (ffmpeg); the two intro sprites in TITLE.BIN (0x1ce64 120x28 red, 0x16644 288x53 gradient) redrawn. Font:
+  macOS Trattatello, so the build needs macOS + ffmpeg. 悪魔召喚師 diamonds kept as a kanji subtitle. Verified
+  headless (cold boot, Start at 30 s: sweep at 43-44 s, title at 46 s).
 - OPEN graphics: the status panel's second currency icon under
   "¥" (magnetite?) not checked against the original.
 - Next: Latin name entry (user's call; also fixes the city banner), then a debug warp to reach 3D interiors.
