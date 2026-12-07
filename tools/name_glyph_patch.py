@@ -406,6 +406,7 @@ def entry(name): return assembled()[1][name]
 
 # ---- overlay patches --------------------------------------------------------------------------------
 BASE = 0x06020000
+CFG_TRAMP = 0x06026000
 def stub(d, at, target):
     import combat_vwf_patch as C
     s = C.stub(at, target); d[at - BASE:at - BASE + len(s)] = s
@@ -449,8 +450,13 @@ def patch(name, binary):
         setw(d, 0x06028460, 0xD534, 0xD034); setw(d, 0x06028464, 0x480B, 0x400B)
     elif name == 'EVENT.BIN':       # both FONT16 loads call the loader 0x0602B91A through these pool entries
         for p in (0x06041770, 0x0604286C): setl(d, p, EV_LOADER, entry('ld_event'))
-    elif name == 'CFG_SET.BIN':
-        setl(d, 0x060278C8, LOADER, entry('ld_e934'))
+    elif name == 'CFG_SET.BIN':   # from the title FONT16 is not resident yet: ld_e934 (in FONT16) would run zeros,
+        a = Asm(CFG_TRAMP)       # so load with the original loader, then call fix_all from the font just loaded
+        a.ops('sts.l pr,@-r15'); a.ldl('r0', LOADER); a.ops('jsr @r0\nnop\nmov.l r0,@-r15')
+        a.ldl('r1', entry('fix_all')); a.ops('jsr @r1\nnop\nmov.l @r15+,r0\nlds.l @r15+,pr\nrts\nnop'); a.pool()
+        t = a.assemble(); o = CFG_TRAMP - BASE
+        assert d[o:o + len(t)] == bytes(len(t)); d[o:o + len(t)] = t   # unreferenced zero block 0x06020000-0x060264FF
+        setl(d, 0x060278C8, LOADER, CFG_TRAMP)
     else:
         raise KeyError(name)
     return bytes(d)

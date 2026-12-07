@@ -328,6 +328,11 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   fusion prompts (sprite strings, 4 x 20-word slots at 0x0607458E): translations/embedded_misc.json through
   insert_embedded (EXTRA rows). Bytes checked in the build; not seen on screen (needs demons to fuse / a demon demand).
   Scan left only noise, リザーブ records, quip tails after 8000, unreferenced (…名) placeholders.
+- FIXED: title -> OPTION hung (black screen; reported by the user on real play). name_glyph_patch pointed CFG_SET's
+  FONT16 load at its reload wrapper ld_e934, which lives inside FONT16 in low RAM: in-game the font is resident,
+  but from the title it is not, so the CPU ran zeros. CFG_SET now has its own trampoline at 0x06026000 (unreferenced
+  zero block): original loader, then fix_all from the freshly loaded font. Verified headless: cold boot -> OPTION ->
+  English CONFIG -> back to the title. In-game CONFIG not re-run (same loader + fix_all sequence as before).
 - FIXED: Gouma-den fusion screens (tools/gouma_vwf_patch.py). They load FONT12 over FONT16's first 432 tiles and
   drew the {F12} SHOPSMP strings one 12-px tile per letter: FONT12 has m/n swapped and an s-like g, and English
   overflowed every box ("2-way fu" over the next row). Now {F12} strings are packed ASCII; the 5 EVENT loops that
