@@ -328,6 +328,12 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   fusion prompts (sprite strings, 4 x 20-word slots at 0x0607458E): translations/embedded_misc.json through
   insert_embedded (EXTRA rows). Bytes checked in the build; not seen on screen (needs demons to fuse / a demon demand).
   Scan left only noise, リザーブ records, quip tails after 8000, unreferenced (…名) placeholders.
+- FIXED: last Japanese signs in the Ginza arcade (ARCA, tools/tex_signs_patch.py): 占 lightbox -> FORTUNE TELLER,
+  HOTEL 業魔殿 -> HOTEL GOUMA-DEN (HOTEL kept), 生体エナジー協会 -> BIO-ENERGY ASSOCIATION. Full ARCA sweep with real
+  texture sizes read from the VDP1 command table (madame-done.state): every other text texture is English or
+  already patched (INNOCENCE, CRETACEOUS, CLUB EZEKIEL, CLOVER GYM, SELF DEFFENSE [sic, original], BAR, HOTEL, GYM).
+  HGIN / IGIN (the Ginza-named forest banks) have no text. Seen in game: BIO-ENERGY ASSOCIATION over its door
+  (new textures poked into VDP1 VRAM); the other two checked in the preview only.
 - FIXED: title -> OPTION hung (black screen; reported by the user on real play). name_glyph_patch pointed CFG_SET's
   FONT16 load at its reload wrapper ld_e934, which lives inside FONT16 in low RAM: in-game the font is resident,
   but from the title it is not, so the CPU ran zeros. CFG_SET now has its own trampoline at 0x06026000 (unreferenced

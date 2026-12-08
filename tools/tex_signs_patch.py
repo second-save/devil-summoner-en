@@ -34,6 +34,12 @@ SIGNS = [   # bank, entries, texture width, region (x0, y0, x1, y1 incl.), Engli
          ink=c(1, 1, 1), vertical=True),
     dict(bank='ARCA', ents=[55], w=32, region=(1, 3, 30, 28), lines=['DRUGS'], font=F57, ink=c(31, 31, 0),
          shadow=c(16, 0, 0)),
+    dict(bank='ARCA', ents=[40], w=32, region=(2, 2, 29, 29), lines=['FORTUNE', 'TELLER'], font=F35,
+         ink=c(31, 0, 0), lgap=3),
+    dict(bank='ARCA', ents=[42], w=80, region=(37, 3, 77, 13), mode='cols', lines=['GOUMA-DEN'], font=F35,
+         ink=c(31, 31, 23)),          # keeps the original HOTEL
+    dict(bank='ARCA', ents=[60], w=80, region=(1, 2, 78, 13), mode='cols', lines=['BIO-ENERGY', 'ASSOCIATION'], font=F35,
+         ink=c(31, 31, 31), shadow=c(0, 0, 0)),
     dict(bank='HOUT', ents=[22], w=48, region=(6, 21, 16, 68), mode=(6, 21), lines=['KITAYAMA'], font=F55,
          ink=0x9E7D, vertical=True),
     dict(bank='HHAK', ents=[32, 33], w=48, region=(0, 17, 95, 47), mode='cols', lines=['CLOSED'], font=F57,
