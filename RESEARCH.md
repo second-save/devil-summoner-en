@@ -120,8 +120,9 @@ inserted in place up to `size_limit` words. Anything longer needs the referencin
 - **Text words `0x2020-0x7E7E` hold two ASCII characters**, so English is about 1.05× the Japanese size.
   Character c is drawn from FONT16 tile `0x600 + c - 0x20`, and its width comes from the table at FONT16 offset `0xCC00`.
   Tiles 0x600–0x662 were unused.
-- Latin font: `table/latin_font.*` (Geneva 12 rendered 1-bit by `tools/make_latin_font.py`). Before a public
-  release, swap it for a free or hand-drawn font, since Geneva is Apple's.
+- Latin font: `table/latin_font.*` = Pixel Operator (Jayvee Enaguas, CC0 1.0, `table/fonts/`) rendered 1-bit by
+  `tools/make_latin_font.py table/fonts/PixelOperator.ttf 16 13 table/latin_font` (same rows as the old Geneva 12:
+  caps 4-12, x-height 6-12, descenders to 14). Narrower than Geneva except `1 l j [ ] { } ^` (+1-2 px).
 - `tools/vwf_wrap.py` wraps English to 318 px and at most 3 lines per box, counting name placeholders as 64 px.
   `tools/preview_vwf.py` renders text through the patched code to a PNG.
 - `tools/build_disc.py` builds `build/Devil Summoner EN test.cue` (add `--with-cfg` for the fixed-width config labels).

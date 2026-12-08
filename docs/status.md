@@ -328,6 +328,9 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   fusion prompts (sprite strings, 4 x 20-word slots at 0x0607458E): translations/embedded_misc.json through
   insert_embedded (EXTRA rows). Bytes checked in the build; not seen on screen (needs demons to fuse / a demon demand).
   Scan left only noise, リザーブ records, quip tails after 8000, unreferenced (…名) placeholders.
+- DONE: text font Geneva (Apple) -> Pixel Operator (CC0), for a clean public release; title logo keeps Trattatello
+  (user's choice). Build passes every fixed-slot width assert, all VWF tests pass; seen headless: CONFIG from the
+  title, Load screen, room menu, DDS-NET dialogue. Dialogue is re-wrapped automatically from the new widths.
 - FIXED: last Japanese signs in the Ginza arcade (ARCA, tools/tex_signs_patch.py): 占 lightbox -> FORTUNE TELLER,
   HOTEL 業魔殿 -> HOTEL GOUMA-DEN (HOTEL kept), 生体エナジー協会 -> BIO-ENERGY ASSOCIATION. Full ARCA sweep with real
   texture sizes read from the VDP1 command table (madame-done.state): every other text texture is English or
