@@ -57,8 +57,7 @@ def main():
     for off, code in blobs:
         assert font[off:off + len(code)] == ex('FONT16.FON')[off:off + len(code)], 'font tile area already used'
         font[off:off + len(code)] = code
-    import gouma_vwf_patch   # fusion menu glyph wrapper, in unused width-table entries (not an original-font area)
-    font = gouma_vwf_patch.patch_font(bytes(font))
+    import gouma_vwf_patch   # fusion menu glyph wrapper (in EVENT.BIN)
     open(os.path.join(FILES, 'MSGR.COF'), 'wb').write(msgr)
     open(os.path.join(FILES, 'EVENT.BIN'), 'wb').write(combat_vwf_patch.build_event_tex(gouma_vwf_patch.build(ev)))
     open(os.path.join(FILES, 'FONT16.FON'), 'wb').write(font)

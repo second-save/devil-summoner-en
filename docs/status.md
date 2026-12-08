@@ -328,6 +328,17 @@ none inserted yet: build_disc.py never reads that CSV). Real text, by visibility
   fusion prompts (sprite strings, 4 x 20-word slots at 0x0607458E): translations/embedded_misc.json through
   insert_embedded (EXTRA rows). Bytes checked in the build; not seen on screen (needs demons to fuse / a demon demand).
   Scan left only noise, リザーブ records, quip tails after 8000, unreferenced (…名) placeholders.
+- FIXED: name entry allowed only 3 Latin letters per name (one letter per 16-px slot, 3 slots a field). The Latin
+  page now puts two letters in a slot (a pair, as the default address already used), so names and address fields
+  take 6 letters: the first letter of a slot keeps the cursor there, the second completes it. B / <- deletes one
+  letter (from the slot under the cursor first). Code: name_glyph_patch pick_copy (FONT16 tiles 0x745-0x74F) and
+  bksp (tiles 0x668-0x66F); NAME pools 0x0603179C / 0x060318E4. Verified headless from a new game: "Tony" / "Yo",
+  deletes, address "Toky" / "Ginza", job, confirmation, then DDS-NET ("Toky City", "Ginza Ward") and the mother's
+  call ("Hello, Tony residence." / "Yo?"). Original quirk kept: END rejects a field whose 3 slots are equal
+  (its "empty" test), e.g. "AAAAAA".
+- FIXED: the Gouma-den fusion wrapper (gouma_vwf_patch WRAP) sat in FONT16 0xDE60-0xDF84, over the name-slot width
+  entries 0xDF50-0xDF5F that fix_all / the name copy hooks write: moved to EVENT's zero block (0x06026200).
+  Re-checked: fusion menu and Normal 3-way chart.
 - DONE: text font Geneva (Apple) -> Pixel Operator (CC0), for a clean public release; title logo keeps Trattatello
   (user's choice). Build passes every fixed-slot width assert, all VWF tests pass; seen headless: CONFIG from the
   title, Load screen, room menu, DDS-NET dialogue. Dialogue is re-wrapped automatically from the new widths.

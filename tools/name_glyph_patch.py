@@ -393,6 +393,85 @@ def code(org=CODE):
     a.word(0)
     return a
 
+# ---- Latin page: two letters per name slot (3 slots a field -> 6 letters) --------------------------------
+# The picker (0x060315F4) stores the picked index at 0x06045EB0 + 2*pos, calls copy(idx, 0x750/0x758 + pos),
+# redraws, then advances pos (0x06031550: 2 -> 4, 6 -> end, else +1). pick_copy: a first Latin letter keeps the
+# cursor on its slot (pos - 1, so the advance lands on it again) and is remembered; a second one in that slot
+# makes a pair (two ASCII codes, like the default address) and the cursor moves on. <- deletes the last letter:
+# a half-filled slot is blanked (index 0, as untyped slots); else the cursor moves back as before and a pair there
+# keeps its first letter, half-filled. Kanji / kana picks are unchanged.
+PICK_TILE = 0x745                         # free tiles 0x745-0x74F (unused by the script); slot bitmaps follow
+PICK, PICK_END = FONT_LOW + PICK_TILE * 32, FONT_LOW + SLOT0 * 32
+BKSP_ORG, BKSP_END = FONT_LOW + 0x668 * 32, FONT_LOW + 0x670 * 32   # free tiles 0x668-0x66F: the <- code
+POS, MODE, ARR = 0x06045EE8, 0x06045E8A, 0x06045EB0
+BKSP, REDRAW1, REDRAW3 = 0x060314A8, 0x06031684, 0x0603171A   # NAME: original <-, name / address redraw blocks
+
+def pick_code():
+    a = Asm(PICK); copy, kmap = entry('name_copy'), entry('kmap')
+    def store():   # ARR[slot - 0x750] = r4 (address slots 0x758+ land on 0x06045EC0+, its own array)
+        a.ops('mov r5,r0\nadd r0,r0'); a.ldl('r1', ARR - 2 * SLOT0); a.op('mov.w r4,@(r0,r1)')
+    a.label('pick_copy')                  # r4 idx, r5 slot
+    a.ops('sts.l pr,@-r15\nmov.l r4,@-r15\nmov.l r5,@-r15')
+    a.ldl('r1', kmap); a.ops('jsr @r1\nmov r4,r0\nmov r0,r2\nmov.l @r15+,r5\nmov.l @r15+,r4\nlds.l @r15+,pr')
+    a.ldl('r6', 'vars')
+    a.ops('tst r2,r2\nbt plain\nmov.w @r6,r1\nextu.w r1,r1\ncmp/eq r5,r1\nbf first')
+    a.ldl('r1', FONT_LOW + TABLE_OFS); a.ops('add r5,r1\nmov.b @r1,r1\ntst r1,r1\nbt first')   # still our letter?
+    a.ops('mov.w @(2,r6),r0\nshll8 r0\nor r2,r0\nextu.w r0,r4\nmov #0,r0\nmov.w r0,@r6')
+    store()
+    a.ops('bra tocopy\nnop')
+    a.label('first')
+    a.ops('mov.w r5,@r6\nmov r2,r0\nmov.w r0,@(2,r6)')
+    a.ldl('r1', POS); a.ops('mov.w @r1,r0\nadd #-1,r0\nbra tocopy\nmov.w r0,@r1')
+    a.label('plain')
+    a.ops('mov #0,r0\nmov.w r0,@r6')
+    a.label('tocopy')
+    a.ldl('r1', copy); a.ops('jmp @r1\nnop')
+    a.label('to_latin2')                  # field entry: forget any half-filled slot
+    a.ldl('r1', 'vars'); a.ops('mov #0,r0\nmov.w r0,@r1')
+    a.ldl('r1', entry('to_latin')); a.ops('jmp @r1\nnop')
+    a.pool()
+    a.align(4); a.label('vars'); a.word(0); a.word(0)   # half-filled slot, its letter
+    return a
+
+def bksp_code(vars_):
+    """<- deletes one letter: from the slot under the cursor if it holds any (a pair keeps its first letter,
+    half-filled; anything else is blanked), else the original <- moves back and deletes from that slot."""
+    a = Asm(BKSP_ORG)
+    a.label('bksp')                       # jsr'd by the picker, which exits afterwards
+    a.ldl('r1', MODE); a.ops('mov.b @r1,r0\nextu.b r0,r0\ncmp/eq #1,r0\nbt m1\ncmp/eq #3,r0\nbf orig')
+    a.ldw('r4', SLOT0 + 8); a.ldl('r7', REDRAW3); a.ops('bra go\nnop\nm1:')
+    a.ldw('r4', SLOT0); a.ldl('r7', REDRAW1)
+    a.ops('go:\nsts.l pr,@-r15\nmov.l r8,@-r15\nmov.l r9,@-r15\nmov.l r10,@-r15\nmov r4,r9\nmov r7,r10')
+    a.ldl('r8', vars_); a.ops('bsr del1\nnop\ntst r0,r0\nbf redraw')
+    a.ldl('r1', POS); a.ops('mov.w @r1,r0\ntst r0,r0\nbt out')
+    a.ldl('r1', BKSP); a.ops('jsr @r1\nnop\nbsr del1\nnop\ntst r0,r0\nbt out')
+    a.label('redraw')                     # cursor stays: pos - 1, the redraw block ends in the advance
+    a.ldl('r1', POS); a.ops('mov.w @r1,r0\nadd #-1,r0\nmov.w r0,@r1\nmov r10,r7')
+    a.ops('mov.l @r15+,r10\nmov.l @r15+,r9\nmov.l @r15+,r8\nlds.l @r15+,pr\njmp @r7\nnop')
+    a.ops('out:\nmov.l @r15+,r10\nmov.l @r15+,r9\nmov.l @r15+,r8\nlds.l @r15+,pr\nrts\nnop')
+    a.label('orig')
+    a.ldl('r1', vars_); a.ops('mov #0,r0\nmov.w r0,@r1')
+    a.ldl('r1', BKSP); a.ops('jmp @r1\nnop')
+    a.label('del1')                       # current slot (r9 base, r8 vars): r0 = 1 if a letter was deleted
+    a.ops('sts.l pr,@-r15')
+    a.ldl('r1', POS); a.ops('mov.w @r1,r5\nextu.w r5,r5\nadd r9,r5\nmov r5,r2\nadd r2,r2')
+    a.ldl('r1', ARR - 2 * SLOT0); a.ops('add r1,r2\nmov.w @r2,r4\nextu.w r4,r4\ntst r4,r4\nbt none\nmov #0,r0')
+    a.ldw('r1', 0x2020); a.ops('cmp/hs r1,r4\nbf blank')
+    a.ldw('r1', 0x7F00); a.ops('cmp/hs r1,r4\nbt blank\nextu.b r4,r1\ntst r1,r1\nbt blank')
+    a.ops('mov r4,r0\nshlr8 r0\nmov.w r0,@(2,r8)\nmov r5,r0\nshlr8 r4\nshll8 r4')   # pair -> its first letter
+    a.ops('blank:\nmov.w r0,@r8\ntst r0,r0\nbf keep\nmov #0,r4\nkeep:\nmov.w r4,@r2')
+    a.ldl('r1', entry('name_copy')); a.ops('jsr @r1\nnop\nmov #1,r0\nlds.l @r15+,pr\nrts\nnop')
+    a.ops('none:\nmov #0,r0\nlds.l @r15+,pr\nrts\nnop')
+    a.pool()
+    return a
+
+def pick_entries():
+    a = pick_code(); b = a.assemble()
+    assert PICK + len(b) <= PICK_END, (len(b), PICK_END - PICK)
+    k = bksp_code(a.labels['vars']); kb = k.assemble()
+    assert BKSP_ORG + len(kb) <= BKSP_END, (len(kb), BKSP_END - BKSP_ORG)
+    return b, dict(a.labels, bksp=k.labels['bksp']), kb
+
 def assembled():
     a = code(); blob = a.assemble()
     assert len(blob) <= (0x6B0 - TILE) * 32, len(blob)
@@ -400,7 +479,8 @@ def assembled():
 
 def font_blobs():
     strs = b''.join(g.encode().ljust(4, b'\0') for g in STRINGS); assert len(strs) <= (0x6C0 - STR_TILE) * 32
-    return [(TILE * 32, assembled()[0]), (STR_TILE * 32, strs)]
+    return [(TILE * 32, assembled()[0]), (STR_TILE * 32, strs), (PICK_TILE * 32, pick_entries()[0]),
+            (BKSP_ORG - FONT_LOW, pick_entries()[2])]
 
 def entry(name): return assembled()[1][name]
 
@@ -434,8 +514,11 @@ def patch(name, binary):
         d[0x06032F20 - BASE:0x06032F20 - BASE + len(s)] = s
         latin_pages(d)
         # field entry / end / back reset the grid to the kanji browser (0x06030850) through these pools
+        pk = pick_entries()[1]
         for p in (0x06030D78, 0x06030E74, 0x06033054, 0x06031204):
-            setl(d, p, 0x06030850, entry('to_latin'))
+            setl(d, p, 0x06030850, pk['to_latin2'])
+        setl(d, 0x0603179C, 0x06030738, pk['pick_copy'])   # Latin page: name / address pick -> two letters a slot
+        setl(d, 0x060318E4, BKSP, pk['bksp'])
         # the screen's own init then sets tab 7 (kanji) at row 0 / column 0: tab 8, row 1, column 1 instead
         # (r3 = 1 feeds the row / column stores, r13 = 0 the position store)
         setw(d, 0x0603309A, 0xE300, 0xE301); setw(d, 0x0603309C, 0x2131, 0x21D1); setw(d, 0x060330AC, 0xE107, 0xE108)

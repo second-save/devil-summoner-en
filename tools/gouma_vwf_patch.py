@@ -9,7 +9,8 @@ proportionally (widths from the per-tile table, clipped at the stride) and 3 row
 4-15, FONT12's at 1-10, in buffers ~13 rows tall, so the font base pointer is raised by 6 bytes around the call
 (the glyph then ends with the next tile's rows 0-2, blank for every ASCII tile). Then it adds (real advance - fixed
 advance) to the loop's X register, which is callee-saved and so still live in the glyph call.
-WRAP lives in the per-tile width table's entries for tiles 0x6F3+ (code and table tiles, never drawn as text).
+WRAP lives in EVENT's unused zero block (0x06026200), after PRE. (It first sat in FONT16's width-table tail, where
+the name-slot widths at 0xDF50 overwrote it.)
 FONT12.FON: its m and n glyphs are swapped (tiles 0x31/0x32) and its g is an s-like shape; fixed here."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -23,7 +24,7 @@ LOOPS = [(0x0603BE54, 9, 12),    # 0x0603BDC4 menu labels (96-px buffer)
          (0x0603B9B0, 11, 15),   # 0x0603B852 fusion symbols legend
          (0x0603BBD8, 11, 12),   # 0x0603BA36 chart reading help
          (0x06049384, 8, 15)]    # 0x06049328 fusion search / status strings
-WRAP_OFS = 0xDE60                # FONT16 file offset (tile 0x6F3), up to 0xE000
+WRAP = 0x06026200                # EVENT zero block, up to 0x06026500
 # The dialogue VWF (vwf_patch) draws Victor's header line in the same 12-px mode: its blitter calls go through
 # PRE, which raises ASCII tiles 3 rows the same way when the advance variable is 12 (FONT12 mode only).
 BLIT, ADV, PRE = 0x0602BCC0, 0x06076754, 0x06026100      # PRE: free part of EVENT's unused zero block
@@ -41,7 +42,7 @@ def pre_code():
     return a
 
 def wrap_code():
-    a = Asm(FONT_LOW + WRAP_OFS)
+    a = Asm(WRAP)
     for k, (_, reg, adv) in enumerate(LOOPS):   # entry k at +16k
         a.ops(f'sts.l pr,@-r15\nbsr common\nmov #{adv},r0\nadd r0,r{reg}\nlds.l @r15+,pr\nrts\nnop\nnop')
     a.label('common')                # r0 fixed advance; stack: entry's pr, then the caller's [tile, colour]
@@ -85,23 +86,19 @@ def wrap_code():
     a.pool()
     return a
 
-def patch_font(font):
-    """The built FONT16 with WRAP in place (the width table there is all zero: entries of non-text tiles)."""
-    code = wrap_code().assemble(); end = WRAP_OFS + len(code)
-    assert end <= 0xE000 and font[WRAP_OFS:end] == bytes(len(code)), 'width-table tail in use'
-    return font[:WRAP_OFS] + code + font[end:]
-
 def build(event):
     d = bytearray(event)
-    code = pre_code().assemble(); p = PRE - BASE
-    assert d[p:p + len(code)] == bytes(len(code)) and PRE + len(code) <= 0x06026500
-    d[p:p + len(code)] = code
+    for org, code in ((PRE, pre_code().assemble()), (WRAP, wrap_code().assemble())):
+        p = org - BASE
+        assert d[p:p + len(code)] == bytes(len(code)) and org + len(code) <= 0x06026500, hex(org)
+        d[p:p + len(code)] = code
+    assert PRE + len(pre_code().assemble()) <= WRAP
     for lit in BLIT_LITS:
         assert d[lit - BASE:lit - BASE + 4] == BLIT.to_bytes(4, 'big'), hex(lit)
         d[lit - BASE:lit - BASE + 4] = PRE.to_bytes(4, 'big')
     for k, (pool, _, _) in enumerate(LOOPS):
         p = pool - BASE; assert d[p:p + 4] == GLYPH.to_bytes(4, 'big'), hex(pool)
-        d[p:p + 4] = (FONT_LOW + WRAP_OFS + 16 * k).to_bytes(4, 'big')
+        d[p:p + 4] = (WRAP + 16 * k).to_bytes(4, 'big')
     return bytes(d)
 
 G = ['.' * 16] * 4 + [r.ljust(16, '.') for r in ('..####', '.#...#', '.#...#', '..####', '.....#', '.#...#', '..###')] \
