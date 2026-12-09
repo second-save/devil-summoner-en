@@ -10,6 +10,7 @@ work/
 files.tsv
 *.jpg
 *.png
+!docs/media/*.png
 # Python
 .venv/
 __pycache__/

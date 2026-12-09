@@ -3,6 +3,14 @@
 A fan translation toolkit and script for *Shin Megami Tensei: Devil Summoner* (Sega Saturn, Japan, Rev B).
 **No game data is included.** You need your own disc image.
 
+![Demo](docs/media/demo.gif)
+
+| | |
+|---|---|
+| ![Dialogue](docs/media/dialogue.png) | ![Agency menu](docs/media/agency-menu.png) |
+| ![Party formation](docs/media/party.png) | ![City map](docs/media/city-map.png) |
+| ![TV Tower](docs/media/tv-tower.png) | ![Kitayama](docs/media/kitayama.png) |
+
 ## Playing (release patch)
 1. You need the Japanese Rev B disc image (Redump): `Shin Megami Tensei - Devil Summoner (Japan) (Rev B)` (cue + 2 bin tracks).
    Track 1 SHA-1: `f2bac79dd9b5885fe435d3d24293d4308dd26b4c` (MD5 `eff0ff17ada30e96dfb5b8e006267474`).
