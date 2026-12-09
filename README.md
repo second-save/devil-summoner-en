@@ -14,7 +14,7 @@ A fan translation toolkit and script for *Shin Megami Tensei: Devil Summoner* (S
 
 ## Status
 - Whole game in English: story, NPCs, shops, demon negotiation, names, items, spells, menus, battle, help, staff roll,
-  signs and textures, title logo. Played from a new game to the ending in an emulator.
+  signs and textures, title logo. Checked screen by screen in an emulator, through to the ending; no full human playthrough yet.
 - Proportional (variable-width) text everywhere; names take up to 6 Latin letters per field on the name-entry screen.
 - Text font: Pixel Operator by Jayvee Enaguas (CC0, `table/fonts/`).
 
