@@ -1,5 +1,18 @@
 # Status
 
+## v1.1 (2026-12-26, not published): intro movie subtitles (GitHub issue #1)
+- The news voice-over after NEW GAME is BGDATA/START2.CPK (Sega FILM, Cinepak 320x224 12 fps, 33 s; OPENING.CPK,
+  the attract movie, has no speech). tools/fmv_subs_patch.py (run by build_disc.py, needs ffmpeg + Pillow):
+  transcript by whisper large-v3 (no text on disc; どうやら起こった read as 同夜 "same night", unconfirmed by a
+  listener), 7 subtitles in Pixel Operator 16 with an outline, re-encoded per original GOP with ffmpeg's cinepak,
+  rewritten to Sega's layout and spliced into the original file (audio/header untouched, cumulative bytes never
+  ahead of the original, 9,010,857 <= 9,134,032).
+- Saturn player gotcha: every cvid chunk must be padded to 4 bytes. Unpadded (ffmpeg's raw output) played ~4x slow
+  with broken blocks in Ymir; padded plays at full speed with clean frames.
+- Verified headless (cold boot -> NEW GAME, no presses during the movie, build/qa/fmv/emu/shot_136..183): all
+  7 subtitles at normal speed, then DDS-NET as before. Decoded frames from the disc: build/qa/fmv/sub_*.png.
+- build/release/Devil Summoner EN v1.1 (Track 1).xdelta (6.9 MB; re-applied, SHA-1 ac6dddcb...). Not on real hardware.
+
 ## Done
 - First-pass script for everything (see README), VWF in all main renderers.
 

@@ -14,6 +14,7 @@
   - EVN0600.ECD: Kyoji's TV photo caption (tools/kyoji_caption_patch.py)
   - TESTLOGO.COF, TITLE.BIN: title logo in English (tools/title_logo_patch.py; needs ffmpeg)
   - TEX3D/*_CHR.BIN: Japanese signs in 3D textures (tools/tex_signs_patch.py)
+  - BGDATA/START2.CPK: English subtitles burned into the intro TV-news movie (tools/fmv_subs_patch.py; ffmpeg)
   - END_ROLL.BIN: staff roll names in English (tools/end_roll_patch.py)
   - SAVE/LOAD: SYSTEM / CARTRIDGE memory buttons redrawn (tools/load_buttons_patch.py)
   - NAME/LOAD/SAVE/NORMCOM/EVENT/CFG_SET: Latin name glyphs + slot widths (tools/name_glyph_patch.py)
@@ -142,6 +143,9 @@ def main():
     for f_ in equip_labels_patch.COPIES:
         p_ = os.path.join(FILES, f_); src_ = open(p_, 'rb').read() if os.path.exists(p_) else ex(f_)
         open(p_, 'wb').write(equip_labels_patch.build(f_, src_)); patches[f_] = f_
+    import fmv_subs_patch   # intro TV-news movie subtitles
+    f_ = fmv_subs_patch.FILE; os.makedirs(os.path.join(FILES, 'BGDATA'), exist_ok=True)
+    open(os.path.join(FILES, f_), 'wb').write(fmv_subs_patch.build(ex(f_))); patches[f_] = f_
     args = [f'{k}={os.path.join(FILES, v)}' for k, v in patches.items()]
     t1 = os.path.join(OUT, f'{NAME} (Track 1).bin')
     run('tools/patch_disc.py', os.path.join(SRC_DIR, f'{SRC} (Track 1).bin'), t1, 'files.tsv', *args)

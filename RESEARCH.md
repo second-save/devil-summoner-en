@@ -24,6 +24,8 @@ EDC/ECC output was checked against original sectors.
   literals that land on function prologues.
 - `*.CPK` files are Sega FILM/Cinepak videos, `*.ECD` files are event graphics bundles (BG, portrait, sprite
   `.EVC`), and `MAZEDATA/` holds map data. None of them contain script text.
+  Only BGDATA/START2.CPK (TV news after NEW GAME) has speech: subtitled by tools/fmv_subs_patch.py (chunks padded to 4
+  bytes or the Saturn player stalls).
 
 ## Fonts
 
